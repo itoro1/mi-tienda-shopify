@@ -12,6 +12,15 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 clip, fuentes, salida = sys.argv[1:4]
 # 12/11: el plazo se amplió al 30/11; se puede pasar otro como 4.º argumento.
 PLAZO = sys.argv[4] if len(sys.argv) > 4 else 'hasta el 30 de noviembre'
+# 29/11: para diciembre el precio, la fecha del precio de Apple y la franja del cierre
+# se pasan por variables de entorno (por defecto, la versión de noviembre):
+#   PRECIO='19,99 €' APPLE_PRECIO='38,00 €' APPLE_FECHA='01/12/2026' PILDORA='2 packs: 33,99 € · 3 packs: 45,99 €'
+#   PILDORA_FONDO=marfil (o rojo) ENVIO='Envío gratis · llega en 24-48 h laborables'
+PRECIO = os.environ.get('PRECIO', '18,99 €')
+APPLE = f"En Apple, {os.environ.get('APPLE_PRECIO', '38,00 €')} (precio del {os.environ.get('APPLE_FECHA', '01/11/2026')})"
+PILDORA = os.environ.get('PILDORA', 'Precio de lanzamiento · ' + PLAZO)
+ENVIO = os.environ.get('ENVIO', 'Envío gratis · llega a su casa en 24-48 h')
+ENVIO_CORTO = os.environ.get('ENVIO_CORTO', 'Envío gratis · 24-48 h')
 W, H = 1080, 1920
 NOCHE = (11, 15, 26); ORO = (214, 180, 112); MARFIL = (244, 241, 234); ROJO = (196, 38, 46)
 def unb(t, w=700):
@@ -36,11 +45,12 @@ def cierre(fondo_png):
     def c(y, t, f, col): d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=col)
     c(560, 'pillatumovil', unb(84), MARFIL)
     c(700, 'Cargador 20 W + cable · originales de Apple', arc(34), MARFIL)
-    c(790, '18,99 €', unb(170), ORO)
-    c(1010, 'En Apple, 38,00 € (precio del 01/11/2026)', arc(30, 500), MARFIL)
-    d.rounded_rectangle((90, 1100, W - 90, 1180), radius=40, fill=ROJO)
-    c(1122, 'Precio de lanzamiento · ' + PLAZO, arc(30, 800), (255, 255, 255))
-    c(1220, 'Envío gratis · llega a su casa en 24-48 h', arc(34, 700), MARFIL)
+    c(790, PRECIO, unb(170), ORO)
+    c(1010, APPLE, arc(30, 500), MARFIL)
+    marfil = os.environ.get('PILDORA_FONDO', 'rojo') == 'marfil'
+    d.rounded_rectangle((90, 1100, W - 90, 1180), radius=40, fill=MARFIL if marfil else ROJO)
+    c(1122, PILDORA, arc(30, 800), NOCHE if marfil else (255, 255, 255))
+    c(1220, ENVIO, arc(34, 700), MARFIL)
     d.rounded_rectangle((110, 1320, W - 110, 1430), radius=55, fill=ORO)
     c(1352, 'pillatumovil.com  →', unb(46), NOCHE)
     return bg
@@ -49,7 +59,7 @@ tmp = tempfile.mkdtemp()
 capas = [
     (capa([('¿Su iPhone vino', unb(78), MARFIL), ('sin cargador?', unb(78), MARFIL)], 660), 0.0, 2.6),
     (capa([('Originales de Apple', unb(64), MARFIL), ('Precintados · en su caja', arc(44), ORO)], 680), 2.6, 6.0),
-    (capa([('18,99 €', unb(140), ORO), ('En Apple, 38,00 € (precio del 01/11/2026)', arc(32, 500), MARFIL), ('Envío gratis · 24-48 h', arc(40, 700), MARFIL)], 600), 6.0, 10.0),
+    (capa([(PRECIO, unb(140), ORO), (APPLE, arc(32, 500), MARFIL), (ENVIO_CORTO, arc(40, 700), MARFIL)], 600), 6.0, 10.0),
 ]
 for i, (im, a, b) in enumerate(capas): im.save(f'{tmp}/c{i}.png')
 # último fotograma del clip -> fondo del cierre
