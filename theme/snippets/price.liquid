@@ -253,6 +253,15 @@
     {%- endif -%}
 
     {%- comment -%}
+      ITORO - Modelo europeo con SIM fisica. Los clientes lo preguntan mucho
+      (los de EE. UU. solo llevan eSIM). Todos los iPhone de la tienda son
+      europeos, con bandeja para SIM fisica y tambien eSIM.
+    {%- endcomment -%}
+    {%- if use_variant and product.type == 'Smartphone' -%}
+      <p class="it-sim"><span aria-hidden="true">&#127466;&#127482;</span> <strong>Modelo europeo con SIM física</strong> <span class="it-sim__d">&middot; también admite eSIM</span></p>
+    {%- endif -%}
+
+    {%- comment -%}
       ITORO - Descuento de 15 EUR por pagar con Bizum o transferencia (sin
       comision de pasarela). El checkout de Shopify no puede descontar segun
       el metodo de pago, asi que el cliente lo pide por WhatsApp con el

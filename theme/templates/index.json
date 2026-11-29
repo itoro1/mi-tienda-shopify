@@ -238,9 +238,25 @@
             "ref_price": "",
             "ref_label": "en otros colores"
           }
+        },
+        "b18pp": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro",
+            "variant_id": "59297114620229",
+            "title": "iPhone 18 Pro",
+            "specs": "256 GB · Plata · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-256-plata-frontal.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-256-plata-lateral.jpg",
+            "ref_price": "1349",
+            "ref_label": "en otros colores"
+          }
         }
       },
       "block_order": [
+        "b18pp",
         "b18pb",
         "b17lav",
         "b17pm",
