@@ -87,3 +87,6 @@ html[data-theme="dark"] .it-orig{background:rgba(6,118,71,.18);border-color:rgba
 
 /* Modelo europeo con SIM fisica */
 .it-sim{margin:8px 0 2px;font-size:14px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;gap:4px}.it-sim strong{font-weight:700}.it-sim__d{opacity:.75}
+
+/* Klarna bajo pedido con gastos de gestion */
+.it-kl{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-size:13px;line-height:1.35;text-decoration:none;color:inherit;max-width:440px}.it-kl__b{flex:none;font-weight:800;font-size:11px;color:#17120f;background:#ffb3c7;border-radius:6px;padding:4px 7px}.it-kl__t span{opacity:.7}
