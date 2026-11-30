@@ -325,9 +325,19 @@
             "caption": "iPhone 18 Pro",
             "detail": "Burdeos · nuevo, precintado de fábrica"
           }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-7.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 18 Pro",
+            "detail": "Burdeos · desprecintado en casa del cliente"
+          }
         }
       },
       "block_order": [
+        "v7",
         "v1",
         "v2",
         "v3",
