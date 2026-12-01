@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw, ImageFont
 TOTAL_2 = '33.99'            # 2 packs, total
 TOTAL_3 = '45.99'            # 3 packs, total
 APPLE_PACK = '38.00'         # Apple: cargador 19,00 + cable 19,00
-APPLE_FECHA = '01/11/2026'
+APPLE_FECHA = '01/12/2026'
 VARIANTES = {
     # sufijo: precio de 1 pack y línea de lanzamiento (None = sin línea)
     '': dict(precio_1='18.99', lanzamiento=('Precio de lanzamiento', 'hasta el 30/11')),
