@@ -27,3 +27,7 @@ __pycache__/
 # Informes internos (costes de compra, margenes). El repositorio es publico:
 # se quedan solo en local.
 informes/
+
+# Intermedios y vistas previas que genera imagen-packs/hacer.py
+pillatumovil/anuncios/*/imagen-packs/_t/
+pillatumovil/anuncios/*/imagen-packs/vista_*.png
