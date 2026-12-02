@@ -281,19 +281,18 @@
     {%- endif -%}
 
     {%- comment -%}
-      ITORO - Klarna con gastos de gestion. Shopify no deja sumar un recargo
-      segun el metodo de pago, asi que Klarna se hace por WhatsApp: Fernando
-      prepara un pedido con el producto oculto "Gastos de gestion Klarna"
-      (1 EUR la unidad) por el 5,3 % del pedido, que es lo que cobra Klarna.
-      La ley obliga a avisar del recargo antes de pagar: este es el aviso.
+      ITORO - Klarna con comision. Klarna le cobra a la tienda cerca de un 5 %
+      por venta. En el carrito hay una casilla "Voy a pagar a plazos con
+      Klarna" que suma el producto oculto "Comision de Klarna" (1 EUR la
+      unidad) por el 5,3 % del pedido (assets/it-klarna.js). La ley obliga a
+      avisar del recargo antes de pagar: este es el aviso en la ficha.
     {%- endcomment -%}
     {%- if use_variant and product.type == 'Smartphone' -%}
       {%- assign it_kl_fee = target.price | times: 53 | divided_by: 1000 | divided_by: 100 | plus: 1 | times: 100 -%}
-      {%- capture it_kl_msg -%}Hola, quiero el {{ product.title }} ({{ target.title }}) pagando a plazos con Klarna.{%- endcapture -%}
-      <a class="it-kl" href="https://wa.me/34624150603?text={{ it_kl_msg | url_encode }}" target="_blank" rel="noopener">
+      <div class="it-kl">
         <span class="it-kl__b" aria-hidden="true">Klarna</span>
-        <span class="it-kl__t">¿A plazos con Klarna? Pídelo por WhatsApp <span>· gastos de gestión 5,3&nbsp;% (unos {{ it_kl_fee | money_without_trailing_zeros }})</span></span>
-      </a>
+        <span class="it-kl__t">¿A plazos con Klarna? Márcalo en el carrito. <span>Klarna nos cobra comisión: gastos de gestión del 5,3&nbsp;% (unos {{ it_kl_fee | money_without_trailing_zeros }})</span></span>
+      </div>
       {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 

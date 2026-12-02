@@ -56,6 +56,9 @@
   #itThemeBtn.is-placed{transform:translateY(-50%)}
 </style>
 
+{%- comment -%} Klarna con comision en el carrito (cajon y /cart). Va aqui porque este snippet sale en todas las paginas. {%- endcomment -%}
+<script src="{{ 'it-klarna.js' | asset_url }}" defer></script>
+
 <button id="itThemeBtn" type="button" aria-label="Cambiar modo claro/oscuro"><span id="itThemeIcon">☀️</span></button>
 
 <script>
