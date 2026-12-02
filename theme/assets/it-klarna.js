@@ -27,7 +27,16 @@
     '.it-klc.is-on{border-color:#ffb3c7;background:rgba(255,179,199,.12)}' +
     '.it-klc.is-busy{opacity:.55;pointer-events:none}' +
     '.it-kl-line .cart-item__quantity,.it-kl-line quantity-popover,.it-kl-line .cart-item__quantity-wrapper,.it-kl-line cart-remove-button,.it-kl-line .cart-item__media a{pointer-events:none}' +
-    '.it-kl-line .cart-item__quantity-wrapper,.it-kl-line quantity-popover,.it-kl-line cart-remove-button{display:none!important}';
+    '.it-kl-line .cart-item__quantity-wrapper,.it-kl-line quantity-popover,.it-kl-line cart-remove-button,.it-kl-line .cart-item__details .product-option{display:none!important}' +
+    /* En el cajon la casilla ocupa sitio y la lista de productos se quedaba en
+       nada (el iPhone no se veia). Ahora se desplaza el cajon entero y la lista
+       se ve completa. La linea de la comision no se pinta en el cajon: ya la
+       explica la casilla y va sumada en el total. */
+    '#CartDrawer .drawer__inner{overflow-y:auto!important;-webkit-overflow-scrolling:touch}' +
+    '#CartDrawer cart-drawer-items{flex:0 0 auto!important;overflow:visible!important;max-height:none!important}' +
+    '#CartDrawer .it-kl-line{display:none!important}' +
+    /* Modo oscuro: el nombre y el precio del producto salian negro sobre negro. */
+    'html[data-theme="dark"] .cart-item__name,html[data-theme="dark"] .cart-item .price,html[data-theme="dark"] .cart-item__totals,html[data-theme="dark"] .tax-note a{color:#f3f1eb!important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var cart = null, busy = false;
