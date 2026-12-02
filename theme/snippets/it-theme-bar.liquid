@@ -58,6 +58,8 @@
 
 {%- comment -%} Klarna con comision en el carrito (cajon y /cart). Va aqui porque este snippet sale en todas las paginas. {%- endcomment -%}
 <script src="{{ 'it-klarna.js' | asset_url }}" defer></script>
+{%- comment -%} Modo oscuro: colores base del tema para que se lea todo. {%- endcomment -%}
+{{ 'it-dark.css' | asset_url | stylesheet_tag }}
 
 <button id="itThemeBtn" type="button" aria-label="Cambiar modo claro/oscuro"><span id="itThemeIcon">☀️</span></button>
 

@@ -1,0 +1,82 @@
+/* MODO OSCURO - arreglo de raiz (dic 2026).
+
+   El modo oscuro de la tienda (itoro-dark-mode.css) solo pintaba de claro
+   algunos elementos sueltos, pero el color base del tema (Dawn) seguia siendo
+   negro: --color-foreground = 18,18,18. Todo lo que usa ese color (precios
+   tachados, filtros, etiquetas de formularios, textos de la ficha como "Modelo
+   europeo con SIM fisica" o el aviso de Bizum) salia negro sobre negro.
+
+   Aqui se cambian las variables base del tema en modo oscuro, asi que todo lo
+   que hereda el color queda legible sin tener que ir parche a parche. Se
+   carga en todas las paginas desde snippets/it-theme-bar.liquid. */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] [class*="color-scheme-"],
+html[data-theme="dark"] [class*="color-scheme--"],
+html[data-theme="dark"] .gradient {
+  --color-foreground: 237, 233, 226;
+  --color-background: 17, 17, 19;
+  --color-link: 237, 233, 226;
+  --color-button: 237, 233, 226;
+  --color-button-text: 17, 17, 19;
+  --color-secondary-button: 17, 17, 19;
+  --color-secondary-button-text: 237, 233, 226;
+  --color-badge-foreground: 237, 233, 226;
+  --color-badge-background: 17, 17, 19;
+  --color-badge-border: 237, 233, 226;
+  --color-shadow: 0, 0, 0;
+  --gradient-background: #111113;
+}
+
+/* Texto general */
+html[data-theme="dark"] body { color: rgba(237, 233, 226, .82); }
+
+/* Ficha: SIM, Bizum, Klarna */
+html[data-theme="dark"] .it-sim,
+html[data-theme="dark"] .it-bz,
+html[data-theme="dark"] .it-kl { color: #ede9e2; }
+html[data-theme="dark"] .it-bz { background: rgba(201, 162, 39, .1); border-color: rgba(212, 175, 55, .55); }
+html[data-theme="dark"] .it-bz__t strong { color: #f0e6c8; }
+
+/* Boton de WhatsApp verde: texto oscuro para que se lea */
+.it-fin-wa { color: #0b2e17 !important; }
+
+/* Icono del boton claro/oscuro */
+html[data-theme="dark"] #itThemeIcon { color: #f0e6c8; filter: none; }
+
+/* Inicial de las resenas: azul oscuro sobre negro no se lee */
+html[data-theme="dark"] .it-rev__avph { color: #9cc1ff; }
+
+/* Precios tachados, filtros, formularios, enlaces del carrito */
+html[data-theme="dark"] .price-item--regular,
+html[data-theme="dark"] .price--on-sale .price-item--regular { color: rgba(237, 233, 226, .6); }
+html[data-theme="dark"] .field__label,
+html[data-theme="dark"] .form__label,
+html[data-theme="dark"] .mobile-facets__open-label,
+html[data-theme="dark"] .mobile-facets__count,
+html[data-theme="dark"] .cart__login-paragraph a { color: rgba(237, 233, 226, .8); }
+html[data-theme="dark"] .field__input,
+html[data-theme="dark"] .select__select,
+html[data-theme="dark"] .text-area {
+  background: #17171a;
+  color: #ede9e2;
+}
+html[data-theme="dark"] .field:after,
+html[data-theme="dark"] .select:after,
+html[data-theme="dark"] .text-area:after { box-shadow: 0 0 0 1px rgba(237, 233, 226, .25); }
+
+/* Textos de las paginas (Contacto, Sobre nosotros...) */
+html[data-theme="dark"] .rte,
+html[data-theme="dark"] .rte strong,
+html[data-theme="dark"] .rte a { color: #ede9e2; }
+
+/* Carrito: nombre y precio de cada producto */
+html[data-theme="dark"] .cart-item__name,
+html[data-theme="dark"] .cart-item .price,
+html[data-theme="dark"] .cart-item__totals,
+html[data-theme="dark"] .tax-note a { color: #ede9e2 !important; }
+html[data-theme="dark"] quantity-input,
+html[data-theme="dark"] .quantity { background: #17171a; color: #ede9e2; }
+html[data-theme="dark"] .quantity__input,
+html[data-theme="dark"] .quantity__button { color: #ede9e2; background: transparent; }
