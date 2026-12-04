@@ -80,3 +80,38 @@ html[data-theme="dark"] quantity-input,
 html[data-theme="dark"] .quantity { background: #17171a; color: #ede9e2; }
 html[data-theme="dark"] .quantity__input,
 html[data-theme="dark"] .quantity__button { color: #ede9e2; background: transparent; }
+
+/* Menu lateral (movil): tenia fondo crema fijo y en modo oscuro las letras
+   claras no se veian. Fondo oscuro, letras claras y el dorado de la marca
+   para la opcion activa. */
+html[data-theme="dark"] .menu-drawer,
+html[data-theme="dark"] .menu-drawer__inner-container,
+html[data-theme="dark"] .menu-drawer__submenu,
+html[data-theme="dark"] .menu-drawer__inner-submenu { background: #111113 !important; }
+html[data-theme="dark"] .menu-drawer__menu-item,
+html[data-theme="dark"] .menu-drawer__close-button,
+html[data-theme="dark"] .menu-drawer__account { color: #ede9e2 !important; }
+html[data-theme="dark"] .menu-drawer__menu-item:hover,
+html[data-theme="dark"] .menu-drawer__menu-item--active,
+html[data-theme="dark"] .menu-drawer__menu-item[aria-current="page"] { color: #d4af37 !important; background: rgba(212, 175, 55, .08) !important; }
+html[data-theme="dark"] .menu-drawer__utility-links { background: #0d0d0b !important; }
+html[data-theme="dark"] .menu-drawer .icon-arrow,
+html[data-theme="dark"] .menu-drawer .icon-caret { color: #d4af37; }
+
+/* Catalogo: textos pequenos de las cifras (gris #666 sobre negro) */
+html[data-theme="dark"] .it-col-stat-label { color: #a8a39a !important; }
+
+/* Verdes de "En stock": el verde oscuro (#15803d) se apaga sobre negro */
+html[data-theme="dark"] .it-dest__stock:not(.is-pedido),
+html[data-theme="dark"] #it-satc__plazo,
+html[data-theme="dark"] .it-urg__eyebrow,
+html[data-theme="dark"] .itsg__eyebrow { color: #4ade80 !important; }
+
+/* Pie de pagina: grises demasiado apagados */
+html[data-theme="dark"] .it-footer-trust-item,
+html[data-theme="dark"] .it-footer-col-title { color: #a8a39a !important; }
+
+/* Valoraciones: la etiqueta de nota era una pildora clara en medio del negro */
+html[data-theme="dark"] .it-rev__badge { background: rgba(255, 255, 255, .05) !important; border-color: rgba(212, 175, 55, .35) !important; }
+html[data-theme="dark"] .it-rev__score { color: #f0e6c8 !important; }
+html[data-theme="dark"] .it-rev__src { color: #a8a39a !important; }
