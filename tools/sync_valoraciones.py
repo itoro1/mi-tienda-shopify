@@ -356,6 +356,12 @@ def shopify(query, variables):
     return d["data"]
 
 
+TEMAS_GEMELOS = [
+    "gid://shopify/OnlineStoreTheme/204363039045",   # TEMA PRINCIPAL
+    "gid://shopify/OnlineStoreTheme/210400379205",   # Copia de PUBLICAR v2
+]
+
+
 def tema_publicado():
     d = shopify("{ themes(first: 50, roles: [MAIN]) { nodes { id name } } }", {})
     nodos = d["themes"]["nodes"]
@@ -481,10 +487,18 @@ def main():
         log("Los ficheros nuevos se guardan en el repositorio igualmente.")
         return 0
 
+    # La tienda tiene dos temas gemelos que deben estar siempre identicos
+    # (ver CLAUDE.md): el dueno publica a veces uno y a veces el otro. Se
+    # sube a los dos, este publicado el que este.
     tema, nombre = tema_publicado()
-    log(f"Subiendo al tema publicado: {nombre}")
-    for f in sube(tema, nuevos):
-        log(f"  {f['filename']} -> {f['size']} B")
+    temas = [tema] + [t for t in TEMAS_GEMELOS if t != tema]
+    for t in temas:
+        log(f"Subiendo a {t}{' (publicado: ' + nombre + ')' if t == tema else ''}")
+        try:
+            for f in sube(t, nuevos):
+                log(f"  {f['filename']} -> {f['size']} B")
+        except Exception as e:
+            log(f"  AVISO: no se pudo subir a {t}: {e}")
     log("Listo")
     return 0
 
