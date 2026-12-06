@@ -28,7 +28,9 @@
         <article class="it-rev__card" aria-roledescription="rese&ntilde;a" aria-label="{{ forloop.index }} de {{ gg_total }}">
           <div class="it-rev__who">
             {%- if av != blank -%}
-              <img class="it-rev__av" src="{{ av }}" alt="" width="34" height="34" loading="lazy" decoding="async">
+              {%- comment -%} Foto de perfil publica de Google, enlazada (no copiada). Si
+                Google la retira, se pone la inicial en su lugar. {%- endcomment -%}
+              <img class="it-rev__av" src="{{ av }}" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var s=document.createElement('span');s.className='it-rev__avph';s.setAttribute('aria-hidden','true');s.textContent='{{ nm | slice: 0 | upcase | escape }}';this.replaceWith(s);">
             {%- else -%}
               <span class="it-rev__avph" aria-hidden="true">{{ nm | slice: 0 | upcase }}</span>
             {%- endif -%}
