@@ -467,16 +467,31 @@ def arc(t, w=600):
     f = ImageFont.truetype(f'{fuentes}/Archivo.ttf', t * K); f.set_variation_by_axes([w, 100]); return f
 
 
-PLAZO = {'v1': 'hasta el jueves 12/11, 18:00', 'v2': 'hasta el jueves 12/11, 18:00', 'v3': 'hasta el 30 de noviembre'}[VERSION]
+PLAZO = {'v1': 'hasta el jueves 12/11, 18:00', 'v2': 'hasta el jueves 12/11, 18:00', 'v3': 'hasta el 30 de noviembre', 'dic': ''}[VERSION]
+# Textos del precio (v1-v3: noviembre). 'dic' = diciembre 2026 (montaje_dependienta_dic.sh): 19,99 €, precio de Apple
+# comprobado el 01/12/2026 y cable de regalo con 2 o 3 packs hasta el 06/01/2027.
+TXT_PRECIO, TXT_APPLE = '18,99 €', 'En Apple, 38,00 € (precio del 01/11/2026)'
+REGALO = None
 if VERSION == 'v1':
     SUBS, FIN_VOZ, PRECIO = SUBS_V1, 15.0, (6.84, 11.30)
 elif VERSION == 'v2':
     SUBS, FIN_VOZ, PRECIO = SUBS_V2, 28.8, (12.4, 17.8)
+elif VERSION == 'dic':
+    # voz: la de v3, con dos frases nuevas de la misma voz (Elena, ElevenLabs, job d57a507b):
+    # «Aquí, diecinueve noventa y nueve» a 15,22 s y «Y con dos o tres packs, le regalamos un cable. Hasta el seis
+    # de enero» a 24,40 s; lo de después va 1 s más tarde que en v3 (el plano de la entrega dura 24 fotogramas más).
+    SUBS = SUBS_V2[:10] + [('Aquí, 19,99 €.', 15.22), ('Compramos por cantidad', 17.9), ('y ganamos menos.', 19.0),
+                           ('Envío gratis', 21.0), ('en 24-48 h laborables.', 22.0), ('Y con 2 o 3 packs,', 24.40),
+                           ('le regalamos un cable.', 25.59), ('Hasta el 6 de enero.', 27.39), ('Toque «Comprar».', 29.40)]
+    FIN_VOZ, PRECIO, REGALO = 30.0, (12.4, 17.8), (24.40, 28.9)
+    TXT_PRECIO, TXT_APPLE = '19,99 €', 'En Apple, 38,00 € (precio del 01/12/2026)'
 else:
     SUBS, FIN_VOZ, PRECIO = SUBS_V3, 29.3, (12.4, 17.8)
 SUBS = [(t, x + RETRASO) for t, x in SUBS]
 FIN_VOZ += RETRASO
 PRECIO = (PRECIO[0] + RETRASO, PRECIO[1] + RETRASO)
+if REGALO:
+    REGALO = (REGALO[0] + RETRASO, REGALO[1] + RETRASO)
 
 Y_SUB = 1720 * K
 
@@ -495,10 +510,30 @@ def capa_sub(txt):
 def capa_precio():
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((170 * K, 150 * K, W - 170 * K, 420 * K), radius=40 * K, fill=NOCHE + (225,))
-    f = unb(130); t = '18,99 €'
+    f = unb(130); t = TXT_PRECIO
     d.text(((W - d.textlength(t, font=f)) / 2, 170 * K), t, font=f, fill=ORO)
-    f2 = arc(30, 600); t2 = 'En Apple, 38,00 € (precio del 01/11/2026)'
+    f2 = arc(30, 600); t2 = TXT_APPLE
     d.text(((W - d.textlength(t2, font=f2)) / 2, 350 * K), t2, font=f2, fill=MARFIL)
+    return im
+
+
+def capa_regalo():
+    """'dic': tarjeta del cable de regalo, en el mismo sitio y estilo que la del precio."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((130 * K, 150 * K, W - 130 * K, 470 * K), radius=40 * K, fill=NOCHE + (225,))
+    def c(y, t, f, col): d.text(((W - d.textlength(t, font=f)) / 2, y * K), t, font=f, fill=col)
+    c(178, 'Cable de regalo', unb(76), ORO)
+    c(300, '2 packs: 33,99 € · 3 packs: 45,99 €', arc(34, 700), MARFIL)
+    c(372, 'Mismo tipo que el pack · pedidos hasta el 06/01', arc(27, 500), MARFIL)
+    return im
+
+
+def capa_ia():
+    """'dic': aviso pequeño de contenido hecho con IA (reglamento europeo de IA, art. 50)."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = arc(24, 600); t = 'Vídeo hecho con IA'
+    d.text((990 * K - d.textlength(t, font=f), 500 * K), t, font=f, fill=(255, 255, 255, 215),
+           stroke_width=2 * K, stroke_fill=(0, 0, 0, 160))
     return im
 
 
@@ -509,13 +544,20 @@ def cierre(fondo_png):
     def c(y, t, f, col): d.text(((W - d.textlength(t, font=f)) / 2, y * K), t, font=f, fill=col)
     c(560, 'pillatumovil', unb(84), MARFIL)
     c(700, 'Cargador 20 W + cable · originales de Apple', arc(34), MARFIL)
-    c(790, '18,99 €', unb(170), ORO)
-    c(1010, 'En Apple, 38,00 € (precio del 01/11/2026)', arc(30, 500), MARFIL)
-    d.rounded_rectangle((90 * K, 1100 * K, W - 90 * K, 1180 * K), radius=40 * K, fill=ROJO)
-    c(1122, f'Precio de lanzamiento · {PLAZO}', arc(30, 800), (255, 255, 255))
-    c(1220, 'Envío gratis · llega a su casa en 24-48 h', arc(34, 700), MARFIL)
+    c(790, TXT_PRECIO, unb(170), ORO)
+    c(1010, TXT_APPLE, arc(30, 500), MARFIL)
+    if VERSION == 'dic':
+        d.rounded_rectangle((90 * K, 1100 * K, W - 90 * K, 1180 * K), radius=40 * K, fill=MARFIL)
+        c(1122, 'Con 2 o 3 packs, cable de regalo · hasta el 06/01', arc(30, 800), NOCHE)
+        c(1220, 'Envío gratis · llega en 24-48 h laborables', arc(34, 700), MARFIL)
+    else:
+        d.rounded_rectangle((90 * K, 1100 * K, W - 90 * K, 1180 * K), radius=40 * K, fill=ROJO)
+        c(1122, f'Precio de lanzamiento · {PLAZO}', arc(30, 800), (255, 255, 255))
+        c(1220, 'Envío gratis · llega a su casa en 24-48 h', arc(34, 700), MARFIL)
     d.rounded_rectangle((110 * K, 1320 * K, W - 110 * K, 1430 * K), radius=55 * K, fill=ORO)
     c(1352, 'pillatumovil.com  →', unb(46), NOCHE)
+    if VERSION == 'dic':
+        c(1500, 'Vídeo hecho con IA', arc(24, 500), MARFIL)
     return bg
 
 
@@ -525,6 +567,10 @@ for i, (t, ini) in enumerate(SUBS):
     fin = SUBS[i + 1][1] if i + 1 < len(SUBS) else FIN_VOZ
     capas.append((capa_sub(t), ini, fin))
 capas.append((capa_precio(), *PRECIO))
+if REGALO:
+    capas.append((capa_regalo(), *REGALO))
+if VERSION == 'dic':
+    capas.append((capa_ia(), 0, 999))
 for i, (im, _, _) in enumerate(capas):
     im.save(f'{tmp}/c{i}.png')
 
