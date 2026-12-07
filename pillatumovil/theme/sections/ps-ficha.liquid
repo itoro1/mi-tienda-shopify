@@ -145,9 +145,11 @@
                 <span class="ps-fi__pack-n">{{ x.title }}</span>
                 <span class="ps-fi__pack-p ps-num">{{ x.price | money_without_currency }}&nbsp;€</span>
                 <span class="ps-fi__pack-u">{% if x.available %}{% if n > 1 %}{{ unidad | money_without_currency }}&nbsp;€ cada uno{% else %}&nbsp;{% endif %}{% else %}Agotado{% endif %}</span>
+                {%- render 'ps-regalo', modo: 'insignia', variante: x -%}
               </label>
             {%- endfor -%}
           </fieldset>
+          {%- render 'ps-regalo', modo: 'condiciones', producto: product -%}
         {%- else -%}
           <input type="hidden" name="id" value="{{ v.id }}">
         {%- endif -%}

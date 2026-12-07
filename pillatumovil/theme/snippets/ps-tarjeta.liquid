@@ -104,7 +104,7 @@
             {%- if va.available -%}
               <label class="ps-tar__op">
                 <input class="ps-tar__op-in" type="radio" name="id" value="{{ va.id }}"{% unless marcado %} checked{% endunless %}>
-                <span class="ps-tar__op-c"><span>{{ va.title }}</span><span class="ps-num">{{ va.price | money_without_currency }}&nbsp;€</span></span>
+                <span class="ps-tar__op-c"><span>{{ va.title }}</span><span class="ps-num">{{ va.price | money_without_currency }}&nbsp;€</span>{% render 'ps-regalo', modo: 'insignia', variante: va %}</span>
               </label>
               {%- assign marcado = true -%}
             {%- endif -%}
