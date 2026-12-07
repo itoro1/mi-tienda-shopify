@@ -51,17 +51,6 @@
       },
       {
         "type": "header",
-        "content": "Cable de regalo"
-      },
-      {
-        "type": "checkbox",
-        "id": "ps_regalo",
-        "label": "Mostrar «+ cable de regalo» con 2 o 3 packs",
-        "default": true,
-        "info": "En la ficha, en las tarjetas de la colección y en el carrito. Se oculta solo después del 6/1/2027 a las 23:59 (la fecha está en snippets/ps-regalo.liquid). Es solo texto: el cable no se añade al pedido."
-      },
-      {
-        "type": "header",
         "content": "Nombres cortos"
       },
       {
