@@ -528,15 +528,6 @@ def capa_regalo():
     return im
 
 
-def capa_ia():
-    """'dic': aviso pequeño de contenido hecho con IA (reglamento europeo de IA, art. 50)."""
-    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = arc(24, 600); t = 'Vídeo hecho con IA'
-    d.text((990 * K - d.textlength(t, font=f), 500 * K), t, font=f, fill=(255, 255, 255, 215),
-           stroke_width=2 * K, stroke_fill=(0, 0, 0, 160))
-    return im
-
-
 def cierre(fondo_png):
     bg = Image.open(fondo_png).convert('RGB').filter(ImageFilter.GaussianBlur(6 * K))
     bg = Image.blend(bg, Image.new('RGB', bg.size, NOCHE), .55)
@@ -556,8 +547,6 @@ def cierre(fondo_png):
         c(1220, 'Envío gratis · llega a su casa en 24-48 h', arc(34, 700), MARFIL)
     d.rounded_rectangle((110 * K, 1320 * K, W - 110 * K, 1430 * K), radius=55 * K, fill=ORO)
     c(1352, 'pillatumovil.com  →', unb(46), NOCHE)
-    if VERSION == 'dic':
-        c(1500, 'Vídeo hecho con IA', arc(24, 500), MARFIL)
     return bg
 
 
@@ -569,8 +558,6 @@ for i, (t, ini) in enumerate(SUBS):
 capas.append((capa_precio(), *PRECIO))
 if REGALO:
     capas.append((capa_regalo(), *REGALO))
-if VERSION == 'dic':
-    capas.append((capa_ia(), 0, 999))
 for i, (im, _, _) in enumerate(capas):
     im.save(f'{tmp}/c{i}.png')
 
