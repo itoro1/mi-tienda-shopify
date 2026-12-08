@@ -30,12 +30,23 @@ const TAPA = `<div class="tapa"><div class="uv"></div><div class="marco"></div>
   <div class="emb">${toro(44)}</div>${marca(67)}
   <div class="lema">IPHONE ORIGINALES</div></div>`;
 
+const ICO = {
+  original: '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6z"/><path d="m8.6 12 2.4 2.4 4.6-4.8"/>',
+  garantia: '<circle cx="12" cy="9" r="5.5"/><path d="m9.2 13.8-1.7 7.2 4.5-2.4 4.5 2.4-1.7-7.2"/><path d="m10 9 1.4 1.4 2.8-2.8"/>',
+  envio: '<path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+  soporte: '<path d="M4.5 13v-1.5a7.5 7.5 0 0 1 15 0V13"/><rect x="3" y="12.5" width="4" height="6" rx="1.5"/><rect x="17" y="12.5" width="4" height="6" rx="1.5"/><path d="M19 18.5c0 1.6-1.8 2.5-4.5 2.5H13"/>'
+};
+const icon = (k, t) => `<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg><span>${t}</span></div>`;
+const ICONOS = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7801f"/><stop offset=".5" stop-color="#f1dc92"/><stop offset="1" stop-color="#b58e25"/></linearGradient></defs></svg>
+  <div class="iconos">${icon('original','100 % originales<br>nunca reparados')}${icon('garantia','Garantía<br>hasta 3 años')}${icon('envio','Envío gratis<br>24–48 h')}${icon('soporte','Soporte directo<br>por WhatsApp')}</div>`;
+
 const INTERIOR = `<div class="interior">
   <div class="msg">
     <div class="gr">Gracias por confiar en<br><span class="oro-txt">ITORO STORE</span></div>
     <div class="tx">Este iPhone es <b>100&nbsp;% original</b>. Si es nuevo, llega precintado de fábrica; si es de segunda mano, lo hemos revisado uno a uno y <b>nunca ha sido reparado ni reacondicionado</b>. Tienes nuestra garantía y nuestro WhatsApp para lo que necesites.</div>
     <div class="firma">Disfrútalo.</div>
   </div>
+  ${ICONOS}
   <div class="qrbox"><div class="qrw">${qrSvg}</div>
     <div class="stars oro-txt">★★★★★</div>
     <div class="q1">Déjanos tu reseña</div><div class="q2">Escanea y valóranos en Google</div></div>
@@ -90,9 +101,11 @@ const RENDER_CERRADA = `<div class="escena" style="left:118mm;top:22mm;width:170
     <div class="cara" style="left:0;top:0;width:${L}mm;height:${W}mm;transform:translateZ(${H}mm)"><img src="{{TAPA_PNG}}" style="width:${L}mm;height:${W}mm;display:block;border-radius:1.2mm">
       <div style="position:absolute;inset:0;border-radius:1.2mm;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))"></div></div>
     <div class="cara" style="left:0;top:${W}mm;width:${L}mm;height:${H}mm;transform-origin:top;transform:translateZ(${H}mm) rotateX(-90deg);background:linear-gradient(180deg,#141415,#060606)">
-      <div style="position:absolute;left:0;right:0;top:3.2mm;height:.25mm;background:rgba(255,255,255,.06)"></div></div>
+      <div style="position:absolute;left:0;right:0;top:3.2mm;height:.25mm;background:rgba(255,255,255,.06)"></div>
+      <div style="position:absolute;left:0;right:0;top:22mm;text-align:center;font:600 8.5pt Cinzel;letter-spacing:.55em;padding-left:.55em" class="oro-txt">ITORO STORE</div></div>
     <div class="cara" style="left:${L}mm;top:0;width:${H}mm;height:${W}mm;transform-origin:left;transform:translateZ(${H}mm) rotateY(90deg);background:linear-gradient(90deg,#0c0c0d,#1b1b1d)">
-      <div style="position:absolute;top:0;bottom:0;left:3.2mm;width:.25mm;background:rgba(255,255,255,.05)"></div></div>
+      <div style="position:absolute;top:0;bottom:0;left:3.2mm;width:.25mm;background:rgba(255,255,255,.05)"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)">${toro(16)}</div></div>
   </div></div>`;
 
 (async () => {
