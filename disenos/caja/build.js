@@ -94,11 +94,22 @@ const SELLO = `<div style="width:40mm;height:40mm;border-radius:50%;position:rel
   <div style="position:absolute;left:0;right:0;top:26.5mm;text-align:center;font:600 4.6pt Cinzel;letter-spacing:.35em;padding-left:.35em" class="oro-txt">ITORO</div></div>`;
 
 // Caja cerrada en 3D (CSS). Medidas en mm: 191 x 104 x 46.
+
+// Version B: sin marco, con una curva dorada que cruza la tapa (doble linea foil).
+const CURVA = `<svg viewBox="0 0 191 104" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="cv" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8a6a16"/><stop offset=".3" stop-color="#e3c46a"/><stop offset=".5" stop-color="#fbefc0"/>
+    <stop offset=".7" stop-color="#c39a2a"/><stop offset="1" stop-color="#8f6c19"/></linearGradient></defs>
+  <path d="M38 0 C 22 40, 60 92, 191 99" fill="none" stroke="url(#cv)" stroke-width="1.1"/>
+  <path d="M33.5 0 C 17 42, 56 95.5, 191 102" fill="none" stroke="url(#cv)" stroke-width=".35" opacity=".85"/></svg>`;
+const TAPA_B = `<div class="tapa"><div class="uv"></div>${CURVA}
+  <div class="emb" style="left:58%;top:20mm">${toro(42)}</div>${marca(64).replace('class="marca"', 'class="marca" style="left:16%"')}</div>`;
+
 const L = 191, W = 104, H = 46;
-const RENDER_CERRADA = `<div class="escena" style="left:118mm;top:22mm;width:170mm;height:170mm;perspective:5200px">
+const renderCaja = (png) => `<div class="escena" style="left:118mm;top:22mm;width:170mm;height:170mm;perspective:5200px">
   <div style="position:absolute;left:26mm;top:100mm;width:140mm;height:24mm;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0));filter:blur(3mm)"></div>
   <div class="caja3d" style="left:-14mm;top:20mm;width:${L}mm;height:${W}mm;transform:rotateX(50deg) rotateZ(16deg) scale(.74)">
-    <div class="cara" style="left:0;top:0;width:${L}mm;height:${W}mm;transform:translateZ(${H}mm)"><img src="{{TAPA_PNG}}" style="width:${L}mm;height:${W}mm;display:block;border-radius:1.2mm">
+    <div class="cara" style="left:0;top:0;width:${L}mm;height:${W}mm;transform:translateZ(${H}mm)"><img src="${png}" style="width:${L}mm;height:${W}mm;display:block;border-radius:1.2mm">
       <div style="position:absolute;inset:0;border-radius:1.2mm;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))"></div></div>
     <div class="cara" style="left:0;top:${W}mm;width:${L}mm;height:${H}mm;transform-origin:top;transform:translateZ(${H}mm) rotateX(-90deg);background:linear-gradient(180deg,#141415,#060606)">
       <div style="position:absolute;left:0;right:0;top:3.2mm;height:.25mm;background:rgba(255,255,255,.06)"></div>
@@ -111,12 +122,11 @@ const RENDER_CERRADA = `<div class="escena" style="left:118mm;top:22mm;width:170
 (async () => {
 const head = fs.readFileSync(path.join(DIR, 'plantilla.html'), 'utf8').split('<body>')[0];
 const b0 = await chromium.launch(); const p0 = await b0.newPage({ deviceScaleFactor: 4 });
-await p0.setContent(head + '<body style="background:transparent">' + TAPA + '</body></html>', { waitUntil: 'networkidle' });
+async function shot(markup) { await p0.setContent(head + '<body style="background:transparent">' + markup + '</body></html>', { waitUntil: 'networkidle' }); await p0.evaluate(() => document.fonts.ready); await p0.waitForTimeout(400); return 'data:image/png;base64,' + (await (await p0.$('.tapa')).screenshot({ omitBackground: true })).toString('base64'); }
 await p0.evaluate(() => document.fonts.ready); await p0.waitForTimeout(500);
-const png = await (await p0.$('.tapa')).screenshot({ omitBackground: true }); await b0.close();
-const TAPA_PNG = 'data:image/png;base64,' + png.toString('base64');
+const TAPA_PNG = await shot(TAPA); const TAPA_B_PNG = await shot(TAPA_B); await b0.close();
 let html = fs.readFileSync(path.join(DIR, 'plantilla.html'), 'utf8')
-  .replace('{{RENDER_CERRADA}}', RENDER_CERRADA.replace('{{TAPA_PNG}}', TAPA_PNG))
+  .replace('{{RENDER_CERRADA}}', renderCaja(TAPA_PNG)).replace('{{RENDER_CERRADA_B}}', renderCaja(TAPA_B_PNG)).replace('{{TAPA_B}}', TAPA_B)
   .split('{{INTERIOR}}').join(INTERIOR)
   .replace('{{TAPA}}', TAPA)
   .replace('{{BANDEJA_A_CON_PHONE}}', bandejaA(true))
