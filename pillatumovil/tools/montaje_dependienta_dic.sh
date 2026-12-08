@@ -20,7 +20,7 @@
 # Después: python3 ../../../tools/video_dependienta_dic.py clip-dependienta-dic-4k.mp4 ../../../tools/fuentes SALIDA.mp4
 set -euo pipefail
 K4=${1:?falta CARPETA_4K}
-D4=${2:-0}
+D4=${2:-0.08}                                               # voz del plano 4 adelantada (medido el 08/12)
 T=$(mktemp -d)
 A=2160; B=3840; SAL=clip-dependienta-dic-4k.mp4
 E="-an -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -r 24"
@@ -58,10 +58,14 @@ pon(v4[:s(15.15)], 0)
 pon(L1, 15.22)
 pon(v4[s(17.55):s(24.36)], 17.55 - D4)
 pon(L2, 24.32, 0.015)                                    # la voz empieza a 24,40 s, como antes
-pon(v4[s(27.90):], 28.85)
-# ambiente de la tienda (v4 1,95-2,40 s, unos -57 dBFS) en bucle con fundidos de 50 ms, solo donde no hay nada y
-# bajo la tarjeta final; los últimos 0,5 s se apagan
-lazo = v4[s(1.95):s(2.40)]; X = s(0.05); n = len(lazo); r = np.linspace(0, 1, X)[:, None]
+pon(v4[s(27.95):], 28.90)                                # v4 es cero digital hasta 27,95 s: así el hueco se rellena
+# ambiente de la tienda, solo donde no hay nada y bajo la tarjeta final (los últimos 0,5 s se apagan): tres pausas de v4
+# sin voz (1,95-2,40, 3,00-3,27 y 11,55-11,80 s +4 dB, entre -60 y -56 dBFS) unidas y en bucle con fundidos de 50 ms,
+# para que no se note una repetición cada 0,4 s
+X = s(0.05); r = np.linspace(0, 1, X)[:, None]
+def unir(a, b):
+    a, b = a.copy(), b.copy(); a[-X:] = a[-X:] * r[::-1] + b[:X] * r; return np.concatenate([a, b[X:]])
+lazo = unir(unir(v4[s(1.95):s(2.40)], v4[s(3.00):s(3.27)]), v4[s(11.55):s(11.80)] * 10 ** (4 / 20)); n = len(lazo)
 tono = np.zeros((len(out) + n, 2), np.float32)
 for i in range(0, len(out), n - X):
     t = lazo.copy(); t[:X] *= r; t[-X:] *= r[::-1]; tono[i:i + n] += t

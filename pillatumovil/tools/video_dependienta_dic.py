@@ -42,56 +42,60 @@ PLANOS = [('1', 0, 116), ('2a', 117, 165), ('2b', 166, 282), ('3', 283, 357), ('
 def plano(n): return next(p for p, i, f in PLANOS if i <= n <= f)
 
 # subtítulos: texto del guion y fotogramas (inclusivos), medidos sobre la voz del montaje
-SUBS = [('¿Su iPhone vino', 0, 23), ('sin cargador?', 24, 54), ('Normal,', 55, 76), ('Apple ya no lo pone.', 77, 116),
-        ('Aquí tiene los dos:', 117, 152), ('adaptador', 153, 165), ('de 20 W', 166, 189), ('y cable,', 190, 213),
+SUBS = [('¿Su iPhone vino', 0, 25), ('sin cargador?', 26, 54), ('Normal,', 55, 76), ('Apple ya no lo pone.', 77, 116),
+        ('Aquí tiene los dos:', 117, 152), ('adaptador', 153, 165), ('de 20 W', 166, 191), ('y cable,', 192, 213),
         ('originales de Apple,', 214, 246), ('en su caja sin abrir.', 247, 282)]
 SUBS += ([('Compramos', 433, 441), ('por cantidad', 442, 464), ('y ganamos menos.', 465, 496),
           ('Envío gratis', 502, 525), ('en 24-48 h laborables.', 526, 583)] if a.d4 >= 0.04 else
          [('Compramos', 433, 443), ('por cantidad', 444, 466), ('y ganamos menos.', 467, 496),
           ('Envío gratis', 504, 527), ('en 24-48 h laborables.', 528, 583)])
-SUBS += [('Toque «Comprar».', 705, 720)]          # la voz acaba en el 720; no se cruza con el botón del cierre
+SUBS += [('Toque «Comprar».', 701, 720)]          # la voz va del 705 al 720; no se cruza con el botón del cierre
 Y_SUB = {'1': 852, '2a': 852, '2b': 742, '4a': 902, '4c': 1068, '6': 1068}
 Y_SELLO = {'1': 588, '2a': 462, '2b': 318, '4a': 520}      # sello del regalo, x 720-980
 X_SELLO = 720
 
 
-# ---- dibujo (todo en coordenadas 1080x1920; z() pasa a píxeles de salida)
+# ---- dibujo (todo en coordenadas 1080x1920). z() pasa a píxeles de salida; zd() a píxeles de dibujo: las capas se
+#      dibujan al doble (SS) y se reducen promediando, para que esquinas, bordes y el icono salgan suaves en 4K.
+SS = 2; E = K * SS
 def z(v): return v * K
+def zd(v): return v * E
 def unb(t, w=700):
-    f = ImageFont.truetype(f'{a.fuentes}/Unbounded.ttf', round(t * K)); f.set_variation_by_axes([w]); return f
+    f = ImageFont.truetype(f'{a.fuentes}/Unbounded.ttf', round(t * E)); f.set_variation_by_axes([w]); return f
 def arc(t, w=600):
-    f = ImageFont.truetype(f'{a.fuentes}/Archivo.ttf', round(t * K)); f.set_variation_by_axes([w, 100]); return f
-def lienzo(): im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
-def ctext(d, cx, y, t, f, col, **kw): d.text((z(cx) - d.textlength(t, font=f) / 2, z(y)), t, font=f, fill=col, **kw)
+    f = ImageFont.truetype(f'{a.fuentes}/Archivo.ttf', round(t * E)); f.set_variation_by_axes([w, 100]); return f
+def lienzo(): im = Image.new('RGBA', (1080 * E, 1920 * E), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+def reducir(im): return im.convert('RGBa').resize((W, H), Image.BOX)       # premultiplicado: sin halos en los bordes
+def ctext(d, cx, y, t, f, col, **kw): d.text((zd(cx) - d.textlength(t, font=f) / 2, zd(y)), t, font=f, fill=col, **kw)
 def caja(d, x0, y0, x1, y1, r, fondo, borde=None):
-    d.rounded_rectangle((z(x0), z(y0), z(x1), z(y1)), radius=z(r), fill=fondo,
-                        outline=borde, width=max(1, round(z(2))) if borde else 0)
+    d.rounded_rectangle((zd(x0), zd(y0), zd(x1), zd(y1)), radius=zd(r), fill=fondo,
+                        outline=borde, width=max(1, round(zd(2))) if borde else 0)
 
 def icono(d, x, y, s, col, fondo):
-    """Regalo en una rejilla de 40: tapa, caja, cinta central (hueco del color del fondo) y lazo."""
-    k = z(s) / 40; X, Y = z(x), z(y)
+    """Regalo en una rejilla de 40: tapa, caja (con una raya del fondo entre las dos), cinta central y lazo."""
+    k = zd(s) / 40; X, Y = zd(x), zd(y)
     R = lambda p, q, r, t: (X + p * k, Y + q * k, X + r * k, Y + t * k)
     d.rounded_rectangle(R(1, 11, 39, 19), radius=2 * k, fill=col)
-    d.rounded_rectangle(R(4, 18, 36, 39), radius=2 * k, fill=col)
+    d.rounded_rectangle(R(4, 21, 36, 39), radius=2 * k, fill=col)
     d.rectangle(R(17.5, 11, 22.5, 39), fill=fondo)
     d.ellipse(R(8, 1, 20, 12), outline=col, width=max(2, round(3.2 * k)))
     d.ellipse(R(20, 1, 32, 12), outline=col, width=max(2, round(3.2 * k)))
 
 def capa(im):
-    """PIL RGBA (tamaño del vídeo) -> recorte (rgb premultiplicado, alfa, x, y)."""
-    bb = im.getbbox(); x0, y0, x1, y1 = bb
+    """PIL RGBA al tamaño de dibujo -> recorte al tamaño de salida (rgb premultiplicado, alfa, x, y)."""
+    im = reducir(im); bb = im.getbbox(); x0, y0, x1, y1 = bb
     arr = np.asarray(im.crop(bb), dtype=np.float32) / 255.0
-    return arr[..., :3] * arr[..., 3:] * 255.0, arr[..., 3:], x0, y0
+    return arr[..., :3] * 255.0, arr[..., 3:], x0, y0
 
 def pegar(fr, c, dy=0):
     rgb, al, x, y = c; y += dy; h, w = al.shape[:2]
     sub = fr[y:y + h, x:x + w].astype(np.float32)
     fr[y:y + h, x:x + w] = np.clip(sub * (1 - al) + rgb + 0.5, 0, 255).astype(np.uint8)
 
-def c_sello():
+def c_sello():                                  # opaco: con alfa 240 se transparentaba el borde de la balda
     im, d = lienzo(); x0, y0 = X_SELLO, 0; cx = x0 + 130
-    caja(d, x0, y0, x0 + 260, y0 + 178, 28, NOCHE + (240,), ORO + (255,))
-    icono(d, cx - 18, y0 + 16, 36, ORO + (255,), NOCHE + (240,))
+    caja(d, x0, y0, x0 + 260, y0 + 184, 28, NOCHE + (255,), ORO + (255,))
+    icono(d, cx - 18, y0 + 16, 36, ORO + (255,), NOCHE + (255,))
     ctext(d, cx, y0 + 52, 'Cable de', unb(40), ORO)
     ctext(d, cx, y0 + 94, 'regalo', unb(40), ORO)
     ctext(d, cx, y0 + 140, 'con 2 o 3 packs', arc(26, 700), MARFIL)
@@ -100,22 +104,22 @@ def c_sello():
 def c_tira():                                   # plano 3: tira del precio sobre el neón desenfocado
     im, d = lienzo()
     caja(d, 120, 300, 960, 420, 36, NOCHE + (245,))
-    d.text((z(152), z(291)), '19,99 €', font=unb(100), fill=ORO)
-    d.text((z(640), z(322)), 'En Apple, 38,00 €', font=arc(27, 600), fill=MARFIL)
-    d.text((z(640), z(358)), f'(precio del {a.apple})', font=arc(27, 600), fill=MARFIL)
+    d.text((zd(152), zd(291)), '19,99 €', font=unb(100), fill=ORO)
+    d.text((zd(640), zd(322)), 'En Apple, 38,00 €', font=arc(27, 600), fill=MARFIL)
+    d.text((zd(640), zd(358)), f'precio del {a.apple}', font=arc(27, 600), fill=MARFIL)
     return capa(im)
 
 def c_precio_lado():                            # plano 3b: tarjeta pequeña junto a la cara
     im, d = lienzo(); cx = 843
     caja(d, 706, 470, 980, 666, 28, NOCHE + (245,))
-    ctext(d, cx, 488, '19,99 €', unb(54), ORO)
+    ctext(d, cx, 490, '19,99 €', unb(50), ORO)
     ctext(d, cx, 572, 'En Apple, 38,00 €', arc(27, 600), MARFIL)
     ctext(d, cx, 610, f'precio del {a.apple}', arc(24, 500), MARFIL)
     return capa(im)
 
 def c_regalo():                                 # plano 5: el sello crece a tarjeta en la misma columna
     im, d = lienzo(); cx = 805
-    caja(d, 630, 465, 980, 810, 32, NOCHE + (245,), ORO + (255,))
+    caja(d, 630, 465, 980, 816, 32, NOCHE + (245,), ORO + (255,))
     icono(d, cx - 21, 485, 42, ORO + (255,), NOCHE + (245,))
     ctext(d, cx, 533, 'Cable de', unb(50), ORO)
     ctext(d, cx, 587, 'regalo', unb(50), ORO)
@@ -126,29 +130,39 @@ def c_regalo():                                 # plano 5: el sello crece a tarj
     return capa(im)
 
 def c_sub(txt, y):
-    im, d = lienzo(); t = 58; f = unb(t, 800)
-    while d.textlength(txt, font=f) + z(12) > z(846): t -= 2; f = unb(t, 800)
-    ctext(d, 540, y, txt, f, BLANCO, stroke_width=round(z(6)), stroke_fill=(0, 0, 0))
+    """Palabra a palabra, con 8 px más entre palabras: con el borde de 6 px, las palabras se juntaban."""
+    im, d = lienzo(); t = 58; pal = txt.split(' ')
+    while True:
+        f = unb(t, 800); esp = d.textlength(' ', font=f) + zd(8)
+        ancho = sum(d.textlength(p, font=f) for p in pal) + esp * (len(pal) - 1)
+        if ancho + zd(12) <= zd(846) or t <= 44: break
+        t -= 2
+    x = zd(540) - ancho / 2
+    for p in pal:
+        d.text((x, zd(y)), p, font=f, fill=BLANCO, stroke_width=round(zd(6)), stroke_fill=(0, 0, 0))
+        x += d.textlength(p, font=f) + esp
     return capa(im)
 
 def cierre(ult):
     """Tarjeta final sobre el último fotograma desenfocado; todo en x 100-980, y 310-1140."""
     bg = Image.fromarray(ult).filter(ImageFilter.GaussianBlur(z(6)))
-    bg = Image.blend(bg, Image.new('RGB', bg.size, NOCHE), .55).convert('RGBA')
+    bg = np.asarray(Image.blend(bg, Image.new('RGB', bg.size, NOCHE), .55), np.float32)
+    bg += np.random.default_rng(0).normal(0, 0.8, (H, W, 1))                 # grano fino: sin escalones en lo oscuro
+    bg = Image.fromarray(np.clip(bg + .5, 0, 255).astype(np.uint8)).convert('RGBA')
     im, d = lienzo()
     ctext(d, 540, 296, 'pillatumovil', unb(84), MARFIL)
     ctext(d, 540, 436, 'Cargador 20 W + cable · originales de Apple', arc(34, 600), MARFIL)
     ctext(d, 540, 522, '19,99 €', unb(170), ORO)
     ctext(d, 540, 742, f'En Apple, 38,00 € (precio del {a.apple})', arc(30, 500), MARFIL)
-    caja(d, 100, 822, 980, 902, 40, MARFIL)
+    caja(d, 110, 822, 970, 902, 40, MARFIL)                                   # mismo ancho que el botón
     t = 'Cable de regalo con 2 o 3 packs · hasta el 6 de enero'; f = arc(30, 800)
-    gw = z(34) + z(14) + d.textlength(t, font=f); gx = (W - gw) / 2
-    icono(d, gx / K, 845, 34, NOCHE, MARFIL)
-    d.text((gx + z(34) + z(14), z(842)), t, font=f, fill=NOCHE)
+    gw = zd(34) + zd(14) + d.textlength(t, font=f); gx = (zd(1080) - gw) / 2
+    icono(d, gx / E, 845, 34, NOCHE, MARFIL)
+    d.text((gx + zd(34) + zd(14), zd(842)), t, font=f, fill=NOCHE)
     ctext(d, 540, 942, 'Envío gratis · llega en 24-48 h laborables', arc(34, 700), MARFIL)
     caja(d, 110, 1030, 970, 1140, 55, ORO)
     ctext(d, 540, 1062, 'pillatumovil.com  →', unb(46), NOCHE)
-    bg.alpha_composite(im)
+    bg.alpha_composite(reducir(im).convert('RGBA'))
     return np.asarray(bg.convert('RGB')).copy()
 
 SELLO, TIRA, PRECIO_LADO, REGALO = c_sello(), c_tira(), c_precio_lado(), c_regalo()
@@ -170,11 +184,17 @@ def neon_desenfocado(fr):
     bl = cv2.GaussianBlur(zona, (0, 0), z(14)) * 0.92
     fr[:Y_NEON_FIN] = np.clip(zona * (1 - MASCARA_NEON) + bl * MASCARA_NEON + .5, 0, 255).astype(np.uint8)
 
+def sin_sombra_p(fr):
+    """Plano 3: la sombra del palo de la «p» del neón asomaba bajo la tira como una mancha; se tapa con la pared de al lado."""
+    x0, x1, y0, y1, dx = z(140), z(190), z(421), z(500), z(50)
+    yy = np.linspace(0, 1, y1 - y0)[:, None]; xx = np.linspace(0, 1, x1 - x0)[None, :]
+    m = (np.clip(np.minimum(xx, 1 - xx) / .25, 0, 1) * np.clip((1 - yy) / .25, 0, 1))[..., None]
+    fr[y0:y1, x0:x1] = (fr[y0:y1, x0:x1] * (1 - m) + fr[y0:y1, x0 + dx:x1 + dx] * m + .5).astype(np.uint8)
+
 def componer(fr, n):
     p = plano(n)
     if p == '2b': fr = acercar(fr, 1 + 0.06 * (n - 166) / (282 - 166), 540, 865)
-    if p == '3': neon_desenfocado(fr)
-    if p == '3': pegar(fr, TIRA)
+    if p == '3': neon_desenfocado(fr); sin_sombra_p(fr); pegar(fr, TIRA)
     if p == '3b': pegar(fr, PRECIO_LADO)
     if p == '5': pegar(fr, REGALO)
     if p in Y_SELLO: pegar(fr, SELLO, round(z(Y_SELLO[p])))
@@ -186,7 +206,7 @@ N_FUNDIDO = 721                                  # 721-726: fundido cruzado; 727
 def tarjeta(CARD, n):
     u = min(1.0, max(0.0, (n - N_FUNDIDO) / (N_TOTAL - 1 - N_FUNDIDO)))
     s = 1 + 0.025 * (0.5 * suave(u) + 0.5 * u)
-    return acercar(CARD, s, 540, 722)
+    return acercar(CARD, s, 540, 960)
 
 def guias(fr):
     im = Image.fromarray(fr); d = ImageDraw.Draw(im)
