@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>ITORO STORE · Packaging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--negro:#0b0b0b;--grafito:#151517;--oro:#c9a227;--crema:#efe6cf;--gris:#8e8e93;--linea:rgba(201,162,39,.35)}
+html,body{background:#0b0b0b}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--crema);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:#0d0d0e}
+.page.claro{background:#f4f1ea;color:#1b1b1b}
+.pad{position:absolute;inset:14mm 16mm}
+.eyebrow{font:500 7pt Montserrat;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+h1{font:600 30pt Cinzel;letter-spacing:.06em;line-height:1.05}
+h2{font:600 19pt Cinzel;letter-spacing:.05em}
+h3{font:600 9pt Montserrat;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:2.5mm}
+p,li{font:400 8.6pt/1.55 Montserrat}
+.claro h3{color:#9a7a17}
+.folio{position:absolute;left:16mm;right:16mm;bottom:7mm;display:flex;justify-content:space-between;font:500 6.5pt Montserrat;letter-spacing:.25em;text-transform:uppercase;color:rgba(239,230,207,.45)}
+.claro .folio{color:rgba(0,0,0,.45)}
+.oro-txt{background:linear-gradient(100deg,#8a6a16 0%,#d8b545 22%,#f7e9ae 42%,#c49a28 58%,#eed58a 76%,#8f6c19 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{height:.3mm;background:linear-gradient(90deg,transparent,var(--oro),transparent);opacity:.7}
+.cota{position:absolute;font:500 6.5pt Montserrat;color:#9a7a17;letter-spacing:.05em}
+.cota.h{border-top:.25mm solid #9a7a17;text-align:center;padding-top:1mm}
+.cota.v{border-left:.25mm solid #9a7a17;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding-left:1mm}
+.call{position:absolute;font:500 6.6pt/1.35 Montserrat;color:#1b1b1b;max-width:46mm}
+.call b{color:#9a7a17;font-weight:600}
+.call:before{content:"";position:absolute;left:-7mm;top:1.6mm;width:5mm;height:.25mm;background:#9a7a17}
+table{border-collapse:collapse;width:100%}
+td,th{font:400 7.6pt/1.4 Montserrat;padding:1.7mm 2mm;border-bottom:.2mm solid rgba(0,0,0,.12);text-align:left;vertical-align:top}
+th{font-weight:600;color:#9a7a17;width:38mm}
+.sw{display:inline-block;width:9mm;height:9mm;border-radius:1.5mm;vertical-align:middle;margin-right:2mm;border:.2mm solid rgba(0,0,0,.15)}
+
+/* ---------- Superficies de la caja (escala real en mm) ---------- */
+.tapa{position:relative;width:191mm;height:104mm;border-radius:1.2mm;
+  background:radial-gradient(120% 140% at 28% 18%,#242426 0%,#121213 46%,#080808 100%);
+  box-shadow:inset 0 0 0 .35mm rgba(255,255,255,.04)}
+.tapa .marco{position:absolute;inset:6mm;border:.35mm solid rgba(201,162,39,.55);border-radius:.6mm}
+.tapa .marco:after{content:"";position:absolute;inset:1.2mm;border:.15mm solid rgba(201,162,39,.3)}
+.tapa .emb{position:absolute;left:50%;top:21mm;width:44mm;transform:translateX(-50%);filter:drop-shadow(0 .4mm .3mm rgba(0,0,0,.65)) drop-shadow(0 -.2mm .2mm rgba(255,240,190,.12))}
+.marca{position:absolute;left:0;right:0;text-align:center}
+.marca .it{font:600 13pt Cinzel;letter-spacing:.42em;padding-left:.42em}
+.marca .st{display:flex;align-items:center;justify-content:center;gap:3mm;font:500 5.2pt Montserrat;letter-spacing:.85em;padding-left:.85em;margin-top:1.2mm}
+.marca .st:before,.marca .st:after{content:"";width:9mm;height:.25mm;background:linear-gradient(90deg,#8a6a16,#e9cf7d,#8a6a16)}
+.tapa .marca{top:67mm}
+.tapa .lema{position:absolute;bottom:9.5mm;left:0;right:0;text-align:center;font:500 4.6pt Montserrat;letter-spacing:.6em;color:rgba(201,162,39,.55)}
+.uv{position:absolute;inset:0;border-radius:1.2mm;opacity:.035;background:
+  repeating-linear-gradient(135deg,transparent 0 3.2mm,rgba(255,255,255,.9) 3.2mm 3.35mm)}
+
+.interior{position:relative;width:185mm;height:98mm;border-radius:.8mm;
+  background:radial-gradient(130% 130% at 50% 0%,#1d1d20 0%,#0e0e0f 60%,#09090a 100%)}
+.interior .msg{position:absolute;left:14mm;top:13mm;width:100mm}
+.interior .gr{font:italic 600 17pt/1.12 "Cormorant Garamond";color:var(--crema)}
+.interior .gr span{font-style:normal;font-family:Cinzel;font-size:13.5pt;letter-spacing:.12em}
+.interior .tx{margin-top:4.2mm;font:400 6.6pt/1.65 Montserrat;color:rgba(239,230,207,.82);width:92mm}
+.interior .tx b{color:var(--crema);font-weight:600}
+.interior .firma{margin-top:4.5mm;font:italic 500 9.5pt "Cormorant Garamond";color:var(--oro)}
+.interior .qrbox{position:absolute;right:14mm;top:17mm;width:46mm;text-align:center}
+.qrw{width:30mm;height:30mm;margin:0 auto;padding:2.2mm;background:#f6efd9;border-radius:1.6mm;color:#0b0b0b;box-shadow:0 0 0 .35mm rgba(201,162,39,.7)}
+.qrw svg{width:100%;height:100%;display:block}
+.stars{margin-top:3mm;font-size:8pt;letter-spacing:.4em;padding-left:.4em}
+.qrbox .q1{font:600 6.4pt Montserrat;letter-spacing:.2em;text-transform:uppercase;margin-top:1.6mm;color:var(--crema)}
+.qrbox .q2{font:400 5.6pt Montserrat;color:rgba(239,230,207,.65);margin-top:.8mm}
+.interior .pie{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font:500 5.4pt Montserrat;letter-spacing:.22em;color:rgba(239,230,207,.6);border-top:.2mm solid rgba(201,162,39,.35);padding-top:3mm}
+.interior .pie i{font-style:normal;color:var(--oro)}
+
+.bandeja{position:relative;width:185mm;height:98mm;border-radius:.8mm;background:linear-gradient(180deg,#141416,#0c0c0d)}
+.cav{position:absolute;border-radius:9mm;background:linear-gradient(160deg,#050505,#101011);box-shadow:inset 0 1.2mm 2.4mm rgba(0,0,0,.9),inset 0 -.3mm .3mm rgba(255,255,255,.05)}
+.cir{position:absolute;border-radius:50%;background:linear-gradient(160deg,#050505,#111);box-shadow:inset 0 1.2mm 2.4mm rgba(0,0,0,.9)}
+.slot{position:absolute;border-radius:.8mm;background:#060606;box-shadow:inset 0 .6mm 1mm rgba(0,0,0,.9)}
+.cinta{position:absolute;width:6mm;height:16mm;background:linear-gradient(90deg,#8a6a16,#e6c86d 45%,#a37f1d);border-radius:0 0 .6mm .6mm}
+
+/* iPhone esquematico (solo para mostrar el encaje) */
+.phone{position:absolute;border-radius:8.5mm;background:linear-gradient(150deg,#3a3a3e,#1c1c1f 45%,#2c2c30);box-shadow:0 .6mm 1.6mm rgba(0,0,0,.8),inset 0 0 0 .6mm #4a4a4f}
+.phone .cam{position:absolute;left:4mm;top:4mm;width:24mm;height:24mm;border-radius:6mm;background:linear-gradient(150deg,#2b2b2f,#18181a);box-shadow:inset 0 0 0 .3mm #55555a}
+.phone .cam i{position:absolute;width:9mm;height:9mm;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3b4a66,#05070c 60%);box-shadow:0 0 0 .7mm #222,0 0 0 1mm #555}
+
+/* ---------- Render 3D de la caja cerrada ---------- */
+.escena{position:absolute;perspective:2200px}
+.caja3d{position:absolute;transform-style:preserve-3d}
+.cara{position:absolute;backface-visibility:hidden}
+.lbl{font:600 7pt Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#9a7a17;margin-bottom:2.5mm}
+.mini{width:85mm;height:45mm;overflow:hidden;border-radius:1mm;box-shadow:0 1.5mm 4mm rgba(0,0,0,.25)}
+.mini>.bandeja{transform:scale(.4595);transform-origin:0 0}
+.pt{font:400 7.4pt/1.5 Montserrat;color:#333;margin-top:4mm}
+.pt b{color:#1b1b1b}
+</style></head>
+<body>
+
+<!-- 1. PORTADA -->
+<section class="page">
+  <div style="position:absolute;inset:0;background:radial-gradient(70% 80% at 68% 52%,rgba(201,162,39,.16),rgba(0,0,0,0) 60%)"></div>
+  <div class="pad">
+    <div class="eyebrow">Briefing de packaging · 2026</div>
+    <h1 class="oro-txt" style="margin-top:6mm">ITORO STORE</h1>
+    <div style="font:italic 500 17pt 'Cormorant Garamond';margin-top:2mm;color:var(--crema)">La caja de un iPhone original</div>
+    <div class="rule" style="width:70mm;margin:8mm 0"></div>
+    <p style="width:92mm;color:rgba(239,230,207,.8)">Caja rígida de tapa abatible con cierre magnético, forrada en papel negro soft-touch y con el toro de la marca estampado en oro caliente con relieve. Pensada para que abrir un iPhone de ITORO se sienta como abrir algo de lujo.</p>
+    <div style="position:absolute;left:0;bottom:8mm;display:grid;grid-template-columns:auto auto auto;gap:2mm 10mm">
+      <div><div class="eyebrow" style="color:rgba(239,230,207,.5)">Formato</div><p>191 × 104 × 46 mm</p></div>
+      <div><div class="eyebrow" style="color:rgba(239,230,207,.5)">Acabado</div><p>Soft-touch negro · Foil oro</p></div>
+      <div><div class="eyebrow" style="color:rgba(239,230,207,.5)">Cierre</div><p>Imanes ocultos</p></div>
+    </div>
+  </div>
+  {{RENDER_CERRADA}}
+  <div class="folio"><span>itorostore.com</span><span>01 · Portada</span></div>
+</section>
+
+<!-- 2. ABIERTA -->
+<section class="page">
+  <div class="pad" style="display:flex;gap:12mm">
+    <div style="width:70mm;flex:none">
+      <div class="eyebrow">El momento de abrirla</div>
+      <h2 style="margin-top:3mm">Concepto</h2>
+      <div class="rule" style="margin:5mm 0"></div>
+      <p style="color:rgba(239,230,207,.82)">Negro profundo, oro y nada más. La tapa se abre como un libro y descubre dos cosas: el mensaje de agradecimiento con el QR para dejar la reseña en Google, y el iPhone encajado en su hueco.</p>
+      <p style="color:rgba(239,230,207,.82);margin-top:3mm">Todo el interior va también en negro mate, con los textos en oro y crema, para que el iPhone sea lo único que brilla.</p>
+      <h3 style="margin-top:7mm">Piezas del pedido</h3>
+      <ul style="list-style:none;color:rgba(239,230,207,.82)">
+        <li>01 · Caja rígida con tapa imantada</li>
+        <li>02 · Interior de tapa impreso + QR</li>
+        <li>03 · Bandeja A (iPhone suelto)</li>
+        <li>04 · Bandeja B (caja Apple precintada)</li>
+        <li>05 · Tarjeta de garantía 85 × 55 mm</li>
+        <li>06 · Pegatina sello Ø 40 mm</li>
+      </ul>
+    </div>
+    <div style="flex:1;position:relative">
+      <div style="position:absolute;right:0;top:4mm;transform:scale(.88);transform-origin:top right;box-shadow:0 6mm 14mm rgba(0,0,0,.6);border-radius:1.2mm;overflow:hidden">
+        <div style="padding:3mm;background:linear-gradient(180deg,#1a1a1c,#101012)">
+          {{INTERIOR}}
+          <div style="height:2.4mm;background:linear-gradient(180deg,#000,#1d1d20)"></div>
+          {{BANDEJA_A_CON_PHONE}}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>itorostore.com</span><span>02 · Concepto</span></div>
+</section>
+
+<!-- 3. TAPA EXTERIOR -->
+<section class="page claro">
+  <div class="pad">
+    <div class="eyebrow" style="color:#9a7a17">Arte final · escala 1:1</div>
+    <h2 style="margin-top:2mm">Tapa exterior</h2>
+  </div>
+  <div style="position:absolute;left:30mm;top:52mm">
+    {{TAPA}}
+    <div class="cota h" style="left:0;top:108mm;width:191mm">191 mm</div>
+    <div class="cota v" style="left:-7mm;top:0;height:104mm">104 mm</div>
+  </div>
+  <div class="call" style="left:236mm;top:56mm"><b>Papel</b><br>Negro soft-touch 157 g sobre cartón rígido 2 mm</div>
+  <div class="call" style="left:236mm;top:76mm"><b>Toro</b><br>Estampación en caliente oro brillo + relieve (gofrado) 0,5 mm</div>
+  <div class="call" style="left:236mm;top:100mm"><b>ITORO STORE</b><br>Oro brillo, sin relieve</div>
+  <div class="call" style="left:236mm;top:118mm"><b>Marco doble</b><br>Oro brillo, línea 0,35 + 0,15 mm a 6 mm del borde</div>
+  <div class="call" style="left:236mm;top:142mm"><b>Opcional</b><br>Barniz UV selectivo en líneas diagonales, casi invisible (solo se ve al girar la caja)</div>
+  <div class="folio"><span>Colores: Negro Pantone Black 6 C · Oro foil Kurz Luxor 220 / ref. Pantone 871 C</span><span>03 · Tapa</span></div>
+</section>
+
+<!-- 4. INTERIOR DE TAPA -->
+<section class="page claro">
+  <div class="pad">
+    <div class="eyebrow" style="color:#9a7a17">Arte final · escala 1:1</div>
+    <h2 style="margin-top:2mm">Interior de la tapa</h2>
+  </div>
+  <div style="position:absolute;left:30mm;top:52mm">
+    {{INTERIOR}}
+    <div class="cota h" style="left:0;top:102mm;width:185mm">185 mm (interior)</div>
+    <div class="cota v" style="left:-7mm;top:0;height:98mm">98 mm</div>
+  </div>
+  <div class="call" style="left:232mm;top:56mm"><b>Titular</b><br>Oro brillo (foil). Cormorant Garamond Italic + Cinzel</div>
+  <div class="call" style="left:232mm;top:78mm"><b>Texto</b><br>Impresión crema (Pantone 7527 C) sobre negro</div>
+  <div class="call" style="left:232mm;top:98mm"><b>QR</b><br>Lleva a la ficha de Google para dejar reseña. Impreso en negro sobre placa crema, tamaño mínimo 30 × 30 mm. Probar con el móvil antes de imprimir.</div>
+  <div class="call" style="left:232mm;top:130mm"><b>Pie</b><br>Contacto en crema; los puntos separadores en oro</div>
+  <div class="folio"><span>Fuentes: Cinzel · Cormorant Garamond · Montserrat (Google Fonts, uso comercial libre)</span><span>04 · Interior</span></div>
+</section>
+
+<!-- 5. BANDEJAS -->
+<section class="page claro">
+  <div class="pad">
+    <div class="eyebrow" style="color:#9a7a17">Plano técnico · escala 1:2</div>
+    <h2 style="margin-top:2mm">Bandejas interiores</h2>
+    <p style="margin-top:2mm;color:#444;width:240mm">Cartón rígido forrado en papel negro mate; encajan a presión en la base. Dos versiones intercambiables con el mismo tamaño exterior (185 × 98 mm). Profundidad interior total de la caja: 42 mm.</p>
+  </div>
+  <div style="position:absolute;left:16mm;top:56mm;display:grid;grid-template-columns:repeat(3,85mm);gap:8mm">
+    <div><div class="lbl">A · Nivel superior</div><div class="mini">{{BANDEJA_A}}</div>
+      <p class="pt">Hueco para iPhone hasta Pro Max: <b>166 × 81 mm</b>, esquinas R11, profundidad 10 mm. Dos muescas laterales para los dedos. Cinta de raso oro para levantar la bandeja.</p></div>
+    <div><div class="lbl">A · Nivel inferior</div><div class="mini">{{BANDEJA_A_INF}}</div>
+      <p class="pt">Debajo de la bandeja del iPhone: hueco redondo <b>Ø 58 × 14 mm</b> para el cable enrollado, alojamiento <b>88 × 58 mm</b> para la tarjeta de garantía y ranura para la herramienta SIM.</p></div>
+    <div><div class="lbl">B · Caja Apple precintada</div><div class="mini">{{BANDEJA_B}}</div>
+      <p class="pt">Marco perimetral de 3 mm. Hueco orientativo <b>179 × 92 × 36 mm</b>: ajustarlo a una caja real de iPhone Pro Max (se envía de muestra). Entra justa, sin holgura, con cinta de raso por debajo.</p></div>
+  </div>
+  <div style="position:absolute;left:16mm;right:16mm;top:150mm;padding:4mm 5mm;border:.25mm solid rgba(154,122,23,.45);border-radius:1.5mm;display:flex;gap:8mm;align-items:center">
+    <div class="eyebrow" style="color:#9a7a17;white-space:nowrap">Uso</div>
+    <p style="color:#333">Bandeja <b>A</b> para los iPhone de segunda mano (van sueltos, con su cable y la tarjeta de garantía). Bandeja <b>B</b> para los iPhone nuevos, que viajan dentro de su caja de Apple sin abrir. Así la misma caja exterior sirve para todo.</p>
+  </div>
+  <div class="folio"><span>Medidas en mm · tolerancia ±0,5 mm</span><span>05 · Bandejas</span></div>
+</section>
+
+<!-- 6. EXTRAS -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">Arte final · escala 1:1</div>
+    <h2 style="margin-top:2mm">Tarjeta de garantía y sello</h2>
+  </div>
+  <div style="position:absolute;left:24mm;top:52mm;display:flex;gap:10mm;align-items:flex-start">
+    {{TARJETA_FRENTE}}
+    {{TARJETA_DORSO}}
+    {{SELLO}}
+  </div>
+  <div style="position:absolute;left:24mm;top:118mm;display:grid;grid-template-columns:85mm 85mm 60mm;gap:10mm">
+    <div><h3>Tarjeta · frente</h3><p style="color:rgba(239,230,207,.8)">85 × 55 mm, cartulina negra 600 g (o dúplex 2 × 300 g), foil oro en el toro y en el nombre. Esquinas redondeadas 3 mm.</p></div>
+    <div><h3>Tarjeta · dorso</h3><p style="color:rgba(239,230,207,.8)">Texto en crema. Hueco para escribir a mano el modelo, el IMEI y la fecha de compra.</p></div>
+    <div><h3>Pegatina sello</h3><p style="color:rgba(239,230,207,.8)">Ø 40 mm, papel negro mate con toro en foil oro. Cierra el papel de seda negro que envuelve el iPhone.</p></div>
+  </div>
+  <div class="folio"><span>itorostore.com</span><span>06 · Extras</span></div>
+</section>
+
+<!-- 7. ESPECIFICACIONES -->
+<section class="page claro">
+  <div class="pad" style="display:grid;grid-template-columns:1.25fr 1fr;gap:12mm">
+    <div>
+      <div class="eyebrow" style="color:#9a7a17">Para el presupuesto</div>
+      <h2 style="margin:2mm 0 5mm">Especificaciones</h2>
+      <table>
+        <tr><th>Tipo de caja</th><td>Rígida, tapa abatible tipo libro con cierre magnético (2 imanes de neodimio ocultos)</td></tr>
+        <tr><th>Medidas exteriores</th><td>191 × 104 × 46 mm (L × An × Al)</td></tr>
+        <tr><th>Medidas interiores</th><td>185 × 98 × 42 mm</td></tr>
+        <tr><th>Estructura</th><td>Cartón gris rígido 2 mm (greyboard 1.200 g)</td></tr>
+        <tr><th>Forro exterior</th><td>Papel negro 157 g con laminado soft-touch mate</td></tr>
+        <tr><th>Forro interior</th><td>Papel negro mate impreso a 1 tinta crema + foil oro</td></tr>
+        <tr><th>Estampación</th><td>Foil oro brillo en caliente; toro de la tapa con relieve 0,5 mm</td></tr>
+        <tr><th>Barniz</th><td>Opcional: UV selectivo brillo en diagonales sobre la tapa</td></tr>
+        <tr><th>Bandejas</th><td>A (iPhone suelto) y B (caja Apple). Cartón forrado en negro mate, con cinta de raso oro</td></tr>
+        <tr><th>Extras</th><td>Tarjeta 85 × 55 mm 600 g con foil · Pegatina Ø 40 mm con foil · Papel de seda negro</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:17mm">Colores</h3>
+      <p style="margin-bottom:2mm"><span class="sw" style="background:#0b0b0b"></span>Negro · Pantone Black 6 C</p>
+      <p style="margin-bottom:2mm"><span class="sw" style="background:linear-gradient(120deg,#8a6a16,#e9cf7d,#a37f1d)"></span>Oro foil · Kurz Luxor 220 (ref. Pantone 871 C)</p>
+      <p style="margin-bottom:6mm"><span class="sw" style="background:#efe6cf"></span>Crema textos · Pantone 7527 C</p>
+      <h3>Qué pedimos en el presupuesto</h3>
+      <ul style="padding-left:4mm;color:#333">
+        <li>Precio por unidad para 100, 250 y 500 cajas</li>
+        <li>Precio de cada extra por separado (bandeja B, tarjeta, sello, seda)</li>
+        <li>Muestra física antes de la producción</li>
+        <li>Prueba del QR impreso</li>
+        <li>Plazo de entrega y envío a Cádiz</li>
+      </ul>
+      <h3 style="margin-top:6mm">Archivos que se entregan</h3>
+      <p style="color:#333">Este dossier en PDF · Logo del toro en vector (SVG) · QR en vector (SVG). Si el fabricante necesita el troquel en su formato, que nos lo envíe y colocamos el arte sobre él.</p>
+      <div style="margin-top:7mm;padding:4mm 5mm;background:#0d0d0e;border-radius:1.5mm;color:var(--crema)">
+        <div class="eyebrow">Contacto</div>
+        <p style="margin-top:1.5mm">Fernando · ITORO STORE<br>WhatsApp 624 15 06 03 · itorostoree@gmail.com</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>itorostore.com</span><span>07 · Especificaciones</span></div>
+</section>
+</body></html>
