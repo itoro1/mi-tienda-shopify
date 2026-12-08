@@ -155,7 +155,7 @@ index 0000000..f67fc6e
 +        endif
 +      -%}
 +      {%- if psku contains 'PACK-' and con_regalo -%}
-+        <p class="ps-regalo-cond" data-ps-regalo>Por cada «2&nbsp;packs» o «3&nbsp;packs» que compre le regalamos 1 cable {{ cable }} de 1&nbsp;m, original de Apple. La opción «1&nbsp;pack» no lleva regalo, aunque compre varias unidades. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
++        <p class="ps-regalo-cond" data-ps-regalo>Por cada «2&nbsp;packs» o «3&nbsp;packs» que compre, le regalamos 1 cable {{ cable }} de 1&nbsp;m, original de Apple. La opción «1&nbsp;pack» no lleva regalo, aunque compre varias unidades. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
 +      {%- endif -%}
 +
 +    {%- when 'carrito' -%}
