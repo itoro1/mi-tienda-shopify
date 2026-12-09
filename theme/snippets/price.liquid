@@ -289,9 +289,10 @@
     {%- endcomment -%}
     {%- if use_variant and product.type == 'Smartphone' -%}
       {%- assign it_kl_fee = target.price | times: 53 | divided_by: 1000 | divided_by: 100 | plus: 1 | times: 100 -%}
+      {%- assign it_pp_fee = target.price | times: 52 | divided_by: 1000 | divided_by: 100 | plus: 1 | times: 100 -%}
       <div class="it-kl">
         <span class="it-kl__b" aria-hidden="true">Klarna</span>
-        <span class="it-kl__t">¿A plazos con Klarna? Márcalo en el carrito. <span>Klarna nos cobra comisión: gastos de gestión del 5,3&nbsp;% (unos {{ it_kl_fee | money_without_trailing_zeros }})</span></span>
+        <span class="it-kl__t">¿Pagas con Klarna o PayPal? Márcalo en el carrito. <span>Nos cobran comisión: gastos de gestión Klarna 5,3&nbsp;% (unos {{ it_kl_fee | money_without_trailing_zeros }}) · PayPal 5,2&nbsp;% (unos {{ it_pp_fee | money_without_trailing_zeros }})</span></span>
       </div>
       {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
