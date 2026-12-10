@@ -48,7 +48,7 @@
   .itp__rail{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .itp__rail::-webkit-scrollbar{display:none}
   .itp__m{scroll-snap-align:start;background:var(--itp-card);border:1px solid var(--itp-line);border-radius:16px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;min-height:100%}
-  .itp__m img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+  .itp__mi{display:block;width:100%;aspect-ratio:1;border-radius:10px;background:#f4f4f5;overflow:hidden}.itp__mi img{display:block;width:100%!important;height:100%!important;object-fit:contain;padding:8px}
   .itp__mt{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
   .itp__mt--n{color:#4ade80}.itp__mt--u{color:#7cc4ff}
   .itp__mn{font-size:14px;font-weight:700;line-height:1.2;color:var(--itp-tx)}
@@ -63,7 +63,7 @@
 
   @media (min-width:750px){
     .itp__ctas{grid-template-columns:auto auto;justify-content:start}
-    .itp__rail{grid-auto-columns:calc((100% - 50px)/6);overflow:visible;margin:0;padding:2px 0 6px}
+    .itp__rail{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);grid-auto-columns:auto;overflow:visible;margin:0;padding:2px 0 6px}
     .itp__trust{grid-template-columns:repeat(4,1fr);margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--itp-line)}
     .itp__models{padding-bottom:34px}
   }
@@ -116,9 +116,11 @@
           {%- for p in col.products limit: section.settings.modelos_max -%}
             {%- assign hs = p.collections | map: 'handle' -%}
             <a class="itp__m" href="{{ p.url }}">
-              {%- if p.featured_image -%}
-                {{ p.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: p.title, widths: '180, 360', sizes: '(min-width: 750px) 180px, 42vw' }}
-              {%- endif -%}
+              <span class="itp__mi">
+                {%- if p.featured_image -%}
+                  {{ p.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: p.title, widths: '180, 360', sizes: '(min-width: 750px) 180px, 42vw' }}
+                {%- endif -%}
+              </span>
               {%- if hs contains 'iphones-nuevos-sellados' -%}
                 <span class="itp__mt itp__mt--n">Precintado</span>
               {%- else -%}
