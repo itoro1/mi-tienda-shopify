@@ -1,5 +1,20 @@
+{%- comment -%}
+  Los productos se buscan dentro de la coleccion y no con all_products:
+  all_products solo admite 20 productos distintos por pagina, la portada
+  ya pasaba de ese limite y el grupo Lightning salia con los cables USB-C.
+{%- endcomment -%}
 {%- liquid
-  assign feat = all_products['cargador-usb-c-20w-apple-original']
+  assign acc = collections['cargadores-y-cables']
+  assign feat = nil
+  for cp in acc.products
+    if cp.handle == 'cargador-usb-c-20w-apple-original'
+      assign feat = cp
+      break
+    endif
+  endfor
+  if feat == nil
+    assign feat = all_products['cargador-usb-c-20w-apple-original']
+  endif
   assign feat_disc = 0
   if feat != empty and feat.compare_at_price > feat.price
     assign feat_disc = feat.compare_at_price | minus: feat.price | times: 100.0 | divided_by: feat.compare_at_price | round
@@ -67,8 +82,9 @@
       </div>
       <div class="it-acc-grid">
         {%- for h in usbc -%}
-          {%- assign p = all_products[h] -%}
-          {%- if p == empty -%}{%- continue -%}{%- endif -%}
+          {%- assign p = nil -%}
+          {%- for cp in acc.products -%}{%- if cp.handle == h -%}{%- assign p = cp -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if p == nil or p == empty -%}{%- continue -%}{%- endif -%}
           {%- assign disc = 0 -%}
           {%- if p.compare_at_price > p.price -%}{%- assign disc = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round -%}{%- endif -%}
           <a href="{{ p.url }}" class="it-acc-card">
@@ -101,8 +117,9 @@
       </div>
       <div class="it-acc-grid">
         {%- for h in light -%}
-          {%- assign p = all_products[h] -%}
-          {%- if p == empty -%}{%- continue -%}{%- endif -%}
+          {%- assign p = nil -%}
+          {%- for cp in acc.products -%}{%- if cp.handle == h -%}{%- assign p = cp -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if p == nil or p == empty -%}{%- continue -%}{%- endif -%}
           {%- assign disc = 0 -%}
           {%- if p.compare_at_price > p.price -%}{%- assign disc = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round -%}{%- endif -%}
           <a href="{{ p.url }}" class="it-acc-card">

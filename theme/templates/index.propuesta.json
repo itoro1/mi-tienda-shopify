@@ -1,0 +1,312 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "it_portada_Hm3kQz": {
+      "type": "it-portada",
+      "settings": {
+        "foto": "shopify://shop_images/itoro-18-pro-512-burdeos-precintado.jpg",
+        "foto_tag2": "iPhone 18 Pro · Burdeos · precintado",
+        "cta_url": "shopify://collections/todos-los-iphones"
+      }
+    },
+    "it_destacados_q7Lm2x": {
+      "type": "it-destacados",
+      "name": "iPhone destacados",
+      "blocks": {
+        "b18pb": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro",
+            "variant_id": "59297114816837",
+            "title": "iPhone 18 Pro",
+            "specs": "512 GB · Burdeos · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-512-burdeos-precintado.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-512-burdeos-trasera.jpg",
+            "ref_price": "1599",
+            "ref_label": "en otros colores"
+          }
+        },
+        "b17lav": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17-segunda-mano",
+            "variant_id": "58311080247621",
+            "title": "iPhone 17",
+            "specs": "256 GB · Lavanda · Batería 100% · Original, no reacondicionado",
+            "badge": "Como nuevo",
+            "tone": "azul",
+            "image": "shopify://shop_images/itoro-17-lavanda-256-trasera.jpg",
+            "image2": "shopify://shop_images/itoro-17-lavanda-256-pantalla.jpg",
+            "ref_price": "",
+            "ref_label": "en otros colores"
+          }
+        },
+        "b17pm": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17-pro-max",
+            "variant_id": "57856140607813",
+            "title": "iPhone 17 Pro Max",
+            "specs": "256 GB · Azul Profundo · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-17-pro-max-azul-profundo-precintado.jpg",
+            "ref_price": "1249",
+            "ref_label": "en otros colores",
+            "image2": "shopify://shop_images/itoro-17-pro-max-azul-profundo-trasera.jpg"
+          }
+        },
+        "b17": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17",
+            "variant_id": "57856139198789",
+            "title": "iPhone 17",
+            "specs": "256 GB · Negro · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "verde",
+            "image": "shopify://shop_images/itoro-iphone-17-negro-256-precintado.jpg",
+            "image2": "shopify://shop_images/itoro-iphone-17-negro-256-trasera.jpg",
+            "ref_price": "",
+            "ref_label": "en otros colores"
+          }
+        },
+        "b18pp": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro",
+            "variant_id": "59297114620229",
+            "title": "iPhone 18 Pro",
+            "specs": "256 GB · Plata · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-256-plata-frontal.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-256-plata-lateral.jpg",
+            "ref_price": "1349",
+            "ref_label": "en otros colores"
+          }
+        }
+      },
+      "block_order": [
+        "b18pp",
+        "b18pb",
+        "b17lav",
+        "b17pm",
+        "b17"
+      ],
+      "settings": {
+        "eyebrow": "Ofertas de la semana",
+        "title": "iPhone destacados",
+        "subtitle": "Unidades reales, fotografiadas por nosotros. Envío gratis con seguimiento."
+      }
+    },
+    "it_google_reviews_gL5xTr": {
+      "type": "it-google-reviews",
+      "name": "Valoraciones Google",
+      "settings": {
+        "show_section": true,
+        "eyebrow": "Valorados en Google",
+        "title": "Rese&ntilde;as verificadas en Google",
+        "cta_text": "Dejar mi rese&ntilde;a en Google"
+      }
+    },
+    "it_estado_Pq8Lw2": {
+      "type": "it-estado",
+      "settings": {
+        "url_nuevos": "shopify://collections/iphones-nuevos-sellados",
+        "url_usados": "shopify://collections/iphones-segunda-mano-1"
+      }
+    },
+    "it_unboxing_cl7Vd2": {
+      "type": "it-unboxing",
+      "name": "Vídeos de clientes",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-1.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 17 Pro Max",
+            "detail": "Desprecintado en directo"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-2.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 17 Pro Max",
+            "detail": "Recién llegado a casa del cliente"
+          }
+        },
+        "v3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-3.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 17 Pro",
+            "detail": "Naranja Cósmico · desprecintado en casa"
+          }
+        },
+        "v4": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-4.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 17 Pro Max",
+            "detail": "Naranja Cósmico · desprecintado por el cliente"
+          }
+        },
+        "v5": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-entrega-18pro.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 18 Pro",
+            "detail": "Burdeos · entregado en mano"
+          }
+        },
+        "v6": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-18pro-burdeos-precintado-2.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 18 Pro",
+            "detail": "Burdeos · nuevo, precintado de fábrica"
+          }
+        },
+        "v7": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/itoro-cliente-unboxing-7.mp4",
+            "badge": "Precintado",
+            "caption": "iPhone 18 Pro",
+            "detail": "Burdeos · desprecintado en casa del cliente"
+          }
+        }
+      },
+      "block_order": [
+        "v7",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {
+        "eyebrow": "Clientes reales",
+        "title": "Así llegan a casa de nuestros clientes",
+        "subtitle": "Precintado de fábrica, original y con garantía. Míralo tú mismo."
+      }
+    },
+    "it_wallapop_reviews_vR3nKx": {
+      "type": "it-wallapop-reviews",
+      "name": "Valoraciones Wallapop",
+      "settings": {
+        "show_section": true,
+        "eyebrow": "Compradores reales",
+        "title": "Lo que dicen nuestros clientes"
+      }
+    },
+    "it_packs_mR4wPn": {
+      "type": "it-packs-cargadores",
+      "name": "Cargadores y packs",
+      "settings": {
+        "eyebrow": "Accesorios originales Apple",
+        "title": "Cargadores y cables",
+        "subtitle": "100% originales. Garant&iacute;a 3 a&ntilde;os. Env&iacute;o gratis 24h."
+      }
+    },
+    "it_compra_bC7nRw": {
+      "type": "it-compra-banner",
+      "name": "Compramos tu iPhone",
+      "settings": {}
+    },
+    "it_faq_UTb7VJ": {
+      "type": "it-faq",
+      "blocks": {
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;Qu&eacute; garant&iacute;a tienen los iPhones?",
+            "answer": "<p>iPhones nuevos sellados: <strong>garant&iacute;a de 3 a&ntilde;os</strong>. iPhones segunda mano: <strong>garant&iacute;a de 1 a&ntilde;o</strong>. Sin letra peque&ntilde;a.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;Cu&aacute;nto tarda el env&iacute;o?",
+            "answer": "<p>Modelos en stock: <strong>24-48 horas</strong>. Resto de modelos: <strong>3-5 d&iacute;as h&aacute;biles</strong>. Env&iacute;o gratuito con Correos y seguimiento en tiempo real desde nuestra web.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;C&oacute;mo os vendo mi iPhone?",
+            "answer": "<p>Esc&iacute;benos por <strong>WhatsApp al 624 15 06 03</strong> con el modelo y unas fotos. Oferta en menos de 2 horas. Pago inmediato por Bizum. Recogida gratuita.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;Los iPhones son 100% originales?",
+            "answer": "<p>S&iacute;. Los nuevos est&aacute;n <strong>sellados de f&aacute;brica</strong> con <strong>garant&iacute;a de 3 a&ntilde;os</strong>. Los de segunda mano pasan por revisi&oacute;n t&eacute;cnica completa.</p>"
+          }
+        },
+        "q6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;Qu&eacute; m&eacute;todos de pago aceptais?",
+            "answer": "<p>Visa, Mastercard, Apple Pay, Google Pay y PayPal, con pago seguro cifrado. <strong>Si pagas con Bizum o transferencia te descontamos 15 &euro;</strong> por cada iPhone de 700 &euro; o m&aacute;s: el&iacute;gelo en el carrito, en &laquo;&iquest;C&oacute;mo vas a pagar?&raquo;, y se aplica solo. Tambi&eacute;n puedes pagar <strong>a plazos con Klarna</strong> o con <strong>PayPal</strong>: el&iacute;gelo en el carrito, en &laquo;&iquest;C&oacute;mo vas a pagar?&raquo;. <strong>Klarna y PayPal nos cobran comisi&oacute;n</strong>, por eso llevan unos gastos de gesti&oacute;n (Klarna 5,3 %, PayPal 5,2 %) que ves antes de pagar.</p>"
+          }
+        },
+        "q7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "&iquest;C&oacute;mo consigo el mejor precio en accesorios?",
+            "answer": "<p>Llev&aacute;ndote el <strong>pack completo</strong> (cargador + cable): sale m&aacute;s barato que comprar las dos piezas sueltas, y con 2 o 3 unidades el ahorro sube. Si tienes cualquier duda sobre qu&eacute; cable necesita tu iPhone, escr&iacute;benos por <strong>WhatsApp al 624 15 06 03</strong> y te lo decimos.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "label": "Preguntas frecuentes",
+        "title": "&iquest;Tienes alguna duda?",
+        "subtitle": "Respuestas r&aacute;pidas. Si necesitas m&aacute;s ayuda, escr&iacute;benos.",
+        "cta_text": "&iquest;No encuentras respuesta?",
+        "cta_label": "WhatsApp 624 15 06 03",
+        "cta_url": "https://wa.me/34624150603"
+      }
+    }
+  },
+  "order": [
+    "it_portada_Hm3kQz",
+    "it_destacados_q7Lm2x",
+    "it_google_reviews_gL5xTr",
+    "it_estado_Pq8Lw2",
+    "it_unboxing_cl7Vd2",
+    "it_wallapop_reviews_vR3nKx",
+    "it_packs_mR4wPn",
+    "it_compra_bC7nRw",
+    "it_faq_UTb7VJ"
+  ]
+}

@@ -1,0 +1,62 @@
+{%- comment -%}
+  ITORO - "¿Precintado o segunda mano?". Explica en dos tarjetas qué recibe
+  el cliente en cada caso (lo que más dudas genera antes de comprar).
+  Solo datos reales: garantía 3 años precintados, 1 año segunda mano.
+{%- endcomment -%}
+<style>
+  .ite{padding:40px 0;background:rgb(var(--color-background));color:rgb(var(--color-foreground))}
+  .ite__w{max-width:1100px;margin:0 auto;padding:0 16px}
+  .ite__e{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b08d1f;margin:0 0 6px;text-align:center}
+  .ite h2{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.01em;margin:0 0 20px;text-align:center}
+  .ite__g{display:grid;gap:12px}
+  .ite__c{border:1px solid rgba(var(--color-foreground),.12);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;background:rgba(var(--color-foreground),.02)}
+  .ite__b{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .ite__b--n{background:#14532d;color:#dcfce7}.ite__b--u{background:#1e3a5f;color:#dbeafe}
+  .ite__c h3{font-size:19px;margin:0;font-weight:800}
+  .ite__c ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ite__c li{display:flex;gap:9px;font-size:14px;line-height:1.4}
+  .ite__c li:before{content:"✓";flex:none;font-weight:800;color:#c9a227}
+  .ite__a{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid rgba(var(--color-foreground),.25);color:inherit}
+  @media (min-width:750px){.ite__g{grid-template-columns:1fr 1fr;gap:16px}.ite{padding:56px 0}}
+  html[data-theme="dark"] .ite__e{color:#e3c565}
+</style>
+<section class="ite">
+  <div class="ite__w">
+    <p class="ite__e">{{ section.settings.eyebrow }}</p>
+    <h2>{{ section.settings.titulo }}</h2>
+    <div class="ite__g">
+      <div class="ite__c">
+        <span class="ite__b ite__b--n">Precintado</span>
+        <h3>Nuevo, caja sin abrir</h3>
+        <ul>
+          <li>Precinto de fábrica: lo abres tú</li>
+          <li>Garantía de 3 años</li>
+          <li>Modelo europeo, con todo lo que trae la caja</li>
+        </ul>
+        <a class="ite__a" href="{{ section.settings.url_nuevos }}">Ver precintados</a>
+      </div>
+      <div class="ite__c">
+        <span class="ite__b ite__b--u">Segunda mano</span>
+        <h3>Original, nunca reacondicionado</h3>
+        <ul>
+          <li>Revisado por nosotros antes de enviarlo</li>
+          <li>Fotos reales de la unidad y estado claro en la ficha</li>
+          <li>Garantía de 1 año</li>
+        </ul>
+        <a class="ite__a" href="{{ section.settings.url_usados }}">Ver segunda mano</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Precintado o segunda mano",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta", "default": "Antes de elegir" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "¿Precintado o segunda mano?" },
+    { "type": "url", "id": "url_nuevos", "label": "Enlace precintados" },
+    { "type": "url", "id": "url_usados", "label": "Enlace segunda mano" }
+  ],
+  "presets": [{ "name": "Precintado o segunda mano" }]
+}
+{% endschema %}

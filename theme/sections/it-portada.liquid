@@ -1,0 +1,170 @@
+{%- comment -%}
+  ITORO - Portada nueva (propuesta). Junta en una sola sección lo que antes
+  ocupaba seis (hero, slider, categorías, buscador de modelo, franja de
+  confianza y "urgencia"):
+  - Hero oscuro con foto real de un iPhone nuestro, valoraciones reales
+    (Google y Wallapop, cifras en la configuración) y dos botones.
+  - Fila de modelos con su precio "desde", sacado de Shopify (no se escribe
+    a mano), y si es precintado o de segunda mano.
+  - Cuatro garantías en una franja.
+  Sin escasez ni cuentas atrás: nada que la Directiva Omnibus no permita.
+{%- endcomment -%}
+{%- liquid
+  assign col = collections[section.settings.coleccion]
+  assign wa = section.settings.wa_texto | url_encode | prepend: 'https://wa.me/34624150603?text='
+-%}
+<style>
+  .itp{--itp-bg:#0b0b0c;--itp-card:#161618;--itp-line:rgba(255,255,255,.09);--itp-tx:#f5f3ee;--itp-mut:#a8a39a;--itp-gold:#c9a227;--itp-gold2:#e3c565;background:var(--itp-bg);color:var(--itp-tx);overflow:hidden}
+  .itp *{box-sizing:border-box}
+  .itp a{color:inherit;text-decoration:none}
+  .itp__wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+  .itp__hero{display:grid;gap:22px;padding:18px 0 26px}
+  .itp__photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#1b1b1d}
+  .itp__photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .itp__photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 55%,rgba(11,11,12,.55))}
+  .itp__tag{position:absolute;left:12px;bottom:12px;z-index:1;display:flex;gap:6px;flex-wrap:wrap}
+  .itp__tag span{font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14)}
+  .itp__tag span b{color:var(--itp-gold2)}
+  .itp__proof{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--itp-mut);margin:0 0 12px}
+  .itp__proof a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--itp-line);background:rgba(255,255,255,.03)}
+  .itp__stars{color:var(--itp-gold2);letter-spacing:1px;font-size:12px}
+  .itp__proof b{color:var(--itp-tx)}
+  .itp h1.itp__h{font-size:clamp(34px,9vw,60px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;color:var(--itp-tx)}
+  .itp__h em{font-style:normal;background:linear-gradient(90deg,var(--itp-gold),var(--itp-gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .itp__lead{font-size:16px;line-height:1.5;color:var(--itp-mut);margin:0 0 20px;max-width:34em}
+  .itp__ctas{display:grid;gap:10px;grid-template-columns:1fr}
+  .itp__btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font-weight:700;font-size:15.5px;letter-spacing:.01em;padding:0 20px;transition:transform .15s ease,background .2s ease}
+  .itp__btn:active{transform:scale(.98)}
+  .itp__btn--gold{background:linear-gradient(180deg,var(--itp-gold2),var(--itp-gold));color:#141006}
+  .itp__btn--line{border:1px solid rgba(255,255,255,.22);color:var(--itp-tx)}
+  .itp__btn--line svg{width:18px;height:18px;fill:#25d366}
+  .itp__pay p{margin:0}.itp__pay{margin:12px 0 0;font-size:12.5px;color:var(--itp-mut)}
+  .itp__pay b{color:var(--itp-gold2);font-weight:700}
+
+  .itp__models{padding:6px 0 26px}
+  .itp__mh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}
+  .itp__mh h2{font-size:20px;font-weight:800;margin:0;color:var(--itp-tx);letter-spacing:-.01em}
+  .itp__mh a{font-size:13px;color:var(--itp-gold2);white-space:nowrap}
+  .itp__rail{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .itp__rail::-webkit-scrollbar{display:none}
+  .itp__m{scroll-snap-align:start;background:var(--itp-card);border:1px solid var(--itp-line);border-radius:16px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;min-height:100%}
+  .itp__m img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+  .itp__mt{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .itp__mt--n{color:#4ade80}.itp__mt--u{color:#7cc4ff}
+  .itp__mn{font-size:14px;font-weight:700;line-height:1.2;color:var(--itp-tx)}
+  .itp__mp{font-size:13px;color:var(--itp-mut);margin-top:auto}
+  .itp__mp b{color:var(--itp-tx);font-size:15px}
+
+  .itp__trust{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--itp-line);border-top:1px solid var(--itp-line);border-bottom:1px solid var(--itp-line);margin:0 -16px}
+  .itp__t{background:var(--itp-bg);padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+  .itp__t svg{flex:none;width:22px;height:22px;stroke:var(--itp-gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+  .itp__t b{display:block;font-size:13.5px;color:var(--itp-tx);line-height:1.25}
+  .itp__t span{display:block;font-size:12px;color:var(--itp-mut);line-height:1.35;margin-top:2px}
+
+  @media (min-width:750px){
+    .itp__ctas{grid-template-columns:auto auto;justify-content:start}
+    .itp__rail{grid-auto-columns:calc((100% - 50px)/6);overflow:visible;margin:0;padding:2px 0 6px}
+    .itp__trust{grid-template-columns:repeat(4,1fr);margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--itp-line)}
+    .itp__models{padding-bottom:34px}
+  }
+  @media (min-width:990px){
+    .itp__hero{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding:48px 0 44px}
+    .itp__photo{order:2;aspect-ratio:5/4}
+    .itp__lead{font-size:17.5px}
+  }
+  @media (prefers-reduced-motion:reduce){.itp__btn{transition:none}}
+</style>
+
+<section class="itp">
+  <div class="itp__wrap">
+    <div class="itp__hero">
+      <div class="itp__photo">
+        {%- if section.settings.foto != blank -%}
+          {{ section.settings.foto | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 560px, 100vw', widths: '480, 720, 960, 1400', alt: section.settings.foto_alt }}
+        {%- endif -%}
+        <div class="itp__tag">
+          <span><b>●</b> {{ section.settings.foto_tag1 }}</span>
+          <span>{{ section.settings.foto_tag2 }}</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="itp__proof">
+          <a href="#resenas" onclick="var t=document.querySelector('[id$=&quot;{{ section.settings.ancla_resenas }}&quot;]');if(t){t.scrollIntoView({behavior:'smooth'});return false}"><span class="itp__stars" aria-hidden="true">★★★★★</span><b>{{ section.settings.google_nota }}</b> en Google · {{ section.settings.google_num }} reseñas</a>
+          <a href="#resenas" onclick="var t=document.querySelector('[id$=&quot;{{ section.settings.ancla_resenas }}&quot;]');if(t){t.scrollIntoView({behavior:'smooth'});return false}"><b>{{ section.settings.wallapop_nota }}</b> en Wallapop · {{ section.settings.wallapop_num }} valoraciones</a>
+        </p>
+        <h1 class="itp__h">{{ section.settings.titulo }}</h1>
+        <p class="itp__lead">{{ section.settings.texto }}</p>
+        <div class="itp__ctas">
+          <a class="itp__btn itp__btn--gold" href="{{ section.settings.cta_url }}">{{ section.settings.cta_texto }} <span aria-hidden="true">→</span></a>
+          <a class="itp__btn itp__btn--line" href="{{ wa }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.9-4.3 5.5 5.5 0 0 1-1.2-2.9 3.1 3.1 0 0 1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a9 9 0 0 0 1.7 2.1 8.3 8.3 0 0 0 2.4 1.5c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>
+            {{ section.settings.wa_boton }}
+          </a>
+        </div>
+        <div class="itp__pay">{{ section.settings.pagos }}</div>
+      </div>
+    </div>
+
+    {%- if col != blank and col.products_count > 0 -%}
+      <div class="itp__models">
+        <div class="itp__mh">
+          <h2>{{ section.settings.modelos_titulo }}</h2>
+          <a href="{{ col.url }}">Ver todos →</a>
+        </div>
+        <div class="itp__rail">
+          {%- for p in col.products limit: section.settings.modelos_max -%}
+            {%- assign hs = p.collections | map: 'handle' -%}
+            <a class="itp__m" href="{{ p.url }}">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: p.title, widths: '180, 360', sizes: '(min-width: 750px) 180px, 42vw' }}
+              {%- endif -%}
+              {%- if hs contains 'iphones-nuevos-sellados' -%}
+                <span class="itp__mt itp__mt--n">Precintado</span>
+              {%- else -%}
+                <span class="itp__mt itp__mt--u">Segunda mano</span>
+              {%- endif -%}
+              <span class="itp__mn">{{ p.title | split: ' — ' | first }}</span>
+              <span class="itp__mp">desde <b>{% render 'it-euros', cents: p.price_min %}&nbsp;€</b></span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="itp__trust">
+      <div class="itp__t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div><b>100&nbsp;% originales</b><span>Nunca reacondicionados</span></div></div>
+      <div class="itp__t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Garantía hasta 3 años</b><span>3 años precintados · 1 año segunda mano</span></div></div>
+      <div class="itp__t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><div><b>Envío gratis 24–48&nbsp;h</b><span>Correos, con seguimiento</span></div></div>
+      <div class="itp__t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b>Bizum o transferencia</b><span>−15&nbsp;€ en iPhones de 700&nbsp;€ o más</span></div></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Portada ITORO",
+  "settings": [
+    { "type": "image_picker", "id": "foto", "label": "Foto real (iPhone vuestro)" },
+    { "type": "text", "id": "foto_alt", "label": "Texto alternativo de la foto", "default": "iPhone original de ITORO Store" },
+    { "type": "text", "id": "foto_tag1", "label": "Etiqueta 1 sobre la foto", "default": "Foto real, no de catálogo" },
+    { "type": "text", "id": "foto_tag2", "label": "Etiqueta 2 sobre la foto", "default": "iPhone 18 Pro · Burdeos" },
+    { "type": "text", "id": "google_nota", "label": "Nota en Google", "default": "4,9" },
+    { "type": "text", "id": "google_num", "label": "Nº de reseñas en Google", "default": "16" },
+    { "type": "text", "id": "wallapop_nota", "label": "Nota en Wallapop", "default": "5,0" },
+    { "type": "text", "id": "wallapop_num", "label": "Nº de valoraciones en Wallapop", "default": "26" },
+    { "type": "text", "id": "ancla_resenas", "label": "Final del ID de la sección de reseñas (para el enlace)", "default": "it_google_reviews_gL5xTr" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "iPhone originales, sin sorpresas." },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Precintados y de segunda mano, fotografiados por nosotros. Envío gratis en 24–48 h y garantía de hasta 3 años." },
+    { "type": "text", "id": "cta_texto", "label": "Botón principal", "default": "Ver iPhones" },
+    { "type": "url", "id": "cta_url", "label": "Enlace del botón principal" },
+    { "type": "text", "id": "wa_boton", "label": "Botón de WhatsApp", "default": "Pregúntanos por WhatsApp" },
+    { "type": "text", "id": "wa_texto", "label": "Mensaje de WhatsApp", "default": "Hola, vengo de la web y quiero información sobre un iPhone." },
+    { "type": "richtext", "id": "pagos", "label": "Línea de pagos", "default": "<p>Paga con tarjeta, Apple Pay, Klarna o PayPal. <b>Con Bizum o transferencia, 15 € menos.</b></p>" },
+    { "type": "text", "id": "coleccion", "label": "Colección de los modelos (handle)", "default": "todos-los-iphones" },
+    { "type": "text", "id": "modelos_titulo", "label": "Título de los modelos", "default": "Elige tu modelo" },
+    { "type": "range", "id": "modelos_max", "label": "Modelos a mostrar", "min": 4, "max": 20, "step": 1, "default": 12 }
+  ],
+  "presets": [{ "name": "Portada ITORO" }]
+}
+{% endschema %}
