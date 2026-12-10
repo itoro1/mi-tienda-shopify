@@ -89,9 +89,16 @@
     pill.type = 'button';
     pill.className = 'it-tb__pill';
     pill.setAttribute('aria-expanded', 'false');
-    pill.appendChild(stars(sum.num, '#fbbc05', '10'));
+    /* Mas visible (lo pidio Fernando): estrellas y, al lado, la nota de cada
+       sitio con su logo, en vez de una sola cifra resumen. */
+    pill.appendChild(stars(sum.num, '#fbbc05', '13'));
     var b = document.createElement('b');
-    b.textContent = sum.avg;
+    b.className = 'it-tb__src';
+    c.sources.forEach(function (src, i) {
+      if (i) { var dot = document.createElement('i'); dot.className = 'it-tb__dot'; dot.textContent = '·'; b.appendChild(dot); }
+      var lg = document.createElement('span'); lg.className = 'it-tb__lg'; lg.innerHTML = src.logo; b.appendChild(lg);
+      b.appendChild(document.createTextNode(src.avg));
+    });
     var sp = document.createElement('span');
     sp.textContent = sum.total + ' opiniones';
     /* Chevron hacia arriba. Sin el, la pildora parecia una etiqueta muerta y
