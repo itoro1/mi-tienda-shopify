@@ -26,6 +26,10 @@
   "ITorostore".
 {%- endcomment -%}
 <style>
+  /* Las comisiones de Klarna y PayPal son productos ocultos que solo se
+     anaden desde el carrito: no se ensenan en catalogo, busqueda ni
+     recomendaciones (cualquier <li> que enlace a ellos). */
+  li:has(a[href*="/products/gastos-gestion-"]){display:none!important}
   #itThemeBtn{
     /* De partida fuera de la vista: el JS lo mete en el header enseguida.
        Asi no aparece un instante en la esquina antes de colocarse. */

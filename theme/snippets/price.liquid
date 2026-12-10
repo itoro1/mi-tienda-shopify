@@ -272,11 +272,10 @@
       que aparece o desaparece segun la capacidad elegida.
     {%- endcomment -%}
     {%- if use_variant and product.type == 'Smartphone' and target.price >= 70000 -%}
-      {%- capture it_bz_msg -%}Hola, quiero el {{ product.title }} ({{ target.title }}) pagando con Bizum o transferencia, con los 15 € de descuento.{%- endcapture -%}
-      <a class="it-bz" href="https://wa.me/34624150603?text={{ it_bz_msg | url_encode }}" target="_blank" rel="noopener">
+      <div class="it-bz">
         <span class="it-bz__i" aria-hidden="true">&minus;15&nbsp;&euro;</span>
-        <span class="it-bz__t"><strong>Paga con Bizum o transferencia y ahórrate 15&nbsp;&euro;</strong><span>Pídelo por WhatsApp y te lo dejamos en {{ target.price | minus: 1500 | money_without_trailing_zeros }}</span></span>
-      </a>
+        <span class="it-bz__t"><strong>Paga con Bizum o transferencia y ahórrate 15&nbsp;&euro;</strong><span>Elígelo en el carrito, en «¿Cómo vas a pagar?», y se descuenta solo: te queda en {{ target.price | minus: 1500 | money_without_trailing_zeros }}</span></span>
+      </div>
       {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 

@@ -13,6 +13,8 @@
        Klarna: 4,99 % + 0,35 EUR             -> 5,3 %
        PayPal: 2,9 % + 0,35 EUR + 2 % Shopify -> 5,2 %
      La ley no deja cobrar mas que el coste real.
+   - Bizum o transferencia -> codigo BIZUM15: -15 EUR por iPhone de 700 EUR
+     o mas (el codigo solo vale para esas variantes).
    - Si el cliente cambia el carrito, la comision se recalcula sola, y se
      vuelve a comprobar justo antes de ir a pagar.
    - Que Klarna o PayPal solo se puedan elegir con su comision en el carrito
@@ -27,6 +29,12 @@
     { key: 'paypal', vid: 60654734639429, handle: 'gastos-gestion-paypal', rate: 0.052, pct: '5,2 %',
       nombre: 'PayPal', badge: 'PayPal', bg: '#ffc439', fg: '#003087' }
   ];
+
+  /* Bizum o transferencia: -15 EUR por iPhone de 700 EUR o mas con el codigo
+     BIZUM15 (el mismo descuento que antes se pedia por WhatsApp). Shopify no
+     puede descontar segun el metodo de pago: el codigo se aplica al elegirlo
+     aqui, y HidePay esconde tarjeta, PayPal y Klarna si el codigo esta puesto. */
+  var BZ = { code: 'BIZUM15', off: 1500, min: 70000 };
 
   var css = '' +
     '.it-pm{margin:0 0 12px;padding:12px 14px 10px;border:1px solid rgba(128,128,128,.28);border-radius:12px;font-size:13px;line-height:1.35;text-align:left}' +
@@ -57,9 +65,14 @@
   function euros(c) { return (c / 100).toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €'; }
   function linea(c, m) { for (var i = 0; i < c.items.length; i++) if (c.items[i].variant_id === m.vid) return c.items[i]; return null; }
   function activo(c) { for (var i = 0; i < METODOS.length; i++) if (linea(c, METODOS[i])) return METODOS[i]; return null; }
+  function bzUnits(c) { var n = 0; c.items.forEach(function (i) { if (i.product_type === 'Smartphone' && i.price >= BZ.min) n += i.quantity; }); return n; }
+  function codes(c) { return (c.discount_codes || []).map(function (d) { return d.code; }).filter(Boolean); }
+  function bzOn(c) { return codes(c).some(function (x) { return x.toUpperCase() === BZ.code; }); }
+  function elegido(c) { var a = activo(c); return a ? a.key : (bzOn(c) && bzUnits(c) ? 'bizum' : ''); }
   function base(c) {
     var t = c.total_price;
     METODOS.forEach(function (m) { var l = linea(c, m); if (l) t -= l.final_line_price; });
+    if (bzOn(c)) t += bzUnits(c) * BZ.off;
     return t;
   }
   function feeFor(c, m) { var b = base(c); return b > 0 ? Math.ceil(b * m.rate / 100) : 0; }   /* en euros */
@@ -77,6 +90,12 @@
     var onPage = !!document.getElementById('main-cart-items');
     var body = { updates: {} };
     METODOS.forEach(function (m) { body.updates[m.vid] = m.key === key ? feeFor(cart, m) : 0; });
+    var quiere = key === 'bizum';
+    if (quiere !== bzOn(cart)) {
+      var otros = codes(cart).filter(function (x) { return x.toUpperCase() !== BZ.code; });
+      if (quiere) otros.push(BZ.code);
+      body.discount = otros.join(',');
+    }
     if (!onPage) body.sections = ['cart-drawer', 'cart-icon-bubble'];
     return fetch('/cart/update.js', {
       method: 'POST', credentials: 'same-origin',
@@ -107,6 +126,7 @@
     return getCart().then(function (c) {
       var a = activo(c);
       if (!a) { paint(); return; }
+      if (bzOn(c)) return elegir(a.key);
       var mal = METODOS.some(function (m) {
         var l = linea(c, m);
         return m === a ? (!l || l.quantity !== feeFor(c, m)) : !!l;
@@ -123,7 +143,8 @@
       el.className = 'it-pm';
       var name = 'itpm' + Math.random().toString(36).slice(2, 7);
       el.innerHTML = '<p class="it-pm__h">¿Cómo vas a pagar?</p>' +
-        '<label><input type="radio" name="' + name + '" value=""><span class="it-pm__n">Tarjeta, Apple Pay, Bizum o transferencia</span><span class="it-pm__x ok">Sin comisión</span></label>' +
+        '<label><input type="radio" name="' + name + '" value=""><span class="it-pm__n" data-n="card"></span><span class="it-pm__x ok">Sin comisión</span></label>' +
+        '<label data-row="bizum"><input type="radio" name="' + name + '" value="bizum"><span class="it-pm__n"><span class="it-pm__b" style="background:#05c3dd;color:#fff">Bizum</span>Bizum o transferencia</span><span class="it-pm__x ok" data-k="bizum"></span></label>' +
         METODOS.map(function (m) {
           return '<label><input type="radio" name="' + name + '" value="' + m.key + '"><span class="it-pm__n"><span class="it-pm__b" style="background:' + m.bg + ';color:' + m.fg + '">' + m.badge + '</span>' + m.nombre + '</span><span class="it-pm__x" data-k="' + m.key + '"></span></label>';
         }).join('') +
@@ -141,20 +162,25 @@
     document.querySelectorAll('.cart__ctas').forEach(function (ctas) {
       if (!c) return;
       var el = box(ctas);
-      var a = activo(c), b = base(c);
+      var a = activo(c), b = base(c), sel = elegido(c), u = bzUnits(c);
       el.style.display = b > 0 ? '' : 'none';
       el.classList.toggle('is-busy', busy);
-      el.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = r.value === (a ? a.key : ''); });
+      el.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = r.value === sel; });
+      el.querySelector('[data-n="card"]').textContent = u ? 'Tarjeta o Apple Pay' : 'Tarjeta, Apple Pay, Bizum o transferencia';
+      el.querySelector('[data-row="bizum"]').style.display = u ? '' : 'none';
+      el.querySelector('[data-k="bizum"]').textContent = '−15 € por iPhone (−' + euros(u * BZ.off) + ')';
       METODOS.forEach(function (m) {
         var x = el.querySelector('.it-pm__x[data-k="' + m.key + '"]');
         if (x) x.textContent = '+' + m.pct + ' (' + euros(feeFor(c, m) * 100) + ')';
       });
       var d = el.querySelector('.it-pm__d');
-      if (a) {
+      if (sel === 'bizum') {
+        d.textContent = 'Descuento aplicado: −' + euros(u * BZ.off) + '. Al pagar elige «Bizum» o «Transferencia bancaria»: te llegan los datos y enviamos el pedido en cuanto recibimos el pago. El descuento es solo para Bizum o transferencia.';
+      } else if (a) {
         var l = linea(c, a);
         d.textContent = a.badge + ' nos cobra comisión: se han añadido ' + euros(l ? l.final_line_price : feeFor(c, a) * 100) + ' de gastos de gestión. Elige ' + a.badge + ' en la pantalla de pago.';
       } else {
-        d.textContent = 'Klarna y PayPal nos cobran comisión, por eso llevan gastos de gestión. Con el resto de métodos no pagas nada de más.';
+        d.textContent = u ? 'Con Bizum o transferencia te descontamos 15 € por iPhone. Klarna y PayPal nos cobran comisión, por eso llevan gastos de gestión.' : 'Klarna y PayPal nos cobran comisión, por eso llevan gastos de gestión. Con el resto de métodos no pagas nada de más.';
       }
     });
     /* El globo del carrito cuenta unidades: sin esto, 1 iPhone + 61 EUR de
