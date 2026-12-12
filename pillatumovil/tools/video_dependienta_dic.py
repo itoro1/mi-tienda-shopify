@@ -5,6 +5,10 @@ Uso (desde pillatumovil/anuncios/2026-11/video-persona, después de montaje_depe
   opciones: --k 2 (4K nativo; 1 = 1080x1920)   --d4 0.08 (adelanto de la voz del plano 4 que se usó en el montaje)
             --apple 08/12/2026 (día en que se comprobó el precio de Apple)   --crf 16 --preset medium --hilos 3
             --fotos 0,117,300 (solo esos fotogramas, en JPG 1080x1920 dentro de la carpeta SALIDA)   --guias (con zonas de Meta)
+            --sello-web (12/12: el sello del regalo lleva debajo «pillatumovil.com» y «tienda online», a 26 px como
+              «con 2 o 3 packs», para que se lean en el móvil; crece 72 px y en el plano 1 sube 22 px, para no acercarse
+              a los subtítulos)
+            --envio 'Envío gratis · tienda online' (12/12: la línea del envío de la tarjeta final; sin ella, la de siempre)
 
 Qué hace (revisión profesional del 08/12, cambios 2-7, 9-11):
 - El cable de regalo se ve desde el primer fotograma: sello a la derecha de la cabeza, en la pared (planos 1, 2a, 2b y
@@ -29,6 +33,8 @@ ap.add_argument('--d4', type=float, default=0.08)
 ap.add_argument('--apple', default='08/12/2026')
 ap.add_argument('--fotos', default='')
 ap.add_argument('--guias', action='store_true')
+ap.add_argument('--sello-web', action='store_true')
+ap.add_argument('--envio', default='Envío gratis · llega en 24-48 h laborables')
 ap.add_argument('--crf', default=None); ap.add_argument('--preset', default='medium'); ap.add_argument('--hilos', default='3')
 a = ap.parse_args()
 cv2.setNumThreads(2)
@@ -52,6 +58,7 @@ SUBS += ([('Compramos', 433, 441), ('por cantidad', 442, 464), ('y ganamos menos
 SUBS += [('Toque «Comprar».', 701, 720)]          # la voz va del 705 al 720; no se cruza con el botón del cierre
 Y_SUB = {'1': 852, '2a': 852, '2b': 742, '4a': 902, '4c': 1068, '6': 1068}
 Y_SELLO = {'1': 588, '2a': 462, '2b': 318, '4a': 520}      # sello del regalo, x 720-980
+if a.sello_web: Y_SELLO['1'] = 566                           # 256 px de alto: acaba en 822; las letras del subtítulo, en 862
 X_SELLO = 720
 
 
@@ -94,11 +101,15 @@ def pegar(fr, c, dy=0):
 
 def c_sello():                                  # opaco: con alfa 240 se transparentaba el borde de la balda
     im, d = lienzo(); x0, y0 = X_SELLO, 0; cx = x0 + 130
-    caja(d, x0, y0, x0 + 260, y0 + 184, 28, NOCHE + (255,), ORO + (255,))
+    caja(d, x0, y0, x0 + 260, y0 + (256 if a.sello_web else 184), 28, NOCHE + (255,), ORO + (255,))
     icono(d, cx - 18, y0 + 16, 36, ORO + (255,), NOCHE + (255,))
     ctext(d, cx, y0 + 52, 'Cable de', unb(40), ORO)
     ctext(d, cx, y0 + 94, 'regalo', unb(40), ORO)
     ctext(d, cx, y0 + 140, 'con 2 o 3 packs', arc(26, 700), MARFIL)
+    if a.sello_web:                             # la marca y «tienda online» desde el fotograma 0 (la tienda del vídeo es IA)
+        d.line((zd(x0 + 40), zd(y0 + 180), zd(x0 + 220), zd(y0 + 180)), fill=ORO + (255,), width=round(zd(1.5)))
+        ctext(d, cx, y0 + 188, 'pillatumovil.com', arc(26, 700), MARFIL)     # 205 px de ancho; letras del 192 al 216
+        ctext(d, cx, y0 + 219, 'tienda online', arc(26, 700), ORO)           # letras del 223 al 242; 14 px hasta el borde
     return capa(im)
 
 def c_tira():                                   # plano 3: tira del precio sobre el neón desenfocado
@@ -159,7 +170,7 @@ def cierre(ult):
     gw = zd(34) + zd(14) + d.textlength(t, font=f); gx = (zd(1080) - gw) / 2
     icono(d, gx / E, 845, 34, NOCHE, MARFIL)
     d.text((gx + zd(34) + zd(14), zd(842)), t, font=f, fill=NOCHE)
-    ctext(d, 540, 942, 'Envío gratis · llega en 24-48 h laborables', arc(34, 700), MARFIL)
+    ctext(d, 540, 942, a.envio, arc(34, 700), MARFIL)
     caja(d, 110, 1030, 970, 1140, 55, ORO)
     ctext(d, 540, 1062, 'pillatumovil.com  →', unb(46), NOCHE)
     bg.alpha_composite(reducir(im).convert('RGBA'))

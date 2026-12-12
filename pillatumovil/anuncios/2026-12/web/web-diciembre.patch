@@ -1,0 +1,891 @@
+diff --git a/pillatumovil/theme/config/settings_data.json b/pillatumovil/theme/config/settings_data.json
+index 46fce7f..fcef262 100644
+--- a/pillatumovil/theme/config/settings_data.json
++++ b/pillatumovil/theme/config/settings_data.json
+@@ -203,9 +203,15 @@
+       "pt_accent": "#C9A86A",
+       "logo": "shopify://shop_images/logo-pillatumovil-cabecera-v3.png",
+       "favicon": "shopify://shop_images/favicon-pillatumovil-v3.png",
+-      "ps_fecha_apple": "01/11/2026",
++      "ps_fecha_apple": "12/12/2026",
+       "ps_lanzamiento": false,
+       "ps_lanzamiento_texto": "Precio de lanzamiento: solo hasta el 30/11",
++      "ps_texto_envio": "Envío gratis",
++      "ps_regalo": true,
++      "ps_regalo_regla": "pedido",
++      "ps_regalo_cable_mixto": "usbc",
++      "ps_regalo_oferta": true,
++      "ps_mezcla": true,
+       "ps_nombres": "pack-cargador-usb-c-20w-cable-usb-c-1m-apple-original | Pack USB⁠-⁠C | iPhone 15 o posterior | Adaptador de 20 W y cable USB⁠-⁠C de 1 m\ncargador-apple-usb-c | Pack Lightning | iPhone 8 al 14 | Adaptador de 20 W y cable Lightning de 1 m\ncargador-usb-c-20w-apple-original | Adaptador USB⁠-⁠C de 20 W | Todos los iPhone | Sin cable: use el de su iPhone\ncable-usb-c-a-usb-c-1m-apple | Cable USB⁠-⁠C a USB⁠-⁠C | iPhone 15 o posterior | Trenzado, de 1 m\ncable-usb-c-a-lightning-1m-apple | Cable USB⁠-⁠C a Lightning | iPhone 8 al 14 | De 1 m"
+     }
+   }
+diff --git a/pillatumovil/theme/config/settings_schema.json b/pillatumovil/theme/config/settings_schema.json
+index 5c98c6e..7a8842f 100644
+--- a/pillatumovil/theme/config/settings_schema.json
++++ b/pillatumovil/theme/config/settings_schema.json
+@@ -29,7 +29,7 @@
+         "type": "text",
+         "id": "ps_fecha_apple",
+         "label": "Fecha en que se miraron los precios de Apple",
+-        "default": "01/11/2026",
++        "default": "12/12/2026",
+         "info": "Sale junto a cada «En Apple». El PVP de Apple de cada producto está en su metacampo custom.pvp_apple. Si Apple cambia el precio, cambie los dos."
+       },
+       {
+@@ -49,6 +49,17 @@
+         "label": "Texto",
+         "default": "Precio de lanzamiento, hasta fin de existencias"
+       },
++      {
++        "type": "header",
++        "content": "Envío"
++      },
++      {
++        "type": "text",
++        "id": "ps_texto_envio",
++        "label": "Texto del envío, el mismo en toda la web",
++        "default": "Envío gratis",
++        "info": "Sin punto final. Sale en la ficha, el carrito, el menú del móvil y el feed de idealo. En los textos de la barra, la portada, los pasos, las preguntas y las páginas, escriba [envio]. No ponga plazos que no pueda cumplir siempre."
++      },
+       {
+         "type": "header",
+         "content": "Cable de regalo"
+@@ -56,9 +67,48 @@
+       {
+         "type": "checkbox",
+         "id": "ps_regalo",
+-        "label": "Mostrar «+ cable de regalo» con 2 o 3 packs",
++        "label": "Mostrar el cable de regalo con 2 o más packs",
++        "default": true,
++        "info": "En la ficha, las tarjetas, el carrito y la oferta del carrito. Se oculta solo después del 6/1/2027 a las 23:59 (la fecha está en snippets/ps-regalo.liquid). Es solo texto: el cable no se añade al pedido."
++      },
++      {
++        "type": "select",
++        "id": "ps_regalo_regla",
++        "label": "Regla del regalo",
++        "default": "pedido",
++        "options": [
++          { "value": "pedido", "label": "1 cable por pedido con 2 o más packs" },
++          { "value": "unidad", "label": "1 por cada «2 packs» o «3 packs», y 1 por los «1 pack» juntos" }
++        ],
++        "info": "Las dos cuentan los «1 pack» mezclados (USB-C y Lightning), que los descuentos automáticos cobran como 2 o 3 packs. Las condiciones de la ficha y el carrito cambian solas."
++      },
++      {
++        "type": "select",
++        "id": "ps_regalo_cable_mixto",
++        "label": "Cable de regalo si mezcla USB-C y Lightning",
++        "default": "usbc",
++        "options": [
++          { "value": "usbc", "label": "USB-C a USB-C" },
++          { "value": "lightning", "label": "USB-C a Lightning" }
++        ]
++      },
++      {
++        "type": "checkbox",
++        "id": "ps_regalo_oferta",
++        "label": "Oferta en el carrito con 1 pack",
++        "default": true,
++        "info": "«Añada un 2.º pack por 14,00 € más y llévese un cable de regalo (hasta el 6 de enero)», con un botón que añade el mismo pack."
++      },
++      {
++        "type": "header",
++        "content": "Packs mezclados"
++      },
++      {
++        "type": "checkbox",
++        "id": "ps_mezcla",
++        "label": "Mostrar «Puede combinar USB-C y Lightning»",
+         "default": true,
+-        "info": "En la ficha, en las tarjetas de la colección y en el carrito. Se oculta solo después del 6/1/2027 a las 23:59 (la fecha está en snippets/ps-regalo.liquid). Es solo texto: el cable no se añade al pedido."
++        "info": "En la ficha de los dos packs y en las colecciones con packs. Solo mientras estén activos los descuentos automáticos «Precio de 2 packs» y «Precio de 3 packs»."
+       },
+       {
+         "type": "header",
+diff --git a/pillatumovil/theme/sections/main-cart-items.liquid b/pillatumovil/theme/sections/main-cart-items.liquid
+index 93c0098..498a82b 100644
+--- a/pillatumovil/theme/sections/main-cart-items.liquid
++++ b/pillatumovil/theme/sections/main-cart-items.liquid
+@@ -450,6 +450,7 @@
+                 {%- endfor -%}
+               </tbody>
+             </table>
++            {%- render 'ps-regalo', modo: 'oferta', lugar: 'pagina' -%}
+           {%- endif -%}
+         </div>
+       </div>
+@@ -465,6 +466,8 @@
+         {{ 'accessibility.loading' | t }}
+       </p>
+     </form>
++    {%- comment -%} Formulario de los botones de la oferta del 2.º pack (snippets/ps-regalo): fuera del de Dawn, porque no se pueden anidar. {%- endcomment -%}
++    {%- render 'ps-regalo', modo: 'oferta-form' -%}
+   </div>
+ </cart-items>
+ 
+diff --git a/pillatumovil/theme/sections/ps-barra.liquid b/pillatumovil/theme/sections/ps-barra.liquid
+index a24e3da..eff4ed0 100644
+--- a/pillatumovil/theme/sections/ps-barra.liquid
++++ b/pillatumovil/theme/sections/ps-barra.liquid
+@@ -16,7 +16,8 @@
+     {%- for block in section.blocks -%}
+       <li class="ps-barra__item{% if block.settings.destacado %} ps-barra__item--destacado{% endif %}" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+         {%- render 'ps-icono', nombre: block.settings.icono, tam: 16 -%}
+-        {%- if block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{{ block.settings.texto }}</a>{%- else -%}<span>{{ block.settings.texto }}</span>{%- endif -%}
++        {%- assign texto = block.settings.texto | replace: '[envio]', settings.ps_texto_envio -%}
++        {%- if block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{{ texto }}</a>{%- else -%}<span>{{ texto }}</span>{%- endif -%}
+       </li>
+     {%- endfor -%}
+   </ul>
+@@ -93,7 +94,7 @@
+         { "type": "select", "id": "icono", "label": "Icono", "default": "envio", "options": [
+           { "value": "envio", "label": "Furgoneta" }, { "value": "devolucion", "label": "Devolución" },
+           { "value": "garantia", "label": "Escudo" }, { "value": "original", "label": "Caja" }, { "value": "movil", "label": "Móvil" } ] },
+-        { "type": "text", "id": "texto", "label": "Texto", "default": "Lo recibe en casa en 24-48 h" },
++        { "type": "text", "id": "texto", "label": "Texto", "default": "[envio]", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío." },
+         { "type": "url", "id": "enlace", "label": "Enlace (opcional)" },
+         { "type": "checkbox", "id": "destacado", "label": "Destacado (en negrita)", "default": false }
+       ]
+diff --git a/pillatumovil/theme/sections/ps-coleccion.liquid b/pillatumovil/theme/sections/ps-coleccion.liquid
+index a4bac6a..cccdb9a 100644
+--- a/pillatumovil/theme/sections/ps-coleccion.liquid
++++ b/pillatumovil/theme/sections/ps-coleccion.liquid
+@@ -74,6 +74,7 @@
+         <h1 class="ps-co__h1">{{ collection.title }}</h1>
+         <div class="ps-co__intro">
+           {%- if collection.description != blank -%}<div class="ps-co__desc">{{ collection.description }}</div>{%- endif -%}
++          {%- if tipos contains 'pack' -%}{%- render 'ps-mezcla', productos: collection.products -%}{%- endif -%}
+           <p class="ps-co__n" aria-live="polite"><span data-ps-n>{{ n }}</span> <span data-ps-n-txt>{% if n == 1 %}producto{% else %}productos{% endif %}</span></p>
+         </div>
+       </div>
+diff --git a/pillatumovil/theme/sections/ps-faq.liquid b/pillatumovil/theme/sections/ps-faq.liquid
+index e4f53fa..071c95f 100644
+--- a/pillatumovil/theme/sections/ps-faq.liquid
++++ b/pillatumovil/theme/sections/ps-faq.liquid
+@@ -14,7 +14,7 @@
+         {%- for block in section.blocks -%}
+           <details class="ps-faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.abrir_primera %} open{% endif %}>
+             <summary><span>{{ block.settings.pregunta }}</span><svg class="ps-faq__flecha" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+-            <div class="ps-faq__r">{{ block.settings.respuesta }}</div>
++            <div class="ps-faq__r">{{ block.settings.respuesta | replace: '[envio]', settings.ps_texto_envio }}</div>
+           </details>
+         {%- endfor -%}
+       </div>
+@@ -40,7 +40,7 @@
+     {
+       "@type": "Question",
+       "name": {{ block.settings.pregunta | json }},
+-      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.respuesta | strip_html | json }} }
++      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.respuesta | replace: '[envio]', settings.ps_texto_envio | strip_html | json }} }
+     }{% unless forloop.last %},{% endunless %}
+     {%- endfor -%}
+   ]
+@@ -93,7 +93,7 @@
+       "name": "Pregunta",
+       "settings": [
+         { "type": "text", "id": "pregunta", "label": "Pregunta", "default": "Pregunta" },
+-        { "type": "richtext", "id": "respuesta", "label": "Respuesta", "default": "<p>Respuesta</p>" }
++        { "type": "richtext", "id": "respuesta", "label": "Respuesta", "default": "<p>Respuesta</p>", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío." }
+       ]
+     }
+   ],
+diff --git a/pillatumovil/theme/sections/ps-ficha.liquid b/pillatumovil/theme/sections/ps-ficha.liquid
+index ba96583..46c57c5 100644
+--- a/pillatumovil/theme/sections/ps-ficha.liquid
++++ b/pillatumovil/theme/sections/ps-ficha.liquid
+@@ -149,6 +149,7 @@
+               </label>
+             {%- endfor -%}
+           </fieldset>
++          {%- render 'ps-mezcla', producto: product -%}
+           {%- render 'ps-regalo', modo: 'condiciones', producto: product -%}
+         {%- else -%}
+           <input type="hidden" name="id" value="{{ v.id }}">
+@@ -198,11 +199,11 @@
+ 
+       <ul class="ps-fi__promesas" role="list">
+         {%- if tipo == 'movil' -%}
+-          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> {{ section.settings.movil_plazo }}</span></li>
++          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b> {{ section.settings.movil_plazo }}</span></li>
+           <li>{% render 'ps-icono', nombre: 'devolucion', tam: 20 %}<span><b>14&nbsp;días para devolverlo.</b></span></li>
+           <li>{% render 'ps-icono', nombre: 'garantia', tam: 20 %}<span><b>{% if nuevo %}3&nbsp;años de garantía.{% else %}1&nbsp;año de garantía.{% endif %}</b> {% if nuevo %}Original de Apple, precintado.{% else %}Revisado y 100&nbsp;% funcional.{% endif %}</span></li>
+         {%- else -%}
+-          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>En su casa en 24&#8288;-&#8288;48&nbsp;h.</b> Envío gratis.</span></li>
++          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b> Sin pedido mínimo.</span></li>
+           <li>{% render 'ps-icono', nombre: 'devolucion', tam: 20 %}<span><b>14&nbsp;días para devolverlo.</b> Gratis.</span></li>
+           <li>{% render 'ps-icono', nombre: 'garantia', tam: 20 %}<span><b>{{ section.settings.sello }}</b> 3&nbsp;años de garantía.</span></li>
+         {%- endif -%}
+@@ -547,7 +548,7 @@
+     { "type": "header", "content": "Móviles" },
+     { "type": "text", "id": "movil_nuevo", "label": "Frase bajo el nombre (nuevos)", "default": "Nuevo y precintado de fábrica. Original de Apple." },
+     { "type": "text", "id": "movil_usado", "label": "Frase bajo el nombre (segunda mano)", "default": "De segunda mano, revisado y verificado: 100 % funcional." },
+-    { "type": "text", "id": "movil_plazo", "label": "Plazo de entrega", "default": "Si está en stock, sale en 24-48 h; si no, en 3-5 días hábiles." },
++    { "type": "text", "id": "movil_plazo", "label": "Plazo de entrega (iPhone)", "info": "Va detrás del texto del envío (Ajustes del tema > Pillatumovil > Envío). Déjelo vacío si no puede asegurar un plazo." },
+     { "type": "checkbox", "id": "extra_pack", "label": "iPhone: casilla «Añadir el cargador» junto al botón", "default": true },
+     { "type": "text", "id": "extra_texto", "label": "iPhone: texto de la casilla", "info": "[conector] se cambia por USB-C o Lightning.", "default": "El iPhone no trae cargador. Adaptador de 20 W y cable [conector], originales de Apple." },
+     { "type": "textarea", "id": "movil_carga_usbc", "label": "Carga (móviles USB-C)", "default": "Carga por USB-C. Si no tiene cargador, el adaptador de 20 W de Apple le da carga rápida; el pack USB-C trae adaptador y cable." },
+diff --git a/pillatumovil/theme/sections/ps-inicio.liquid b/pillatumovil/theme/sections/ps-inicio.liquid
+index c90bbc7..95d81a2 100644
+--- a/pillatumovil/theme/sections/ps-inicio.liquid
++++ b/pillatumovil/theme/sections/ps-inicio.liquid
+@@ -37,7 +37,7 @@
+   <div class="ps-wrap ps-ini__wrap">
+     <div class="ps-ini__texto">
+       <h1 class="ps-ini__h1" id="PsIni-{{ section.id }}">{{ section.settings.titular | newline_to_br }}</h1>
+-      {%- if section.settings.texto != blank -%}<p class="ps-ini__lead">{{ section.settings.texto }}</p>{%- endif -%}
++      {%- if section.settings.texto != blank -%}<p class="ps-ini__lead">{{ section.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>{%- endif -%}
+ 
+       {%- if p != blank -%}
+         <div class="ps-ini__precio">
+@@ -167,7 +167,7 @@
+   "max_blocks": 2,
+   "settings": [
+     { "type": "textarea", "id": "titular", "label": "Titular (h1)", "default": "Cargador y cable de Apple", "info": "Corto: dos líneas como mucho en el móvil." },
+-    { "type": "textarea", "id": "texto", "label": "Frase bajo el titular", "default": "Originales, nuevos y precintados. Para cualquier iPhone, con envío gratis en 24-48 h." },
++    { "type": "textarea", "id": "texto", "label": "Frase bajo el titular", "default": "Originales, nuevos y precintados. Para cualquier iPhone. [envio].", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío." },
+     { "type": "product", "id": "producto", "label": "Producto del precio", "info": "Su precio, el de Apple (metacampo custom.pvp_apple) y el ahorro salen solos." },
+     { "type": "text", "id": "precio_nota", "label": "Nota bajo el precio", "default": "El pack: adaptador de 20 W y cable de 1 m." },
+     { "type": "text", "id": "boton", "label": "Botón", "default": "Elegir mi pack" },
+diff --git a/pillatumovil/theme/sections/ps-pagina.liquid b/pillatumovil/theme/sections/ps-pagina.liquid
+index 704eff8..f15cf16 100644
+--- a/pillatumovil/theme/sections/ps-pagina.liquid
++++ b/pillatumovil/theme/sections/ps-pagina.liquid
+@@ -10,7 +10,7 @@
+ {%- endcomment -%}
+ {{ 'ps-base.css' | asset_url | stylesheet_tag }}
+ {%- liquid
+-  assign contenido = page.content
++  assign contenido = page.content | replace: '[envio]', settings.ps_texto_envio
+   assign trozos = page.content | split: '<h2>'
+   assign titulos = ''
+   for t in trozos offset: 1
+@@ -33,7 +33,7 @@
+     {%- if section.blocks.size > 0 -%}
+       <ul class="ps-pag__cifras" role="list">
+         {%- for block in section.blocks -%}
+-          <li {{ block.shopify_attributes }}><b>{{ block.settings.cifra }}</b><span>{{ block.settings.texto }}</span></li>
++          <li {{ block.shopify_attributes }}><b>{{ block.settings.cifra | replace: '[envio]', settings.ps_texto_envio }}</b><span>{{ block.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</span></li>
+         {%- endfor -%}
+       </ul>
+     {%- endif -%}
+@@ -116,8 +116,8 @@
+       "type": "cifra",
+       "name": "Cifra",
+       "settings": [
+-        { "type": "text", "id": "cifra", "label": "Cifra", "default": "24-48 h" },
+-        { "type": "text", "id": "texto", "label": "Texto", "default": "hasta su casa" }
++        { "type": "text", "id": "cifra", "label": "Cifra", "default": "0 €" },
++        { "type": "text", "id": "texto", "label": "Texto", "default": "de envío, en todos los pedidos", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío (también en el texto de la página)." }
+       ]
+     }
+   ],
+diff --git a/pillatumovil/theme/sections/ps-pasos.liquid b/pillatumovil/theme/sections/ps-pasos.liquid
+index bb9fca2..9990e40 100644
+--- a/pillatumovil/theme/sections/ps-pasos.liquid
++++ b/pillatumovil/theme/sections/ps-pasos.liquid
+@@ -10,8 +10,8 @@
+ <section class="ps ps--papel ps-sec ps-pa" aria-labelledby="PsPa-{{ section.id }}">
+   <div class="ps-wrap ps-pa__grid">
+     <div class="ps-pa__cab" data-ps-entra style="--ps-i:0">
+-      <h2 class="ps-h2" id="PsPa-{{ section.id }}">{{ section.settings.titulo }}</h2>
+-      {%- if section.settings.texto != blank -%}<p class="ps-pa__texto">{{ section.settings.texto }}</p>{%- endif -%}
++      <h2 class="ps-h2" id="PsPa-{{ section.id }}">{{ section.settings.titulo | replace: '[envio]', settings.ps_texto_envio }}</h2>
++      {%- if section.settings.texto != blank -%}<p class="ps-pa__texto">{{ section.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>{%- endif -%}
+     </div>
+     <ol class="ps-pa__lista" role="list">
+       {%- for block in section.blocks limit: 3 -%}
+@@ -28,8 +28,8 @@
+               {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(min-width: 990px) 40vw, 100vw', alt: img.alt, class: cl }}
+             {%- endif -%}
+           </div>
+-          <h3 class="ps-pa__nombre">{{ block.settings.titulo }}</h3>
+-          <p class="ps-pa__txt">{{ block.settings.texto }}</p>
++          <h3 class="ps-pa__nombre">{{ block.settings.titulo | replace: '[envio]', settings.ps_texto_envio }}</h3>
++          <p class="ps-pa__txt">{{ block.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>
+         </li>
+       {%- endfor -%}
+     </ol>
+@@ -72,8 +72,8 @@
+   "class": "ps-section",
+   "max_blocks": 3,
+   "settings": [
+-    { "type": "text", "id": "titulo", "label": "Título", "default": "En su casa en 24-48 h" },
+-    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Envío gratis en todos los pedidos, sin mínimo." }
++    { "type": "text", "id": "titulo", "label": "Título", "default": "Así le llega" },
++    { "type": "textarea", "id": "texto", "label": "Texto", "default": "[envio]. Sin pedido mínimo.", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío (también en los pasos)." }
+   ],
+   "blocks": [
+     {
+diff --git a/pillatumovil/theme/snippets/cart-drawer.liquid b/pillatumovil/theme/snippets/cart-drawer.liquid
+index 7061879..e18fbe9 100644
+--- a/pillatumovil/theme/snippets/cart-drawer.liquid
++++ b/pillatumovil/theme/snippets/cart-drawer.liquid
+@@ -496,6 +496,7 @@
+           </div>
+           <div id="CartDrawer-CartErrors" role="alert"></div>
+         </form>
++        {%- render 'ps-regalo', modo: 'oferta', lugar: 'cajon' -%}
+         {%- render 'ps-carrito-extra', zona: 'sugerencia' -%}
+       </cart-drawer-items>
+       <div class="drawer__footer">
+diff --git a/pillatumovil/theme/snippets/ps-carrito-extra.liquid b/pillatumovil/theme/snippets/ps-carrito-extra.liquid
+index 5c95d6b..fcdfc26 100644
+--- a/pillatumovil/theme/snippets/ps-carrito-extra.liquid
++++ b/pillatumovil/theme/snippets/ps-carrito-extra.liquid
+@@ -15,14 +15,9 @@
+ {%- endcomment -%}
+ {%- case zona -%}
+   {%- when 'aviso' -%}
++    {%- comment -%} Texto del envío: Ajustes del tema > Pillatumovil > Envío (ps_texto_envio), el mismo en toda la web. {%- endcomment -%}
+     {%- unless cart == empty -%}
+-      {%- assign con_movil = false -%}
+-      {%- for item in cart.items -%}{%- if item.sku contains 'IPH-' -%}{%- assign con_movil = true -%}{%- endif -%}{%- endfor -%}
+-      {%- if con_movil -%}
+-        <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> Los iPhone en stock salen en 24&#8288;-&#8288;48&nbsp;h; si no, en 3-5 días hábiles.</span></p>
+-      {%- else -%}
+-        <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> Lo recibe en casa en 24&#8288;-&#8288;48&nbsp;h.</span></p>
+-      {%- endif -%}
++      <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b></span></p>
+     {%- endunless -%}
+ 
+   {%- when 'sugerencia' -%}
+diff --git a/pillatumovil/theme/snippets/ps-ficha-sellos.liquid b/pillatumovil/theme/snippets/ps-ficha-sellos.liquid
+index 88f8b29..e1a04f7 100644
+--- a/pillatumovil/theme/snippets/ps-ficha-sellos.liquid
++++ b/pillatumovil/theme/snippets/ps-ficha-sellos.liquid
+@@ -4,7 +4,7 @@
+   Con "WhatsApp" debajo para quien dude de su modelo.
+ {%- endcomment -%}
+ <ul class="ps-fs" role="list">
+-  <li>{% render 'ps-icono', nombre: 'envio', tam: 22 %}<p><b>Lo recibe en casa en 24&#8288;-&#8288;48&nbsp;h</b><span>Envío gratis en todos los pedidos</span></p></li>
++  <li>{% render 'ps-icono', nombre: 'envio', tam: 22 %}<p><b>{{ settings.ps_texto_envio }}</b><span>En todos los pedidos, sin mínimo</span></p></li>
+   <li>{% render 'ps-icono', nombre: 'devolucion', tam: 22 %}<p><b>14 días para devolverlo</b><span>La devolución también es gratis</span></p></li>
+   <li>{% render 'ps-icono', nombre: 'garantia', tam: 22 %}<p><b>Original de Apple</b><span>Nuevo, en su caja precintada, con 3 años de garantía</span></p></li>
+ </ul>
+diff --git a/pillatumovil/theme/snippets/ps-menu-extra.liquid b/pillatumovil/theme/snippets/ps-menu-extra.liquid
+index 66838a6..63fdf34 100644
+--- a/pillatumovil/theme/snippets/ps-menu-extra.liquid
++++ b/pillatumovil/theme/snippets/ps-menu-extra.liquid
+@@ -44,8 +44,8 @@
+     </ul>
+   {%- endif -%}
+   <ul class="ps-me__sellos" role="list">
+-    <li>{% render 'ps-icono', nombre: 'envio', tam: 18 %}En su casa en 24&#8288;-&#8288;48&nbsp;h</li>
+-    <li>{% render 'ps-icono', nombre: 'devolucion', tam: 18 %}Envío y devolución gratis</li>
++    <li>{% render 'ps-icono', nombre: 'envio', tam: 18 %}{{ settings.ps_texto_envio }}</li>
++    <li>{% render 'ps-icono', nombre: 'devolucion', tam: 18 %}Devolución gratis</li>
+     <li>{% render 'ps-icono', nombre: 'garantia', tam: 18 %}Original de Apple, 3&nbsp;años de garantía</li>
+   </ul>
+   <a class="ps-me__wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'ps-icono', nombre: 'whatsapp', tam: 20 %}Preguntar por WhatsApp</a>
+diff --git a/pillatumovil/theme/snippets/ps-mezcla.liquid b/pillatumovil/theme/snippets/ps-mezcla.liquid
+new file mode 100644
+index 0000000..459b2c2
+--- /dev/null
++++ b/pillatumovil/theme/snippets/ps-mezcla.liquid
+@@ -0,0 +1,53 @@
++{%- comment -%}
++  «Puede combinar USB-C y Lightning con la opción «1 pack»: 2 packs, 33,99 €; 3 packs, 45,99 €.»
++  (Los descuentos solo cuentan la opción «1 pack»: «2 packs» USB-C + «1 pack» Lightning
++  cuesta 33,99 + 19,99 €. Por eso el texto dice cómo se combinan.)
++
++    {%- render 'ps-mezcla', producto: product -%}               ficha de un pack, bajo las opciones de 1, 2 o 3 packs
++    {%- render 'ps-mezcla', productos: collection.products -%}  colección con packs, bajo el título
++
++  - Ajuste: Personalizar > Ajustes del tema > Pillatumovil > «Packs mezclados».
++    Solo es verdad mientras estén activos los descuentos automáticos «Precio
++    de 2 packs» y «Precio de 3 packs» (5,99 € y 13,98 € sobre las variantes
++    «1 pack», PACK-USBC-1U y PACK-LTN-1U, una vez por pedido). Si los apaga,
++    apague también esto.
++  - Los precios salen de las opciones «2 packs» y «3 packs» del pack (en la
++    colección, del primer pack que haya). No depende del cable de regalo.
++{%- endcomment -%}
++{%- liquid
++  assign pk = nil
++  if producto
++    assign pk = producto
++  else
++    for q in productos
++      assign qs = q.variants.first.sku | upcase
++      if qs contains 'PACK-'
++        assign pk = q
++        break
++      endif
++    endfor
++  endif
++  assign p2 = nil
++  assign p3 = nil
++  if settings.ps_mezcla and pk
++    assign s = pk.variants.first.sku | upcase
++    if s contains 'PACK-'
++      for x in pk.variants
++        assign n = x.title | split: ' ' | first | plus: 0
++        if n == 2
++          assign p2 = x.price
++        elsif n == 3
++          assign p3 = x.price
++        endif
++      endfor
++    endif
++  endif
++-%}
++{%- if p2 -%}
++  <p class="ps-mezcla">Puede combinar USB&#8209;C y Lightning con la opción «1&nbsp;pack»: 2&nbsp;packs, <span class="ps-num">{{ p2 | money_without_currency }}&nbsp;€</span>{% if p3 %}; 3&nbsp;packs, <span class="ps-num">{{ p3 | money_without_currency }}&nbsp;€</span>{% endif %}.</p>
++{%- endif -%}
++
++{% stylesheet %}
++.ps-mezcla{margin:-8px 0 16px;font-size:15px;line-height:1.4;font-weight:700;color:var(--ps-tinta,#141824);text-wrap:pretty}
++.ps-co__intro .ps-mezcla{margin:10px 0 0;font-size:16px}
++{% endstylesheet %}
+diff --git a/pillatumovil/theme/snippets/ps-regalo.liquid b/pillatumovil/theme/snippets/ps-regalo.liquid
+index 78ff7ed..381187a 100644
+--- a/pillatumovil/theme/snippets/ps-regalo.liquid
++++ b/pillatumovil/theme/snippets/ps-regalo.liquid
+@@ -1,37 +1,110 @@
+ {%- comment -%}
+-  Cable de regalo con 2 o 3 packs (diciembre de 2026 - 6 de enero de 2027).
++  Cable de regalo con 2 o más packs (diciembre de 2026 - 6 de enero de 2027).
+   Todo lo de esta promoción sale de este archivo:
+ 
+     {%- render 'ps-regalo', modo: 'cabeza' -%}                         layout/theme.liquid, en <head>: estilos y fin en el navegador
+     {%- render 'ps-regalo', modo: 'insignia', variante: x -%}          junto a «2 packs» y «3 packs» (ficha y tarjetas de la colección)
+     {%- render 'ps-regalo', modo: 'condiciones', producto: product -%} bajo los packs de la ficha
+-    {%- render 'ps-regalo', modo: 'carrito', item: item -%}            bajo cada línea de 2 o 3 packs, con la cantidad (carrito lateral y página del carrito)
++    {%- render 'ps-regalo', modo: 'carrito', item: item -%}            bajo la línea del pack que lleva el regalo (carrito lateral y página del carrito)
++    {%- render 'ps-regalo', modo: 'oferta', lugar: 'cajon' -%}         carrito lateral, con 1 solo pack: «Añada un 2.º pack…» (añade sin salir, assets/ps-carrito.js)
++    {%- render 'ps-regalo', modo: 'oferta', lugar: 'pagina' -%}        página del carrito, lo mismo (recarga la página)
++    {%- render 'ps-regalo', modo: 'oferta-form' -%}                    página del carrito, el formulario de esos botones (fuera del formulario de Dawn)
+ 
+-  - Apagarlo: Personalizar > Ajustes del tema > Pillatumovil > «Cable de regalo».
+-  - Fin: «fin» (segundos Unix) y «fin_texto», aquí abajo. Si cambia la fecha,
+-    cambie las dos líneas. Pasada la fecha no se pinta nada. Como Shopify
+-    guarda las páginas en caché, el navegador también lo oculta: si la hora
+-    ya pasó, pone la clase ps-regalo-fin en <html> y se esconde todo lo que
+-    lleva data-ps-regalo (también lo que se vuelve a pintar en el carrito).
+-  - Regla: 1 cable por cada unidad de la opción «2 packs» o «3 packs» (2 × «2 packs»
+-    = 2 cables). «1 pack» no lleva regalo aunque se compren varias unidades.
+-    Las condiciones de la ficha lo dicen así y el carrito pone la cantidad.
++  - Ajustes: Personalizar > Ajustes del tema > Pillatumovil > «Cable de regalo»
++    (encender o apagar, regla, cable de los pedidos mezclados y oferta del carrito).
++  - Regla (ajuste ps_regalo_regla). Las dos cuentan los packs mezclados:
++    · «pedido» (recomendada): 1 cable por pedido con 2 o más packs en total.
++      Cada «1 pack» cuenta 1, cada «2 packs» 2 y cada «3 packs» 3, por la
++      cantidad de cada línea, mezclando USB-C y Lightning como se quiera. El
++      carrito pone «+ 1 cable de regalo» una sola vez, en la primera línea de packs.
++    · «unidad» (la del 07/12, ampliada): 1 cable por cada unidad de «2 packs»
++      o «3 packs», y 1 más si las unidades de «1 pack» (USB-C y Lightning
++      juntas) suman 2 o más, porque los descuentos automáticos «Precio de 2
++      packs» y «Precio de 3 packs» las cobran como 2 o 3 packs (una vez por pedido).
++  - Cable: del mismo tipo que el pack (LTN en la referencia: USB-C a Lightning;
++    si no, USB-C a USB-C). Si el regalo cubre packs de los dos tipos, el del
++    ajuste ps_regalo_cable_mixto.
++  - Oferta del carrito: solo con 1 pack en total (una línea «1 pack» con
++    cantidad 1). El botón añade 1 más de esa misma variante «1 pack», y el
++    descuento automático deja los dos al precio de «2 packs». Los «14,00 €
++    más» se calculan: precio de «2 packs» menos el de «1 pack» del mismo
++    producto. Si cambia esos precios, cambie también los descuentos. Un
++    segundo botón, más discreto, añade el «1 pack» del otro conector (packs
++    de la colección «packs»), solo si cuesta lo mismo.
++  - Fin: «fin» (segundos Unix) y los dos textos, aquí abajo. Si cambia la
++    fecha, cambie las tres líneas. Pasada la fecha no se pinta nada. Como
++    Shopify guarda las páginas en caché, el navegador también lo oculta: si
++    la hora ya pasó, pone la clase ps-regalo-fin en <html> y se esconde todo
++    lo que lleva data-ps-regalo (también lo que se vuelve a pintar en el carrito).
+   - Es solo texto: no cambia precios ni añade el cable al pedido. El cable
+-    hay que meterlo en el paquete al preparar los pedidos de 2 o 3 packs.
+-  - Pack de 2 o 3: referencia (SKU) con PACK- y opción que empieza por 2 o 3
+-    («2 packs», «3 packs»). El cable, del mismo tipo que el pack: Lightning si
+-    la referencia lleva LTN; si no, USB-C (como en la ficha y las tarjetas).
++    hay que meterlo en el paquete al preparar los pedidos con regalo.
+ {%- endcomment -%}
+ {%- liquid
+   # 6/1/2027 a las 23:59:59, hora peninsular (CET) = 2027-01-06T22:59:59Z
+   assign fin = 1799276399
+   assign fin_texto = 'el 6 de enero de 2027 a las 23:59 (hora peninsular)'
++  assign fin_corto = 'hasta el 6 de enero'
+ 
+   assign ahora = 'now' | date: '%s' | plus: 0
+   assign activo = false
+   if settings.ps_regalo and ahora <= fin
+     assign activo = true
+   endif
++  assign regla = 'pedido'
++  if settings.ps_regalo_regla == 'unidad'
++    assign regla = 'unidad'
++  endif
++  assign cable_usbc = 'USB&#8209;C a USB&#8209;C'
++  assign cable_ltn = 'USB&#8209;C a Lightning'
++  if settings.ps_regalo_cable_mixto == 'lightning'
++    assign cable_mixto = cable_ltn
++  else
++    assign cable_mixto = cable_usbc
++  endif
++
++  # Lo que hay en el carrito (solo para el carrito y la oferta)
++  assign packs = 0
++  assign unos = 0
++  assign primera = ''
++  assign primera_uno = ''
++  assign con_usbc = false
++  assign con_ltn = false
++  assign uno_usbc = false
++  assign uno_ltn = false
++  assign linea_uno = nil
++  if modo == 'carrito' or modo == 'oferta'
++    for it in cart.items
++      assign s = it.sku | upcase
++      unless s contains 'PACK-'
++        continue
++      endunless
++      assign n = it.variant.title | split: ' ' | first | plus: 0
++      if n < 1
++        assign n = 1
++      endif
++      assign packs = it.quantity | times: n | plus: packs
++      if primera == ''
++        assign primera = it.key
++      endif
++      if s contains 'LTN'
++        assign con_ltn = true
++      else
++        assign con_usbc = true
++      endif
++      if n == 1
++        assign unos = unos | plus: it.quantity
++        if primera_uno == ''
++          assign primera_uno = it.key
++          assign linea_uno = it
++        endif
++        if s contains 'LTN'
++          assign uno_ltn = true
++        else
++          assign uno_usbc = true
++        endif
++      endif
++    endfor
++  endif
+ -%}
+ {%- if activo -%}
+   {%- case modo -%}
+@@ -45,7 +118,19 @@
+         .ps-tar__op-c:has(.ps-regalo){flex-wrap:wrap;row-gap:2px;padding-top:7px;padding-bottom:7px}
+         .ps-tar__op-c .ps-regalo{flex-basis:100%;font-size:12px}
+         .ps-regalo-cond{margin:-8px 0 20px;font-size:13px;line-height:1.45;color:var(--ps-tinta-2,#474c59)}
+-        .cart-item .product-option.ps-regalo{margin-top:.4rem;color:var(--ps-oro-tinta,#7d5f28)}
++        .cart-item .product-option.ps-regalo{margin-top:.4rem;font-size:14px;color:var(--ps-oro-tinta,#7d5f28)}
++        .ps-regalo__tipo{font-weight:400;color:var(--ps-tinta-2,#474c59)}
++        .ps-oferta{margin:16px 0 8px;padding:16px;background:#0b0f1a;color:#f4f1ea}
++        .ps-oferta__t{margin:0 0 12px;font-size:16px;line-height:1.4}
++        .ps-oferta__t b{color:#d9bb7c;font-weight:700;white-space:nowrap}
++        .ps-oferta form{margin:0}
++        .ps-oferta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 18px;border:0;border-radius:999px;background:#c9a86a;color:#0b0f1a;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
++        .ps-oferta__btn:active{transform:scale(.97);background:#d6b97f}
++        .ps-oferta__otro{display:block;width:100%;min-height:44px;margin:6px 0 0;padding:0 8px;border:0;background:none;color:#f4f1ea;font-family:inherit;font-size:15px;line-height:1.3;text-decoration:underline;text-decoration-color:#c9a86a;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
++        .ps-oferta__btn:focus-visible,.ps-oferta__otro:focus-visible{outline:2px solid #d9bb7c;outline-offset:3px}
++        .ps-oferta__btn[disabled],.ps-oferta__otro[disabled]{opacity:.6;cursor:progress}
++        .ps-oferta .ps-tar__error{margin:8px 0 0;font-size:14px;color:#f4f1ea}
++        @media (prefers-reduced-motion:reduce){.ps-oferta__btn{transition:none}.ps-oferta__btn:active{transform:none}}
+       </style>
+ 
+     {%- when 'insignia' -%}
+@@ -67,23 +152,138 @@
+             assign con_regalo = true
+           endif
+         endfor
+-        if psku contains 'LTN' or producto.tags contains 'lightning'
+-          assign cable = 'USB&#8209;C a Lightning'
+-        else
+-          assign cable = 'USB&#8209;C a USB&#8209;C'
+-        endif
+       -%}
+       {%- if psku contains 'PACK-' and con_regalo -%}
+-        <p class="ps-regalo-cond" data-ps-regalo>Por cada «2&nbsp;packs» o «3&nbsp;packs» que compre, le regalamos 1 cable {{ cable }} de 1&nbsp;m, original de Apple. La opción «1&nbsp;pack» no lleva regalo, aunque compre varias unidades. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
++        {%- if regla == 'unidad' -%}
++          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> 1 cable original de Apple de 1&nbsp;m por cada «2&nbsp;packs» o «3&nbsp;packs» que compre, y 1 más si junta 2 o más «1&nbsp;pack» en el mismo pedido, también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que el pack; si los «1&nbsp;pack» son de los dos tipos, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
++        {%- else -%}
++          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> con 2 o más packs en el mismo pedido le regalamos 1 cable original de Apple de 1&nbsp;m (uno por pedido). Cuenta cualquier combinación: «2&nbsp;packs», «3&nbsp;packs» o varios «1&nbsp;pack», también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que sus packs; si los mezcla, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
++        {%- endif -%}
+       {%- endif -%}
+ 
+     {%- when 'carrito' -%}
+       {%- liquid
+-        assign n = item.variant.title | split: ' ' | first | plus: 0
+         assign isku = item.sku | upcase
++        assign cables = 0
++        assign tipo = cable_usbc
++        if isku contains 'PACK-'
++          assign n = item.variant.title | split: ' ' | first | plus: 0
++          if regla == 'unidad'
++            if n >= 2 and n <= 3
++              assign cables = item.quantity
++              if isku contains 'LTN'
++                assign tipo = cable_ltn
++              endif
++            elsif item.key == primera_uno and unos >= 2
++              assign cables = 1
++              if uno_usbc and uno_ltn
++                assign tipo = cable_mixto
++              elsif uno_ltn
++                assign tipo = cable_ltn
++              endif
++            endif
++          elsif item.key == primera and packs >= 2
++            assign cables = 1
++            if con_usbc and con_ltn
++              assign tipo = cable_mixto
++            elsif con_ltn
++              assign tipo = cable_ltn
++            endif
++          endif
++        endif
+       -%}
+-      {%- if isku contains 'PACK-' and n >= 2 and n <= 3 -%}
+-        <p class="product-option ps-regalo" data-ps-regalo>+ {{ item.quantity }} {% if item.quantity == 1 %}cable{% else %}cables{% endif %} de regalo</p>
++      {%- if cables > 0 -%}
++        <p class="product-option ps-regalo" data-ps-regalo>+ {{ cables }} {% if cables == 1 %}cable{% else %}cables{% endif %} de regalo <span class="ps-regalo__tipo">({{ tipo }})</span></p>
++      {%- endif -%}
++
++    {%- when 'oferta' -%}
++      {%- liquid
++        assign v1 = nil
++        assign extra = 0
++        assign otro = nil
++        if settings.ps_regalo_oferta and packs == 1 and linea_uno and linea_uno.quantity == 1
++          assign v1 = linea_uno.variant
++          for x in linea_uno.product.variants
++            assign n = x.title | split: ' ' | first | plus: 0
++            if n == 2
++              assign extra = x.price | minus: v1.price
++            endif
++          endfor
++          assign s1 = linea_uno.sku | upcase
++          if s1 contains 'LTN'
++            assign tipo1 = 'Lightning'
++          else
++            assign tipo1 = 'USB&#8209;C'
++          endif
++          for q in collections['packs'].products
++            assign qs = q.variants.first.sku | upcase
++            unless qs contains 'PACK-'
++              continue
++            endunless
++            assign q_ltn = false
++            if qs contains 'LTN'
++              assign q_ltn = true
++            endif
++            assign l1 = false
++            if s1 contains 'LTN'
++              assign l1 = true
++            endif
++            if q_ltn != l1
++              if q_ltn
++                assign tipo2 = 'Lightning'
++              else
++                assign tipo2 = 'USB&#8209;C'
++              endif
++              for x in q.variants
++                assign n = x.title | split: ' ' | first | plus: 0
++                if n == 1 and x.available and x.price == v1.price
++                  assign otro = x
++                endif
++              endfor
++              if otro
++                capture otro_para
++                  render 'ps-dato', p: q, campo: 'para'
++                endcapture
++                assign otro_para = otro_para | strip
++              endif
++              break
++            endif
++          endfor
++        endif
++      -%}
++      {%- if v1 and v1.available and extra > 0 -%}
++        <div class="ps-oferta" role="group" aria-labelledby="PsOferta-{{ lugar }}" data-ps-regalo>
++          <p class="ps-oferta__t" id="PsOferta-{{ lugar }}">Añada un 2.º pack por <b>{{ extra | money_without_currency }}&nbsp;€ más</b> y llévese un cable de regalo ({{ fin_corto }}).</p>
++          {%- if lugar == 'pagina' -%}
++            <button type="submit" class="ps-oferta__btn" form="PsOfertaForm" name="id" value="{{ v1.id }}">Añadir otro pack {{ tipo1 }}</button>
++            {%- if otro -%}
++              <button type="submit" class="ps-oferta__otro" form="PsOfertaForm" name="id" value="{{ otro.id }}">O uno {{ tipo2 }}{% if otro_para != blank %}, para {{ otro_para }}{% endif %}</button>
++            {%- endif -%}
++          {%- else -%}
++            <form method="post" action="{{ routes.cart_add_url }}" data-ps-anadir>
++              <input type="hidden" name="id" value="{{ v1.id }}">
++              <input type="hidden" name="quantity" value="1">
++              <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
++              <button type="submit" class="ps-oferta__btn">Añadir otro pack {{ tipo1 }}</button>
++            </form>
++            {%- if otro -%}
++              <form method="post" action="{{ routes.cart_add_url }}" data-ps-anadir>
++                <input type="hidden" name="id" value="{{ otro.id }}">
++                <input type="hidden" name="quantity" value="1">
++                <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
++                <button type="submit" class="ps-oferta__otro">O uno {{ tipo2 }}{% if otro_para != blank %}, para {{ otro_para }}{% endif %}</button>
++              </form>
++            {%- endif -%}
++          {%- endif -%}
++        </div>
++      {%- endif -%}
++
++    {%- when 'oferta-form' -%}
++      {%- if settings.ps_regalo_oferta -%}
++        <form id="PsOfertaForm" method="post" action="{{ routes.cart_add_url }}" hidden>
++          <input type="hidden" name="quantity" value="1">
++          <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
++        </form>
+       {%- endif -%}
+   {%- endcase -%}
+ {%- endif -%}
+diff --git a/pillatumovil/theme/templates/collection.idealo.liquid b/pillatumovil/theme/templates/collection.idealo.liquid
+index 80fd16d..5bbb8a8 100644
+--- a/pillatumovil/theme/templates/collection.idealo.liquid
++++ b/pillatumovil/theme/templates/collection.idealo.liquid
+@@ -18,7 +18,9 @@
+ {%- liquid
+   assign transportista = 'correos'
+   assign plazo = '1-2 días laborables'
+-  assign comentario = 'Envío gratis. Entrega en 24-48 h laborables.'
++  # Comentario del envío: el texto de toda la web (Ajustes del tema > Pillatumovil > Envío).
++  # «plazo» (columna delivery, obligatoria en idealo) NO se ha cambiado: póngalo cuando sepa el plazo real.
++  assign comentario = settings.ps_texto_envio | append: '.' | replace: '"', '""'
+   assign base = request.origin | default: shop.url
+ -%}
+ sku,title,url,price,delivery,deliveryComment,deliveryCosts_{{ transportista }},paymentCosts_credit_card,paymentCosts_paypal,brand,categoryPath,eans,hans,imageUrls,description,packagingUnit,freeReturnDays,conditionType
+diff --git a/pillatumovil/theme/templates/index.json b/pillatumovil/theme/templates/index.json
+index 223b991..e6ddb5e 100644
+--- a/pillatumovil/theme/templates/index.json
++++ b/pillatumovil/theme/templates/index.json
+@@ -28,7 +28,7 @@
+       ],
+       "settings": {
+         "titular": "Cargador y cable de Apple",
+-        "texto": "Originales, nuevos y precintados. Para cualquier iPhone, con envío gratis en 24⁠-⁠48 h.",
++        "texto": "Originales, nuevos y precintados. Para cualquier iPhone. [envio].",
+         "producto": "pack-cargador-usb-c-20w-cable-usb-c-1m-apple-original",
+         "precio_nota": "El pack: adaptador de 20 W y cable de 1 m.",
+         "boton": "Elegir mi pack",
+@@ -233,7 +233,7 @@
+           "settings": {
+             "titulo": "Adaptador de 20 W",
+             "imagen": "shopify://shop_images/ps-cargador.jpg",
+-            "texto": "Enchufe europeo y carga rápida: hasta el 50 % en unos 30 minutos, según Apple.",
++            "texto": "Enchufe europeo y carga rápida: Apple la indica para el iPhone con adaptadores USB-C de 18 W o más.",
+             "enlace": "Ver el adaptador",
+             "enlace_url": "/products/cargador-usb-c-20w-apple-original",
+             "fondo": "piedra"
+@@ -292,7 +292,7 @@
+             "fundir": false,
+             "fondo": "piedra",
+             "titulo": "Sale con Correos",
+-            "texto": "Gratis y sin pedido mínimo. Llega en 24⁠-⁠48 h laborables."
++            "texto": "Lo preparamos y lo llevamos a Correos, sin coste para usted."
+           }
+         },
+         "p3": {
+@@ -312,8 +312,8 @@
+         "p3"
+       ],
+       "settings": {
+-        "titulo": "En su casa en 24⁠-⁠48 h",
+-        "texto": "Envío gratis en todos los pedidos, sin mínimo."
++        "titulo": "Así le llega",
++        "texto": "[envio]. Sin pedido mínimo."
+       }
+     },
+     "modelos": {
+@@ -382,7 +382,7 @@
+           "type": "pregunta",
+           "settings": {
+             "pregunta": "¿Carga rápido?",
+-            "respuesta": "<p>Sí. Con el adaptador de 20 W, el iPhone 8 o posterior admite carga rápida: según Apple, hasta el 50 % en unos 30 minutos.</p>"
++            "respuesta": "<p>Sí. Apple indica la carga rápida del iPhone con un adaptador USB-C de Apple de 18 W o más, y el de nuestros packs es de 20 W. Se usa con cable USB-C en el iPhone 15 o posterior y con cable USB-C a Lightning en los anteriores. El tiempo de carga depende del modelo.</p>"
+           }
+         },
+         "q4": {
+@@ -409,8 +409,8 @@
+         "q0": {
+           "type": "pregunta",
+           "settings": {
+-            "pregunta": "¿Cuánto tarda y cuánto cuesta el envío?",
+-            "respuesta": "<p>Lo recibe en casa en 24⁠-⁠48 horas laborables y el envío es gratis en todos los pedidos. La devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
++            "pregunta": "¿Cuánto cuesta el envío?",
++            "respuesta": "<p>[envio]. No hay pedido mínimo y la devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
+           }
+         },
+         "por_que": {
+diff --git a/pillatumovil/theme/templates/page.guia.json b/pillatumovil/theme/templates/page.guia.json
+index f3b9820..f708864 100644
+--- a/pillatumovil/theme/templates/page.guia.json
++++ b/pillatumovil/theme/templates/page.guia.json
+@@ -24,14 +24,14 @@
+           "type": "pregunta",
+           "settings": {
+             "pregunta": "¿Carga rápido?",
+-            "respuesta": "<p>Sí. Con el adaptador de 20 W, el iPhone 8 o posterior admite carga rápida: según Apple, hasta el 50 % en unos 30 minutos.</p>"
++            "respuesta": "<p>Sí. Apple indica la carga rápida del iPhone con un adaptador USB-C de Apple de 18 W o más, y el de nuestros packs es de 20 W. Se usa con cable USB-C en el iPhone 15 o posterior y con cable USB-C a Lightning en los anteriores. El tiempo de carga depende del modelo.</p>"
+           }
+         },
+         "q0": {
+           "type": "pregunta",
+           "settings": {
+-            "pregunta": "¿Cuánto tarda y cuánto cuesta el envío?",
+-            "respuesta": "<p>Lo recibe en casa en 24⁠-⁠48 horas laborables y el envío es gratis en todos los pedidos. La devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
++            "pregunta": "¿Cuánto cuesta el envío?",
++            "respuesta": "<p>[envio]. No hay pedido mínimo y la devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
+           }
+         },
+         "q4": {
+diff --git a/pillatumovil/theme/templates/page.info.json b/pillatumovil/theme/templates/page.info.json
+index 96b7bd0..b6153fb 100644
+--- a/pillatumovil/theme/templates/page.info.json
++++ b/pillatumovil/theme/templates/page.info.json
+@@ -3,13 +3,6 @@
+     "main": {
+       "type": "ps-pagina",
+       "blocks": {
+-        "c1": {
+-          "type": "cifra",
+-          "settings": {
+-            "cifra": "24⁠-⁠48 h",
+-            "texto": "hasta su casa (iPhone sin stock: 3-5 días)"
+-          }
+-        },
+         "c2": {
+           "type": "cifra",
+           "settings": {
+@@ -33,13 +26,12 @@
+         }
+       },
+       "block_order": [
+-        "c1",
+         "c2",
+         "c3",
+         "c4"
+       ],
+       "settings": {
+-        "entrada": "Todo lo que pasa desde que hace el pedido: cuándo le llega, cómo devolverlo y qué cubre la garantía.",
++        "entrada": "Todo lo que pasa desde que hace el pedido: cómo se lo enviamos, cómo devolverlo y qué cubre la garantía.",
+         "indice": true,
+         "whatsapp": "34641047539"
+       }
+diff --git a/pillatumovil/theme/templates/product.json b/pillatumovil/theme/templates/product.json
+index 9c8e2bc..1df716a 100644
+--- a/pillatumovil/theme/templates/product.json
++++ b/pillatumovil/theme/templates/product.json
+@@ -27,15 +27,15 @@
+         "q0": {
+           "type": "pregunta",
+           "settings": {
+-            "pregunta": "¿Cuánto tarda y cuánto cuesta el envío?",
+-            "respuesta": "<p>Lo recibe en casa en 24⁠-⁠48 horas laborables y el envío es gratis en todos los pedidos. La devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
++            "pregunta": "¿Cuánto cuesta el envío?",
++            "respuesta": "<p>[envio]. No hay pedido mínimo y la devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
+           }
+         },
+         "q3": {
+           "type": "pregunta",
+           "settings": {
+             "pregunta": "¿Carga rápido?",
+-            "respuesta": "<p>Sí. Con el adaptador de 20 W, el iPhone 8 o posterior admite carga rápida: según Apple, hasta el 50 % en unos 30 minutos.</p>"
++            "respuesta": "<p>Sí. Apple indica la carga rápida del iPhone con un adaptador USB-C de Apple de 18 W o más, y el de nuestros packs es de 20 W. Se usa con cable USB-C en el iPhone 15 o posterior y con cable USB-C a Lightning en los anteriores. El tiempo de carga depende del modelo.</p>"
+           }
+         },
+         "q1": {
