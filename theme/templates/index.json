@@ -253,9 +253,25 @@
             "ref_price": "1349",
             "ref_label": "en otros colores"
           }
+        },
+        "b17ppl": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17-pro",
+            "variant_id": "57856624820549",
+            "title": "iPhone 17 Pro",
+            "specs": "256 GB · Plata · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-17-pro-256-plata-precintado.jpg",
+            "image2": "shopify://shop_images/itoro-17-pro-256-plata-trasera.jpg",
+            "ref_price": "",
+            "ref_label": "en otros colores"
+          }
         }
       },
       "block_order": [
+        "b17ppl",
         "b18pp",
         "b18pb",
         "b17lav",
