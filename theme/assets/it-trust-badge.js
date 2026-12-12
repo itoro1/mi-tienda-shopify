@@ -37,6 +37,20 @@
   }
   function num(v) { return parseFloat(String(v).replace(',', '.')); }
 
+  /* Cada fuente lleva a SU carrusel: Google a las resenas de Google y
+     Wallapop a las de Wallapop (antes las dos iban al primero que hubiera,
+     que era el de Wallapop). Fuera de la portada se va a la portada con
+     #it-rev-google o #it-rev-wallapop y alli se baja solo. */
+  function secFor(label) {
+    var g = /google/i.test(label);
+    return document.querySelector(g ? '.it-rev--google' : '.it-rev:not(.it-rev--google)');
+  }
+  function goTo(label) {
+    var el = secFor(label);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    location.href = '/#it-rev-' + (/google/i.test(label) ? 'google' : 'wallapop');
+  }
+
   function row(src) {
     var r = document.createElement('div');
     r.className = 'it-tb__row';
@@ -58,6 +72,7 @@
     meta.appendChild(top); meta.appendChild(count);
     r.appendChild(logo); r.appendChild(meta);
     r.setAttribute('aria-label', src.label + ': ' + src.avg + ' sobre 5, ' + src.count);
+    r.setAttribute('data-src', src.label);
     return r;
   }
 
@@ -94,7 +109,7 @@
     var b = document.createElement('span');
     b.className = 'it-tb__stack';
     c.sources.forEach(function (src) {
-      var r = document.createElement('span'); r.className = 'it-tb__pr';
+      var r = document.createElement('span'); r.className = 'it-tb__pr'; r.setAttribute('data-src', src.label);
       var lg = document.createElement('span'); lg.className = 'it-tb__lg'; lg.innerHTML = src.logo; r.appendChild(lg);
       r.appendChild(stars(num(src.avg), src.color || '#fbbc05', '10'));
       var av = document.createElement('b'); av.textContent = src.avg; r.appendChild(av);
@@ -132,8 +147,9 @@
     foot.textContent = 'Ver lo que dicen los clientes →';
     rows.appendChild(foot);
     rows.addEventListener('click', function (e) {
-      var target = document.querySelector('.it-rev');
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      var rw = e.target.closest && e.target.closest('.it-tb__row');
+      var lbl = rw ? rw.getAttribute('data-src') : 'google';
+      e.preventDefault(); goTo(lbl);
     });
 
     card.appendChild(head); card.appendChild(rows);
@@ -141,7 +157,13 @@
 
     function open() { box.setAttribute('data-open', '1'); pill.setAttribute('aria-expanded', 'true'); remember('open'); }
     function close() { box.removeAttribute('data-open'); pill.setAttribute('aria-expanded', 'false'); remember('pill'); }
-    pill.addEventListener('click', open);
+    /* En la pildora, tocar la linea de Google o la de Wallapop lleva
+       directo a ese carrusel. */
+    pill.addEventListener('click', function (e) {
+      var pr = e.target.closest && e.target.closest('.it-tb__pr');
+      if (pr) { e.preventDefault(); goTo(pr.getAttribute('data-src')); return; }
+      open();
+    });
     x.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); close(); });
     document.addEventListener('click', function (e) {
       if (box.hasAttribute('data-open') && !box.contains(e.target)) close();
@@ -153,6 +175,10 @@
   }
 
   function boot() {
+    var h = location.hash;
+    if (h === '#it-rev-google' || h === '#it-rev-wallapop') {
+      setTimeout(function () { var el = secFor(h.slice(8)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
+    }
     if (document.querySelector('.it-tb')) return;
     var c = cfg();
     if (c && c.sources && c.sources.length) build(c);
