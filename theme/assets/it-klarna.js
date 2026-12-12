@@ -4,14 +4,17 @@
    no deja sumar un recargo segun el metodo de pago, asi que se hace asi:
    - En el carrito (cajon y pagina /cart) hay un selector "¿Como vas a pagar?":
        Tarjeta / Apple Pay / Bizum / transferencia -> sin comision
-       Klarna a plazos -> producto oculto "Comision de Klarna (5,3 %)"
-       PayPal          -> producto oculto "Comision de PayPal (5,2 %)"
+       Klarna a plazos -> producto oculto "Comision de Klarna (4 %)"
+       PayPal          -> producto oculto "Comision de PayPal (4 %)"
      Cada producto vale 1 EUR y se anade tantas veces como euros sea el % del
      pedido (redondeando hacia arriba).
    - Los porcentajes cubren solo lo que cobran, calculado sobre el total con
      la propia comision dentro:
-       Klarna: 4,99 % + 0,35 EUR             -> 5,3 %
-       PayPal: 2,9 % + 0,35 EUR + 2 % Shopify -> 5,2 %
+       Klarna: 4,99 % + 0,35 EUR             -> coste real ~5,3 %
+       PayPal: 2,9 % + 0,35 EUR + 2 % Shopify -> coste real ~5,2 %
+     Se cobra un 4 % (decision de Fernando, dic. 2026): por debajo del coste
+     real, que es lo que permite la ley, y algo mejor que la tarjeta
+     (2,1 % + 0,30 EUR), cuya comision no se puede repercutir.
      La ley no deja cobrar mas que el coste real.
    - Bizum o transferencia -> codigo BIZUM15: -15 EUR por iPhone de 700 EUR
      o mas (el codigo solo vale para esas variantes).
@@ -24,9 +27,9 @@
   if (window.__itKlarna) return; window.__itKlarna = true;
 
   var METODOS = [
-    { key: 'klarna', vid: 60486072992069, handle: 'gastos-gestion-klarna', rate: 0.053, pct: '5,3 %',
+    { key: 'klarna', vid: 60486072992069, handle: 'gastos-gestion-klarna', rate: 0.04, pct: '4 %',
       nombre: 'Klarna a plazos', badge: 'Klarna', bg: '#ffb3c7', fg: '#17120f' },
-    { key: 'paypal', vid: 60654734639429, handle: 'gastos-gestion-paypal', rate: 0.052, pct: '5,2 %',
+    { key: 'paypal', vid: 60654734639429, handle: 'gastos-gestion-paypal', rate: 0.04, pct: '4 %',
       nombre: 'PayPal', badge: 'PayPal', bg: '#ffc439', fg: '#003087' }
   ];
 
