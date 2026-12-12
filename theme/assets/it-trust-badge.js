@@ -89,24 +89,22 @@
     pill.type = 'button';
     pill.className = 'it-tb__pill';
     pill.setAttribute('aria-expanded', 'false');
-    /* Mas visible (lo pidio Fernando): estrellas y, al lado, la nota de cada
-       sitio con su logo, en vez de una sola cifra resumen. */
-    pill.appendChild(stars(sum.num, '#fbbc05', '13'));
-    var b = document.createElement('b');
-    b.className = 'it-tb__src';
-    c.sources.forEach(function (src, i) {
-      if (i) { var dot = document.createElement('i'); dot.className = 'it-tb__dot'; dot.textContent = '·'; b.appendChild(dot); }
-      var lg = document.createElement('span'); lg.className = 'it-tb__lg'; lg.innerHTML = src.logo; b.appendChild(lg);
-      b.appendChild(document.createTextNode(src.avg));
+    /* Formato vertical y compacto (lo pidio Fernando): Google arriba y
+       Wallapop abajo, cada uno con su logo, estrellas, nota y numero. */
+    var b = document.createElement('span');
+    b.className = 'it-tb__stack';
+    c.sources.forEach(function (src) {
+      var r = document.createElement('span'); r.className = 'it-tb__pr';
+      var lg = document.createElement('span'); lg.className = 'it-tb__lg'; lg.innerHTML = src.logo; r.appendChild(lg);
+      r.appendChild(stars(num(src.avg), src.color || '#fbbc05', '10'));
+      var av = document.createElement('b'); av.textContent = src.avg; r.appendChild(av);
+      var ct = document.createElement('span'); ct.className = 'it-tb__ct'; ct.textContent = src.count; r.appendChild(ct);
+      b.appendChild(r);
     });
     var sp = document.createElement('span');
-    sp.textContent = sum.total + ' opiniones';
-    /* Chevron hacia arriba. Sin el, la pildora parecia una etiqueta muerta y
-       nadie adivinaba que al tocarla se abre y dice de donde salen las notas. */
+    sp.style.display = 'none';
     var chev = document.createElement('span');
     chev.className = 'it-tb__chev';
-    chev.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
-
     pill.appendChild(b); pill.appendChild(sp); pill.appendChild(chev);
     pill.setAttribute('aria-label', sum.avg + ' sobre 5 en ' + sum.total + ' opiniones. Toca para ver de donde son.');
     pill.setAttribute('title', 'Ver de dónde son las opiniones');

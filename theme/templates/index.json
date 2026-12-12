@@ -53,7 +53,8 @@
         "eyebrow": "Elige tu modelo",
         "title": "Descubre tu iPhone ideal",
         "subtitle": "Toca el modelo que te interesa"
-      }
+      },
+      "disabled": true
     },
     "it_urgencia_sK2mNp": {
       "type": "it-urgencia",
@@ -62,7 +63,8 @@
         "titulo_modelo": "iPhone 18 Pro Max",
         "handle_1": "iphone-18-pro-max",
         "handle_2": "iphone-18-pro"
-      }
+      },
+      "disabled": true
     },
     "it_packs_mR4wPn": {
       "type": "it-packs-cargadores",
@@ -85,7 +87,8 @@
     "it_comparador_mN9xTk": {
       "type": "it-comparador",
       "name": "Encuentra tu iPhone ideal",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "it_wallapop_reviews_vR3nKx": {
       "type": "it-wallapop-reviews",
@@ -366,23 +369,30 @@
         "title": "Así llegan a casa de nuestros clientes",
         "subtitle": "Precintado de fábrica, original y con garantía. Míralo tú mismo."
       }
+    },
+    "it_carrusel_Rk4mZ8": {
+      "type": "it-carrusel-modelos",
+      "settings": {
+        "titulo": "Elige tu iPhone"
+      }
     }
   },
   "order": [
     "it_slider_kXp2Mw",
     "it_hero_aX9kQm",
+    "it_carrusel_Rk4mZ8",
     "it_destacados_q7Lm2x",
     "it_unboxing_cl7Vd2",
-    "it_trust_strip_jK3mXw",
     "it_categorias_nQ4xZr",
-    "it_finder_pX8mNq",
+    "it_trust_strip_jK3mXw",
     "it_packs_mR4wPn",
-    "it_urgencia_sK2mNp",
     "it_como_funciona_pR7qXs",
-    "it_comparador_mN9xTk",
     "it_faq_UTb7VJ",
     "it_wallapop_reviews_vR3nKx",
     "it_google_reviews_gL5xTr",
-    "it_compra_bC7nRw"
+    "it_compra_bC7nRw",
+    "it_urgencia_sK2mNp",
+    "it_finder_pX8mNq",
+    "it_comparador_mN9xTk"
   ]
 }

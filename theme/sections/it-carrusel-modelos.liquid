@@ -1,0 +1,104 @@
+{%- comment -%}
+  ITORO - Carrusel de modelos (debajo del hero). Todos los iPhone del 18 al
+  13 en una fila que se desliza a la derecha, para elegir modelo rápido sin
+  ocupar mucho hueco. Precio "desde" sacado de Shopify y si es precintado o
+  de segunda mano.
+
+  Los productos se buscan dentro de la colección (no con all_products, que
+  solo admite 20 productos por página y la portada ya pasa de ese límite).
+  El orden lo marca la lista de handles de la configuración.
+{%- endcomment -%}
+{%- liquid
+  assign col = collections[section.settings.coleccion]
+  assign orden = section.settings.orden | remove: ' ' | split: ','
+-%}
+<style>
+  .itcm{--itcm-card:rgb(var(--color-background));--itcm-line:rgba(var(--color-foreground),.10);--itcm-mut:rgba(var(--color-foreground),.62);--itcm-n:#15803d;--itcm-u:#1d4ed8;--itcm-gold:#8a6a10;padding:18px 0 14px;background:rgb(var(--color-background));color:rgb(var(--color-foreground))}
+  html[data-theme="dark"] .itcm{--itcm-n:#4ade80;--itcm-u:#7cc4ff;--itcm-gold:#e3c565}
+  .itcm *{box-sizing:border-box}
+  .itcm__w{max-width:1200px;margin:0 auto;padding:0 16px;position:relative}
+  .itcm__h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+  .itcm__h h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .itcm__h a{font-size:13px;font-weight:600;color:var(--itcm-gold);text-decoration:none;white-space:nowrap}
+  .itcm__rail{display:grid;grid-auto-flow:column;grid-auto-columns:31%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .itcm__rail::-webkit-scrollbar{display:none}
+  .itcm__c{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:8px 8px 10px;border:1px solid var(--itcm-line);border-radius:14px;background:var(--itcm-card);text-decoration:none;color:inherit;transition:border-color .2s,transform .15s}
+  .itcm__c:active{transform:scale(.97)}
+  .itcm__i{display:block;aspect-ratio:1;border-radius:10px;background:#f4f4f5;overflow:hidden}
+  html[data-theme="dark"] .itcm__i{background:#1d1d20}
+  .itcm__i img{display:block;width:100%!important;height:100%!important;object-fit:contain;padding:6px}
+  .itcm__t{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  .itcm__t--n{color:var(--itcm-n)}.itcm__t--u{color:var(--itcm-u)}
+  .itcm__n{font-size:13px;font-weight:700;line-height:1.2}
+  .itcm__p{font-size:12px;color:var(--itcm-mut);margin-top:auto}
+  .itcm__p b{color:rgb(var(--color-foreground));font-size:13.5px}
+  .itcm__nav{display:none}
+  @media (hover:hover){.itcm__c:hover{border-color:rgba(201,162,39,.7)}}
+  @media (min-width:750px){
+    .itcm{padding:26px 0 18px}
+    .itcm__rail{grid-auto-columns:calc((100% - 6*10px)/7);gap:10px;margin:0;padding:2px 0 8px}
+    .itcm__nav{display:flex;gap:6px}
+    .itcm__nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--itcm-line);background:var(--itcm-card);color:inherit;cursor:pointer;font-size:16px;line-height:1}
+    .itcm__h{align-items:center}
+  }
+</style>
+
+<section class="itcm">
+  <div class="itcm__w">
+    <div class="itcm__h">
+      <h2>{{ section.settings.titulo }}</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="itcm__nav">
+          <button type="button" aria-label="Anteriores" data-dir="-1">‹</button>
+          <button type="button" aria-label="Siguientes" data-dir="1">›</button>
+        </div>
+        {%- if col != blank -%}<a href="{{ col.url }}">Ver todos →</a>{%- endif -%}
+      </div>
+    </div>
+    <div class="itcm__rail" id="itcm-{{ section.id }}">
+      {%- if col != blank -%}
+        {%- for h in orden -%}
+          {%- assign p = nil -%}
+          {%- for cp in col.products -%}{%- if cp.handle == h -%}{%- assign p = cp -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if p == nil -%}{%- continue -%}{%- endif -%}
+          {%- assign hs = p.collections | map: 'handle' -%}
+          <a class="itcm__c" href="{{ p.url }}">
+            <span class="itcm__i">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.title, widths: '150, 300', sizes: '(min-width: 750px) 160px, 31vw' }}
+              {%- endif -%}
+            </span>
+            {%- if hs contains 'iphones-nuevos-sellados' -%}
+              <span class="itcm__t itcm__t--n">Precintado</span>
+            {%- else -%}
+              <span class="itcm__t itcm__t--u">Segunda mano</span>
+            {%- endif -%}
+            <span class="itcm__n">{{ p.title | remove: ' Segunda Mano' }}</span>
+            <span class="itcm__p">desde <b>{% render 'it-euros', cents: p.price_min %}&nbsp;€</b></span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <script>
+    (function(){
+      var s = document.currentScript.closest('.itcm'); if (!s) return;
+      var r = s.querySelector('.itcm__rail');
+      s.querySelectorAll('.itcm__nav button').forEach(function(b){
+        b.addEventListener('click', function(){ r.scrollBy({ left: (+b.dataset.dir) * r.clientWidth * .85, behavior: 'smooth' }); });
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Carrusel de iPhone",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Elige tu iPhone" },
+    { "type": "text", "id": "coleccion", "label": "Colección (handle)", "default": "todos-los-iphones" },
+    { "type": "textarea", "id": "orden", "label": "Orden (handles separados por comas)", "default": "iphone-18-pro-max,iphone-18-pro,iphone-17-pro-max,iphone-17-pro,iphone-17,iphone-17-segunda-mano,iphone-16-pro-max,iphone-16-pro,iphone-16,iphone-15-pro-max,iphone-15-pro,iphone-15,iphone-14-pro-max,iphone-14-pro,iphone-14,iphone-13-pro-max,iphone-13-pro,iphone-13" }
+  ],
+  "presets": [{ "name": "Carrusel de iPhone" }]
+}
+{% endschema %}
