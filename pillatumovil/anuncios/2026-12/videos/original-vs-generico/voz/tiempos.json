@@ -1,0 +1,840 @@
+{
+ "lineas": [
+  {
+   "id": "L01_gancho",
+   "ini": 0.12,
+   "fin": 1.812,
+   "palabras": [
+    {
+     "txt": "¿Cable",
+     "t0": 0.12,
+     "t1": 0.36,
+     "oro": false
+    },
+    {
+     "txt": "genérico",
+     "t0": 0.36,
+     "t1": 0.94,
+     "oro": true
+    },
+    {
+     "txt": "u",
+     "t0": 0.94,
+     "t1": 1.16,
+     "oro": false
+    },
+    {
+     "txt": "original?",
+     "t0": 1.16,
+     "t1": 1.5,
+     "oro": true
+    }
+   ]
+  },
+  {
+   "id": "L02_se_parecen",
+   "ini": 2.012,
+   "fin": 4.357,
+   "palabras": [
+    {
+     "txt": "Por",
+     "t0": 1.962,
+     "t1": 2.122,
+     "oro": false
+    },
+    {
+     "txt": "fuera",
+     "t0": 2.122,
+     "t1": 2.362,
+     "oro": false
+    },
+    {
+     "txt": "se",
+     "t0": 2.362,
+     "t1": 2.542,
+     "oro": false
+    },
+    {
+     "txt": "parecen.",
+     "t0": 2.542,
+     "t1": 3.042,
+     "oro": false
+    },
+    {
+     "txt": "Pero",
+     "t0": 3.282,
+     "t1": 3.342,
+     "oro": false
+    },
+    {
+     "txt": "no",
+     "t0": 3.342,
+     "t1": 3.542,
+     "oro": false
+    },
+    {
+     "txt": "son",
+     "t0": 3.542,
+     "t1": 3.782,
+     "oro": false
+    },
+    {
+     "txt": "iguales.",
+     "t0": 3.782,
+     "t1": 4.282,
+     "oro": true
+    }
+   ]
+  },
+  {
+   "id": "L03_apple_recomienda",
+   "ini": 4.557,
+   "fin": 7.648,
+   "palabras": [
+    {
+     "txt": "Apple",
+     "t0": 4.507,
+     "t1": 4.727,
+     "oro": false
+    },
+    {
+     "txt": "recomienda",
+     "t0": 4.727,
+     "t1": 5.367,
+     "oro": false
+    },
+    {
+     "txt": "solo",
+     "t0": 5.367,
+     "t1": 5.687,
+     "oro": false
+    },
+    {
+     "txt": "accesorios",
+     "t0": 5.687,
+     "t1": 6.287,
+     "oro": false
+    },
+    {
+     "txt": "certificados",
+     "t0": 6.287,
+     "t1": 7.007,
+     "oro": true
+    },
+    {
+     "txt": "por",
+     "t0": 7.007,
+     "t1": 7.227,
+     "oro": false
+    },
+    {
+     "txt": "Apple.",
+     "t0": 7.227,
+     "t1": 7.427,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L04_lightning_podria_estropear",
+   "ini": 7.848,
+   "fin": 13.627,
+   "palabras": [
+    {
+     "txt": "Y",
+     "t0": 7.798,
+     "t1": 7.938,
+     "oro": false
+    },
+    {
+     "txt": "avisa:",
+     "t0": 7.938,
+     "t1": 8.298,
+     "oro": false
+    },
+    {
+     "txt": "con",
+     "t0": 8.518,
+     "t1": 8.598,
+     "oro": false
+    },
+    {
+     "txt": "un",
+     "t0": 8.598,
+     "t1": 8.718,
+     "oro": false
+    },
+    {
+     "txt": "Lightning",
+     "t0": 8.718,
+     "t1": 9.018,
+     "oro": false
+    },
+    {
+     "txt": "falso",
+     "t0": 9.018,
+     "t1": 9.538,
+     "oro": true
+    },
+    {
+     "txt": "o",
+     "t0": 9.538,
+     "t1": 9.658,
+     "oro": false
+    },
+    {
+     "txt": "sin",
+     "t0": 9.658,
+     "t1": 9.798,
+     "oro": false
+    },
+    {
+     "txt": "certificar,",
+     "t0": 9.798,
+     "t1": 10.498,
+     "oro": false
+    },
+    {
+     "txt": "su",
+     "t0": 10.698,
+     "t1": 10.818,
+     "oro": false
+    },
+    {
+     "txt": "iPhone",
+     "t0": 10.818,
+     "t1": 11.098,
+     "oro": false
+    },
+    {
+     "txt": "se",
+     "t0": 11.098,
+     "t1": 11.338,
+     "oro": false
+    },
+    {
+     "txt": "podría",
+     "t0": 11.338,
+     "t1": 11.658,
+     "oro": true
+    },
+    {
+     "txt": "estropear.",
+     "t0": 11.658,
+     "t1": 12.278,
+     "oro": false
+    },
+    {
+     "txt": "O",
+     "t0": 12.618,
+     "t1": 12.838,
+     "oro": false
+    },
+    {
+     "txt": "no",
+     "t0": 12.838,
+     "t1": 13.018,
+     "oro": false
+    },
+    {
+     "txt": "cargar.",
+     "t0": 13.018,
+     "t1": 13.438,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L05_como_reconocer_original",
+   "ini": 13.827,
+   "fin": 17.569,
+   "palabras": [
+    {
+     "txt": "Fíjese.",
+     "t0": 13.777,
+     "t1": 14.197,
+     "oro": false
+    },
+    {
+     "txt": "Original:",
+     "t0": 14.297,
+     "t1": 14.697,
+     "oro": true
+    },
+    {
+     "txt": "una",
+     "t0": 15.097,
+     "t1": 15.197,
+     "oro": false
+    },
+    {
+     "txt": "sola",
+     "t0": 15.197,
+     "t1": 15.417,
+     "oro": false
+    },
+    {
+     "txt": "pieza,",
+     "t0": 15.417,
+     "t1": 15.877,
+     "oro": false
+    },
+    {
+     "txt": "liso,",
+     "t0": 15.897,
+     "t1": 16.177,
+     "oro": false
+    },
+    {
+     "txt": "contactos",
+     "t0": 16.277,
+     "t1": 16.837,
+     "oro": false
+    },
+    {
+     "txt": "redondeados.",
+     "t0": 16.837,
+     "t1": 17.517,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L06_como_reconocer_falso",
+   "ini": 17.769,
+   "fin": 20.814,
+   "palabras": [
+    {
+     "txt": "Falso:",
+     "t0": 17.719,
+     "t1": 18.119,
+     "oro": true
+    },
+    {
+     "txt": "más",
+     "t0": 18.219,
+     "t1": 18.339,
+     "oro": false
+    },
+    {
+     "txt": "de",
+     "t0": 18.339,
+     "t1": 18.479,
+     "oro": false
+    },
+    {
+     "txt": "una",
+     "t0": 18.479,
+     "t1": 18.599,
+     "oro": false
+    },
+    {
+     "txt": "pieza,",
+     "t0": 18.599,
+     "t1": 19.059,
+     "oro": false
+    },
+    {
+     "txt": "áspero,",
+     "t0": 19.159,
+     "t1": 19.499,
+     "oro": false
+    },
+    {
+     "txt": "contactos",
+     "t0": 19.619,
+     "t1": 20.159,
+     "oro": false
+    },
+    {
+     "txt": "cuadrados.",
+     "t0": 20.159,
+     "t1": 20.679,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L07_usb_c",
+   "ini": 21.014,
+   "fin": 25.129,
+   "palabras": [
+    {
+     "txt": "¿Y",
+     "t0": 20.964,
+     "t1": 21.084,
+     "oro": false
+    },
+    {
+     "txt": "en",
+     "t0": 21.084,
+     "t1": 21.164,
+     "oro": false
+    },
+    {
+     "txt": "USB-C?",
+     "t0": 21.164,
+     "t1": 22.064,
+     "oro": true
+    },
+    {
+     "txt": "Si",
+     "t0": 22.064,
+     "t1": 22.144,
+     "oro": false
+    },
+    {
+     "txt": "no",
+     "t0": 22.144,
+     "t1": 22.224,
+     "oro": false
+    },
+    {
+     "txt": "cumple",
+     "t0": 22.224,
+     "t1": 22.564,
+     "oro": false
+    },
+    {
+     "txt": "el",
+     "t0": 22.564,
+     "t1": 22.644,
+     "oro": false
+    },
+    {
+     "txt": "estándar,",
+     "t0": 22.644,
+     "t1": 23.184,
+     "oro": true
+    },
+    {
+     "txt": "puede",
+     "t0": 23.344,
+     "t1": 23.464,
+     "oro": false
+    },
+    {
+     "txt": "no",
+     "t0": 23.464,
+     "t1": 23.604,
+     "oro": false
+    },
+    {
+     "txt": "funcionar",
+     "t0": 23.604,
+     "t1": 24.184,
+     "oro": false
+    },
+    {
+     "txt": "según",
+     "t0": 24.184,
+     "t1": 24.384,
+     "oro": false
+    },
+    {
+     "txt": "lo",
+     "t0": 24.384,
+     "t1": 24.564,
+     "oro": false
+    },
+    {
+     "txt": "previsto.",
+     "t0": 24.564,
+     "t1": 25.024,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L08_adaptador_seguridad",
+   "ini": 25.329,
+   "fin": 28.376,
+   "palabras": [
+    {
+     "txt": "El",
+     "t0": 25.279,
+     "t1": 25.419,
+     "oro": false
+    },
+    {
+     "txt": "adaptador",
+     "t0": 25.419,
+     "t1": 25.899,
+     "oro": false
+    },
+    {
+     "txt": "de",
+     "t0": 25.899,
+     "t1": 26.039,
+     "oro": false
+    },
+    {
+     "txt": "Apple",
+     "t0": 26.039,
+     "t1": 26.239,
+     "oro": false
+    },
+    {
+     "txt": "cumple",
+     "t0": 26.239,
+     "t1": 26.819,
+     "oro": false
+    },
+    {
+     "txt": "los",
+     "t0": 26.819,
+     "t1": 26.999,
+     "oro": false
+    },
+    {
+     "txt": "estándares",
+     "t0": 26.999,
+     "t1": 27.599,
+     "oro": false
+    },
+    {
+     "txt": "de",
+     "t0": 27.599,
+     "t1": 27.719,
+     "oro": false
+    },
+    {
+     "txt": "seguridad.",
+     "t0": 27.719,
+     "t1": 28.019,
+     "oro": true
+    }
+   ]
+  },
+  {
+   "id": "L09_elija_original",
+   "ini": 28.636,
+   "fin": 32.084,
+   "palabras": [
+    {
+     "txt": "Por",
+     "t0": 28.586,
+     "t1": 28.766,
+     "oro": false
+    },
+    {
+     "txt": "eso,",
+     "t0": 28.766,
+     "t1": 28.986,
+     "oro": false
+    },
+    {
+     "txt": "elija",
+     "t0": 29.166,
+     "t1": 29.526,
+     "oro": false
+    },
+    {
+     "txt": "el",
+     "t0": 29.526,
+     "t1": 29.666,
+     "oro": false
+    },
+    {
+     "txt": "original.",
+     "t0": 29.666,
+     "t1": 30.146,
+     "oro": true
+    },
+    {
+     "txt": "Pero",
+     "t0": 30.466,
+     "t1": 30.726,
+     "oro": false
+    },
+    {
+     "txt": "no",
+     "t0": 30.726,
+     "t1": 30.926,
+     "oro": false
+    },
+    {
+     "txt": "al",
+     "t0": 30.926,
+     "t1": 31.086,
+     "oro": false
+    },
+    {
+     "txt": "precio",
+     "t0": 31.086,
+     "t1": 31.426,
+     "oro": true
+    },
+    {
+     "txt": "de",
+     "t0": 31.426,
+     "t1": 31.666,
+     "oro": false
+    },
+    {
+     "txt": "Apple.",
+     "t0": 31.666,
+     "t1": 31.866,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L10_precio_apple",
+   "ini": 32.324,
+   "fin": 35.244,
+   "palabras": [
+    {
+     "txt": "En",
+     "t0": 32.274,
+     "t1": 32.454,
+     "oro": false
+    },
+    {
+     "txt": "Apple,",
+     "t0": 32.454,
+     "t1": 32.614,
+     "oro": false
+    },
+    {
+     "txt": "adaptador",
+     "t0": 32.694,
+     "t1": 33.194,
+     "oro": false
+    },
+    {
+     "txt": "+",
+     "t0": 33.194,
+     "t1": 33.414,
+     "oro": false
+    },
+    {
+     "txt": "cable:",
+     "t0": 33.414,
+     "t1": 33.734,
+     "oro": false
+    },
+    {
+     "txt": "38,00 €",
+     "t0": 33.974,
+     "t1": 34.994,
+     "oro": true
+    }
+   ]
+  },
+  {
+   "id": "L11_precio_pillatumovil",
+   "ini": 35.424,
+   "fin": 39.39,
+   "palabras": [
+    {
+     "txt": "En",
+     "t0": 35.374,
+     "t1": 35.534,
+     "oro": false
+    },
+    {
+     "txt": "pillatumovil:",
+     "t0": 35.534,
+     "t1": 36.154,
+     "oro": false
+    },
+    {
+     "txt": "19,99 €.",
+     "t0": 36.154,
+     "t1": 37.694,
+     "oro": true
+    },
+    {
+     "txt": "Originales",
+     "t0": 37.854,
+     "t1": 38.534,
+     "oro": false
+    },
+    {
+     "txt": "y",
+     "t0": 38.534,
+     "t1": 38.634,
+     "oro": false
+    },
+    {
+     "txt": "precintados.",
+     "t0": 38.634,
+     "t1": 39.234,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L12_regalo",
+   "ini": 39.59,
+   "fin": 42.809,
+   "palabras": [
+    {
+     "txt": "Con",
+     "t0": 39.54,
+     "t1": 39.7,
+     "oro": false
+    },
+    {
+     "txt": "2",
+     "t0": 39.7,
+     "t1": 39.92,
+     "oro": false
+    },
+    {
+     "txt": "o",
+     "t0": 39.92,
+     "t1": 40.06,
+     "oro": false
+    },
+    {
+     "txt": "3",
+     "t0": 40.06,
+     "t1": 40.28,
+     "oro": false
+    },
+    {
+     "txt": "packs,",
+     "t0": 40.28,
+     "t1": 40.62,
+     "oro": false
+    },
+    {
+     "txt": "cable",
+     "t0": 40.86,
+     "t1": 41.1,
+     "oro": false
+    },
+    {
+     "txt": "de",
+     "t0": 41.1,
+     "t1": 41.24,
+     "oro": false
+    },
+    {
+     "txt": "regalo",
+     "t0": 41.24,
+     "t1": 41.66,
+     "oro": true
+    },
+    {
+     "txt": "hasta",
+     "t0": 41.66,
+     "t1": 41.92,
+     "oro": false
+    },
+    {
+     "txt": "el",
+     "t0": 41.92,
+     "t1": 42.06,
+     "oro": false
+    },
+    {
+     "txt": "6",
+     "t0": 42.06,
+     "t1": 42.28,
+     "oro": false
+    },
+    {
+     "txt": "de",
+     "t0": 42.28,
+     "t1": 42.48,
+     "oro": false
+    },
+    {
+     "txt": "enero.",
+     "t0": 42.48,
+     "t1": 42.72,
+     "oro": false
+    }
+   ]
+  },
+  {
+   "id": "L13_cta",
+   "ini": 43.029,
+   "fin": 44.736,
+   "palabras": [
+    {
+     "txt": "Envío",
+     "t0": 42.979,
+     "t1": 43.379,
+     "oro": false
+    },
+    {
+     "txt": "gratis.",
+     "t0": 43.379,
+     "t1": 43.899,
+     "oro": false
+    },
+    {
+     "txt": "Toque",
+     "t0": 43.919,
+     "t1": 44.159,
+     "oro": false
+    },
+    {
+     "txt": "Comprar.",
+     "t0": 44.159,
+     "t1": 44.619,
+     "oro": true
+    }
+   ]
+  }
+ ],
+ "transcripcion": [
+  {
+   "id": "L01_gancho",
+   "oido": "Cable genérico u original"
+  },
+  {
+   "id": "L02_se_parecen",
+   "oido": "Por fuera se parecen. Pero no son iguales."
+  },
+  {
+   "id": "L03_apple_recomienda",
+   "oido": "Apple recomienda solo accesorios certificados por Apple."
+  },
+  {
+   "id": "L04_lightning_podria_estropear",
+   "oido": "Y avisa, con un Lightning falso o sin certificar, su iPhone se podría estropear. O no cargar."
+  },
+  {
+   "id": "L05_como_reconocer_original",
+   "oido": "Fíjese. Original. Una sola pieza, liso, contactos redondeados."
+  },
+  {
+   "id": "L06_como_reconocer_falso",
+   "oido": "Falso, más de una pieza, áspero, contactos cuadrados."
+  },
+  {
+   "id": "L07_usb_c",
+   "oido": "Y en USB -C, si no cumple el estándar, puede no funcionar según lo previsto."
+  },
+  {
+   "id": "L08_adaptador_seguridad",
+   "oido": "El adaptador de Apple cumple los estándares de seguridad."
+  },
+  {
+   "id": "L09_elija_original",
+   "oido": "Por eso, elija el original. Pero no al precio de Apple."
+  },
+  {
+   "id": "L10_precio_apple",
+   "oido": "En Apple, adaptador más cable, treinta y ocho euros."
+  },
+  {
+   "id": "L11_precio_pillatumovil",
+   "oido": "En Pillatumóvil diecinueve noventa y nueve. Originales y precintados."
+  },
+  {
+   "id": "L12_regalo",
+   "oido": "Con dos o tres packs, cable de regalo hasta el seis de enero."
+  },
+  {
+   "id": "L13_cta",
+   "oido": "Envío gratis. Toque Comprar."
+  }
+ ],
+ "duracion_voz": 44.616
+}
