@@ -32,7 +32,7 @@ REPO = os.path.dirname(HERE)                      # carpeta pillatumovil/
 FUENTES = os.path.join(HERE, 'fuentes')
 W, H, FPS, S = 1080, 1920, 30, 2                  # S = supersampling
 VOZ_OFFSET = 0.12                                 # la voz empieza a los 0,12 s
-COLA_FINAL = 1.6                                  # tarjeta final tras la última palabra
+COLA_FINAL = 2.0                                  # tarjeta final tras la última palabra
 
 # ---------------------------------------------------------------- paleta
 def hexc(h, a=255):
@@ -359,12 +359,14 @@ def a_sprite(rgb, al, ax, ay, puntos=None, sombra=None):
 
 @functools.lru_cache(maxsize=96)
 def brillo_contorno(sp_key, col, radio, fuerza):
-    """Halo de color alrededor de la silueta de un sprite (filo de luz)."""
+    """Halo de color alrededor de la silueta de un sprite (filo de luz), con margen para que no se corte."""
     sp = _SPRITES[sp_key]
-    a = sp.a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(radio * S))
+    pad = int(radio * S * 3)
+    a = Image.new('L', (sp.a.width + 2 * pad, sp.a.height + 2 * pad), 0); a.paste(sp.a, (pad, pad))
+    a = a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(radio * S))
     a = a.point(lambda v: min(255, int(v * fuerza)))
-    im = Image.new('RGBA', sp.im.size, col + (0,)); im.putalpha(a)
-    return Sprite(im, sp.ax, sp.ay)
+    im = Image.new('RGBA', a.size, col + (0,)); im.putalpha(a)
+    return Sprite(im, sp.ax + pad, sp.ay + pad)
 
 
 _SPRITES = {}
@@ -373,7 +375,7 @@ def registra(key, sp): _SPRITES[key] = sp; sp.key = key; return sp
 
 # ================================================================ DIBUJO: objetos
 @functools.lru_cache(maxsize=256)
-def conector(tipo='L', var='orig', esc=1.0, cable=900, desp=0.0, aspero=0.0, sombra=True):
+def conector(tipo='L', var='orig', esc=1.0, cable=1150, desp=0.0, aspero=0.0, sombra=True):
     """Conector de pie, punta arriba, sin logotipos. tipo 'L' (Lightning) o 'C' (USB-C);
     var 'orig' (marfil, liso, brillante) o 'gen' (blanco frío, mate, varias piezas).
     desp: despiece 0..1 (la lámina se separa del collar). aspero: textura irregular 0..1.
@@ -734,9 +736,18 @@ def rotulo(lz, y, lineas, size=52, wght=800, a=1.0, dy=0.0, max_w=880, inter=1.1
         texto_rico(lz, 540, y + dy + i * size * inter, ln, f, a=a)
 
 
-def fuente_apple(lz, txt, a=1.0):
-    """Línea de fuente abajo, dentro de x 90-840."""
+def fuente_apple(lz, txt, a=1.0, derecha=False):
+    """Línea de fuente abajo, dentro de x 90-840 (o en la columna derecha, en dos líneas, si abajo hay un primer plano)."""
+    if a <= 0.004: return
     f = fuente('A', 24, 450)
+    if derecha:
+        corte = txt.find(' (')
+        l1, l2 = (txt[:corte], txt[corte + 1:]) if corte > 0 else (txt, '')
+        w = max(ancho(l1, f), ancho(l2, f))
+        lz.rrect(560, 1064, 560 + w + 22, 1132, 16, fill=alpha(NOCHE, 200), a=a)
+        lz.texto(571, 1084, l1, f, GRIS_CL, a=a * 0.9, anchor='lm')
+        lz.texto(571, 1113, l2, f, GRIS_CL, a=a * 0.9, anchor='lm')
+        return
     while ancho(txt, f) > 724: f = fuente('A', f.size / S - 1, 450)
     w = ancho(txt, f)
     lz.rrect(92, 1194, 92 + w + 20, 1230, 18, fill=alpha(NOCHE, 200), a=a)
@@ -763,11 +774,21 @@ def estrella(lz, x, y, r, col, a=1.0):
 
 
 # ================================================================ FOTOS REALES
+BALANCE_BLANCOS = {'fotos/recortes/cable.png': (236, 233, 226),            # gris medio objetivo: blanco algo cálido
+                   'fotos/reales/cajas-frente-usb-c.jpg': (206, 203, 197)}
+
+
 @functools.lru_cache(maxsize=16)
 def foto(ruta_rel, caja_w, caja_h, modo='contain', recorte=None, radio=0, centro_y=0.5):
     """Foto real a 2x encajada en caja_w x caja_h (1x). recorte: (x0, y0, x1, y1) en px originales."""
     im = Image.open(os.path.join(REPO, ruta_rel)).convert('RGBA')
     if recorte: im = im.crop(recorte)
+    if ruta_rel in BALANCE_BLANCOS:      # corrección de balance de blancos (la foto real sale azulada)
+        a_ = np.asarray(im, np.float32); m_ = a_[..., 3] > 200
+        med = a_[m_][:, :3].mean(0); objetivo = np.array(BALANCE_BLANCOS[ruta_rel], np.float32)
+        k_ = objetivo / med * med.mean() / objetivo.mean()
+        a_[..., :3] = np.clip(a_[..., :3] * k_, 0, 255)
+        im = Image.fromarray(a_.astype(np.uint8), 'RGBA')
     W2, H2 = int(caja_w * S), int(caja_h * S)
     if modo == 'contain':
         k = min(W2 / im.width, H2 / im.height)
@@ -1068,7 +1089,7 @@ def esc_reconocer(lz, t, L, Ls, var):
     comp = 0.0 if orig else eio(pr(t, t_fin, 0.42))
     if comp > 0:
         Ez = lerp(E, 1.0, comp); xg = lerp(X, 330, comp); yg = lerp(Y0, 690, comp)
-        spc = conector('L', var, round(Ez, 2), 900 if comp > 0.5 else 300, 1.0 if comp < 0.5 else 0.0, q(asp) if comp < 0.5 else 0.0)
+        spc = conector('L', var, round(Ez, 2), 1150 if comp > 0.5 else 300, 1.0 if comp < 0.5 else 0.0, q(asp) if comp < 0.5 else 0.0)
         lz.pega(spc, xg, yg)
         so = conector('L', 'orig', 1.0)
         lz.pega(so, lerp(1200, 750, comp), 690)
@@ -1126,7 +1147,7 @@ def esc_reconocer(lz, t, L, Ls, var):
         cc = cz('collar', 0)
         bb = ficha(lz, 566, 1000, inserto, 27, a=ie, ancla='l', borde=GRIS, col=GRIS_CL, wght=500, padx=18)
         lz.linea([(cc[2] + 6, (cc[1] + cc[3]) / 2), (bb[0] - 6, 1000)], GRIS, 1.5, a=ie)
-    fuente_apple(lz, 'Fuente: soporte de Apple, artículo 111103 (consultado el 13/12/2026)', a=ac)
+    fuente_apple(lz, 'Fuente: soporte de Apple, artículo 111103 (consultado el 13/12/2026)', a=ac, derecha=True)
 
 
 def esc_L05(lz, t, L, Ls): esc_reconocer(lz, t, L, Ls, 'orig')
@@ -1222,17 +1243,17 @@ def esc_L09(lz, t, L, Ls):
     ge = eo(pr(t, t_el, 0.3)) * (1 - eo(pr(t, t_pe, 0.3)))
     if ge > 0: lz.pega(brillo_contorno(so.key, ORO[:3], 9, 1.4), xc, 700 + flota(t, 1.2, 2.5), a=0.7 * ge)
     lz.pega(so, xc, 700 + flota(t, 1.2, 2.5), a=e)
-    r1 = pr(t, t_el - 0.04, 0.22); r2 = eo(pr(t, t_pe - 0.04, 0.25))
+    r1 = pr(t, t_el - 0.04, 0.22); r2 = eo(pr(t, t_pe + 0.06, 0.25)); r1s = eo(pr(t, t_pe - 0.10, 0.14))
     rotulo(lz, 462, [[('POR ESO…', MARFIL)]], size=52, a=e * (1 - eo(r1)))
     ka = lerp(1.25, 1.0, back(r1))
-    if r1 > 0 and r2 < 1:
+    if r1 > 0 and r1s < 1:
         f = fuente('U', round(64 * ka), 800); tw = ancho('ELIJA EL ORIGINAL', f)
-        lz.texto(540, 500, 'ELIJA EL ORIGINAL', f, ORO_T, a=eo(r1) * (1 - r2), anchor='mm')
+        lz.texto(540, 500, 'ELIJA EL ORIGINAL', f, ORO_T, a=eo(r1) * (1 - r1s), anchor='mm')
     rotulo(lz, 456, [[('…PERO NO AL', MARFIL)], [('PRECIO DE APPLE', ORO_T)]], size=52, a=r2, dy=10 * (1 - r2))
     # check grande estampado
-    ck = pr(t, t_el + 0.04, 0.22); sale = eo(pr(t, t_pe - 0.1, 0.2))
+    ck = pr(t, t_el + 0.04, 0.22); sale = eo(pr(t, t_pe - 0.12, 0.16))
     if ck > 0 and sale < 1:
-        check(lz, 540, 790, 70, a=eo(ck) * (1 - sale), e=lerp(1.6, 1.0, eo(ck)) * (1 - 0.4 * sale))
+        check(lz, 540, 790, 70, a=eo(ck) * (1 - sale) ** 2, e=lerp(1.6, 1.0, eo(ck)) * (1 - 0.7 * sale))
         destellos(lz, 540, 790, pr(t, t_el + 0.1, 0.7), n=10, radio=170)
     # etiqueta vacía que entra balanceándose
     te = pr(t, t_pe + 0.25, 0.45)
@@ -1335,7 +1356,7 @@ def esc_L13(lz, t, L, Ls, fin_voz):
     t0 = L.ini - 0.12; t_com = L.w(3)
     def en(dt, d=0.35): return eo(pr(t, t0 + dt, d))
     # logo, cuando ya no hay subtítulos
-    le = eo(pr(t, fin_voz + 0.45, 0.4))
+    le = eo(pr(t, fin_voz + 0.78, 0.4))
     if le > 0: lz.pega(logo(330), 540, 358 + 8 * (1 - le), a=le)
     # foto real (recorte sin la bolsa del logotipo grande ni la caja del iPhone)
     a = en(0.0, 0.4)
@@ -1777,8 +1798,9 @@ def hacer_audio(M, carpeta):
 
 
 # ================================================================ VÍDEO
-X264 = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
-        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
+X264 = ['-c:v', 'libx264', '-profile:v', 'high', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p',
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+        '-x264-params', 'aq-mode=3:aq-strength=0.9']    # aq-mode 3: protege los degradados oscuros del banding
 
 
 def _trabajador(g, out, f0, f1, destino):
@@ -1812,7 +1834,7 @@ def hacer_video(g, out, trabajadores=2):
                     '-movflags', '+faststart', '-shortest', v916], check=True)
     v45 = os.path.join(out, 'original_vs_generico_4x5.mp4')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', v916, '-vf', f'crop=1080:1350:0:{Y_4x5}', *X264[:6],
-                    '-crf', '17', *X264[8:], '-threads', '2', '-c:a', 'copy', '-movflags', '+faststart', v45], check=True)
+                    '-crf', '16', *X264[8:], '-threads', '2', '-c:a', 'copy', '-movflags', '+faststart', v45], check=True)
     return M, v916, v45, medida
 
 
@@ -1846,7 +1868,7 @@ def hoja_contactos(video, destino, cols=8):
                                capture_output=True, text=True).stdout)
     filas = math.ceil(dur / cols)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-vf',
-                    f'fps=1,scale=270:480,drawtext=fontfile={FUENTES}/Archivo.ttf:text=%{{pts\\:hms}}:x=6:y=6:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5,'
+                    f"fps=1,scale=270:480,drawtext=fontfile={FUENTES}/Archivo.ttf:text='%{{pts\\:hms}}':x=6:y=6:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.5,"
                     f'tile={cols}x{filas}:padding=6:color=white', '-frames:v', '1', '-update', '1', destino], check=True)
 
 
