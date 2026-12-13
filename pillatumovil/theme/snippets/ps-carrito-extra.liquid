@@ -15,14 +15,9 @@
 {%- endcomment -%}
 {%- case zona -%}
   {%- when 'aviso' -%}
+    {%- comment -%} Texto del envío: Ajustes del tema > Pillatumovil > Envío (ps_texto_envio), el mismo en toda la web. {%- endcomment -%}
     {%- unless cart == empty -%}
-      {%- assign con_movil = false -%}
-      {%- for item in cart.items -%}{%- if item.sku contains 'IPH-' -%}{%- assign con_movil = true -%}{%- endif -%}{%- endfor -%}
-      {%- if con_movil -%}
-        <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> Los iPhone en stock salen en 24&#8288;-&#8288;48&nbsp;h; si no, en 3-5 días hábiles.</span></p>
-      {%- else -%}
-        <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> Lo recibe en casa en 24&#8288;-&#8288;48&nbsp;h.</span></p>
-      {%- endif -%}
+      <p class="ps-ca">{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b></span></p>
     {%- endunless -%}
 
   {%- when 'sugerencia' -%}

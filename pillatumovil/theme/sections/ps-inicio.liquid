@@ -37,7 +37,7 @@
   <div class="ps-wrap ps-ini__wrap">
     <div class="ps-ini__texto">
       <h1 class="ps-ini__h1" id="PsIni-{{ section.id }}">{{ section.settings.titular | newline_to_br }}</h1>
-      {%- if section.settings.texto != blank -%}<p class="ps-ini__lead">{{ section.settings.texto }}</p>{%- endif -%}
+      {%- if section.settings.texto != blank -%}<p class="ps-ini__lead">{{ section.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>{%- endif -%}
 
       {%- if p != blank -%}
         <div class="ps-ini__precio">
@@ -167,7 +167,7 @@
   "max_blocks": 2,
   "settings": [
     { "type": "textarea", "id": "titular", "label": "Titular (h1)", "default": "Cargador y cable de Apple", "info": "Corto: dos líneas como mucho en el móvil." },
-    { "type": "textarea", "id": "texto", "label": "Frase bajo el titular", "default": "Originales, nuevos y precintados. Para cualquier iPhone, con envío gratis en 24-48 h." },
+    { "type": "textarea", "id": "texto", "label": "Frase bajo el titular", "default": "Originales, nuevos y precintados. Para cualquier iPhone. [envio].", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío." },
     { "type": "product", "id": "producto", "label": "Producto del precio", "info": "Su precio, el de Apple (metacampo custom.pvp_apple) y el ahorro salen solos." },
     { "type": "text", "id": "precio_nota", "label": "Nota bajo el precio", "default": "El pack: adaptador de 20 W y cable de 1 m." },
     { "type": "text", "id": "boton", "label": "Botón", "default": "Elegir mi pack" },

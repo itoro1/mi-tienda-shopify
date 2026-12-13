@@ -24,14 +24,14 @@
           "type": "pregunta",
           "settings": {
             "pregunta": "¿Carga rápido?",
-            "respuesta": "<p>Sí. Con el adaptador de 20 W, el iPhone 8 o posterior admite carga rápida: según Apple, hasta el 50 % en unos 30 minutos.</p>"
+            "respuesta": "<p>Sí. Apple indica la carga rápida del iPhone con un adaptador USB-C de Apple de 18 W o más, y el de nuestros packs es de 20 W. Se usa con cable USB-C en el iPhone 15 o posterior y con cable USB-C a Lightning en los anteriores. El tiempo de carga depende del modelo.</p>"
           }
         },
         "q0": {
           "type": "pregunta",
           "settings": {
-            "pregunta": "¿Cuánto tarda y cuánto cuesta el envío?",
-            "respuesta": "<p>Lo recibe en casa en 24⁠-⁠48 horas laborables y el envío es gratis en todos los pedidos. La devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
+            "pregunta": "¿Cuánto cuesta el envío?",
+            "respuesta": "<p>[envio]. No hay pedido mínimo y la devolución también es gratis. Tiene los detalles en <a href=\"/pages/garantia-y-devoluciones\">Envío, garantía y devoluciones</a>.</p>"
           }
         },
         "q4": {

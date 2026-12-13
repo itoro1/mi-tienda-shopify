@@ -145,9 +145,12 @@
                 <span class="ps-fi__pack-n">{{ x.title }}</span>
                 <span class="ps-fi__pack-p ps-num">{{ x.price | money_without_currency }}&nbsp;€</span>
                 <span class="ps-fi__pack-u">{% if x.available %}{% if n > 1 %}{{ unidad | money_without_currency }}&nbsp;€ cada uno{% else %}&nbsp;{% endif %}{% else %}Agotado{% endif %}</span>
+                {%- render 'ps-regalo', modo: 'insignia', variante: x -%}
               </label>
             {%- endfor -%}
           </fieldset>
+          {%- render 'ps-mezcla', producto: product -%}
+          {%- render 'ps-regalo', modo: 'condiciones', producto: product -%}
         {%- else -%}
           <input type="hidden" name="id" value="{{ v.id }}">
         {%- endif -%}
@@ -196,11 +199,11 @@
 
       <ul class="ps-fi__promesas" role="list">
         {%- if tipo == 'movil' -%}
-          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>Envío gratis.</b> {{ section.settings.movil_plazo }}</span></li>
+          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b> {{ section.settings.movil_plazo }}</span></li>
           <li>{% render 'ps-icono', nombre: 'devolucion', tam: 20 %}<span><b>14&nbsp;días para devolverlo.</b></span></li>
           <li>{% render 'ps-icono', nombre: 'garantia', tam: 20 %}<span><b>{% if nuevo %}3&nbsp;años de garantía.{% else %}1&nbsp;año de garantía.{% endif %}</b> {% if nuevo %}Original de Apple, precintado.{% else %}Revisado y 100&nbsp;% funcional.{% endif %}</span></li>
         {%- else -%}
-          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>En su casa en 24&#8288;-&#8288;48&nbsp;h.</b> Envío gratis.</span></li>
+          <li>{% render 'ps-icono', nombre: 'envio', tam: 20 %}<span><b>{{ settings.ps_texto_envio }}.</b> Sin pedido mínimo.</span></li>
           <li>{% render 'ps-icono', nombre: 'devolucion', tam: 20 %}<span><b>14&nbsp;días para devolverlo.</b> Gratis.</span></li>
           <li>{% render 'ps-icono', nombre: 'garantia', tam: 20 %}<span><b>{{ section.settings.sello }}</b> 3&nbsp;años de garantía.</span></li>
         {%- endif -%}
@@ -545,7 +548,7 @@
     { "type": "header", "content": "Móviles" },
     { "type": "text", "id": "movil_nuevo", "label": "Frase bajo el nombre (nuevos)", "default": "Nuevo y precintado de fábrica. Original de Apple." },
     { "type": "text", "id": "movil_usado", "label": "Frase bajo el nombre (segunda mano)", "default": "De segunda mano, revisado y verificado: 100 % funcional." },
-    { "type": "text", "id": "movil_plazo", "label": "Plazo de entrega", "default": "Si está en stock, sale en 24-48 h; si no, en 3-5 días hábiles." },
+    { "type": "text", "id": "movil_plazo", "label": "Plazo de entrega (iPhone)", "info": "Va detrás del texto del envío (Ajustes del tema > Pillatumovil > Envío). Déjelo vacío si no puede asegurar un plazo." },
     { "type": "checkbox", "id": "extra_pack", "label": "iPhone: casilla «Añadir el cargador» junto al botón", "default": true },
     { "type": "text", "id": "extra_texto", "label": "iPhone: texto de la casilla", "info": "[conector] se cambia por USB-C o Lightning.", "default": "El iPhone no trae cargador. Adaptador de 20 W y cable [conector], originales de Apple." },
     { "type": "textarea", "id": "movil_carga_usbc", "label": "Carga (móviles USB-C)", "default": "Carga por USB-C. Si no tiene cargador, el adaptador de 20 W de Apple le da carga rápida; el pack USB-C trae adaptador y cable." },

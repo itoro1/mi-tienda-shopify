@@ -177,6 +177,7 @@
 
                         <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                       {%- endif -%}
+                      {%- render 'ps-regalo', modo: 'carrito', item: item -%}
 
                       <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
                         {%- for discount in item.line_level_discount_allocations -%}
@@ -449,6 +450,7 @@
                 {%- endfor -%}
               </tbody>
             </table>
+            {%- render 'ps-regalo', modo: 'oferta', lugar: 'pagina' -%}
           {%- endif -%}
         </div>
       </div>
@@ -464,6 +466,8 @@
         {{ 'accessibility.loading' | t }}
       </p>
     </form>
+    {%- comment -%} Formulario de los botones de la oferta del 2.º pack (snippets/ps-regalo): fuera del de Dawn, porque no se pueden anidar. {%- endcomment -%}
+    {%- render 'ps-regalo', modo: 'oferta-form' -%}
   </div>
 </cart-items>
 

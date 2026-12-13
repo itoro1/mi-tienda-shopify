@@ -1,0 +1,289 @@
+{%- comment -%}
+  Cable de regalo con 2 o más packs (diciembre de 2026 - 6 de enero de 2027).
+  Todo lo de esta promoción sale de este archivo:
+
+    {%- render 'ps-regalo', modo: 'cabeza' -%}                         layout/theme.liquid, en <head>: estilos y fin en el navegador
+    {%- render 'ps-regalo', modo: 'insignia', variante: x -%}          junto a «2 packs» y «3 packs» (ficha y tarjetas de la colección)
+    {%- render 'ps-regalo', modo: 'condiciones', producto: product -%} bajo los packs de la ficha
+    {%- render 'ps-regalo', modo: 'carrito', item: item -%}            bajo la línea del pack que lleva el regalo (carrito lateral y página del carrito)
+    {%- render 'ps-regalo', modo: 'oferta', lugar: 'cajon' -%}         carrito lateral, con 1 solo pack: «Añada un 2.º pack…» (añade sin salir, assets/ps-carrito.js)
+    {%- render 'ps-regalo', modo: 'oferta', lugar: 'pagina' -%}        página del carrito, lo mismo (recarga la página)
+    {%- render 'ps-regalo', modo: 'oferta-form' -%}                    página del carrito, el formulario de esos botones (fuera del formulario de Dawn)
+
+  - Ajustes: Personalizar > Ajustes del tema > Pillatumovil > «Cable de regalo»
+    (encender o apagar, regla, cable de los pedidos mezclados y oferta del carrito).
+  - Regla (ajuste ps_regalo_regla). Las dos cuentan los packs mezclados:
+    · «pedido» (recomendada): 1 cable por pedido con 2 o más packs en total.
+      Cada «1 pack» cuenta 1, cada «2 packs» 2 y cada «3 packs» 3, por la
+      cantidad de cada línea, mezclando USB-C y Lightning como se quiera. El
+      carrito pone «+ 1 cable de regalo» una sola vez, en la primera línea de packs.
+    · «unidad» (la del 07/12, ampliada): 1 cable por cada unidad de «2 packs»
+      o «3 packs», y 1 más si las unidades de «1 pack» (USB-C y Lightning
+      juntas) suman 2 o más, porque los descuentos automáticos «Precio de 2
+      packs» y «Precio de 3 packs» las cobran como 2 o 3 packs (una vez por pedido).
+  - Cable: del mismo tipo que el pack (LTN en la referencia: USB-C a Lightning;
+    si no, USB-C a USB-C). Si el regalo cubre packs de los dos tipos, el del
+    ajuste ps_regalo_cable_mixto.
+  - Oferta del carrito: solo con 1 pack en total (una línea «1 pack» con
+    cantidad 1). El botón añade 1 más de esa misma variante «1 pack», y el
+    descuento automático deja los dos al precio de «2 packs». Los «14,00 €
+    más» se calculan: precio de «2 packs» menos el de «1 pack» del mismo
+    producto. Si cambia esos precios, cambie también los descuentos. Un
+    segundo botón, más discreto, añade el «1 pack» del otro conector (packs
+    de la colección «packs»), solo si cuesta lo mismo.
+  - Fin: «fin» (segundos Unix) y los dos textos, aquí abajo. Si cambia la
+    fecha, cambie las tres líneas. Pasada la fecha no se pinta nada. Como
+    Shopify guarda las páginas en caché, el navegador también lo oculta: si
+    la hora ya pasó, pone la clase ps-regalo-fin en <html> y se esconde todo
+    lo que lleva data-ps-regalo (también lo que se vuelve a pintar en el carrito).
+  - Es solo texto: no cambia precios ni añade el cable al pedido. El cable
+    hay que meterlo en el paquete al preparar los pedidos con regalo.
+{%- endcomment -%}
+{%- liquid
+  # 6/1/2027 a las 23:59:59, hora peninsular (CET) = 2027-01-06T22:59:59Z
+  assign fin = 1799276399
+  assign fin_texto = 'el 6 de enero de 2027 a las 23:59 (hora peninsular)'
+  assign fin_corto = 'hasta el 6 de enero'
+
+  assign ahora = 'now' | date: '%s' | plus: 0
+  assign activo = false
+  if settings.ps_regalo and ahora <= fin
+    assign activo = true
+  endif
+  assign regla = 'pedido'
+  if settings.ps_regalo_regla == 'unidad'
+    assign regla = 'unidad'
+  endif
+  assign cable_usbc = 'USB&#8209;C a USB&#8209;C'
+  assign cable_ltn = 'USB&#8209;C a Lightning'
+  if settings.ps_regalo_cable_mixto == 'lightning'
+    assign cable_mixto = cable_ltn
+  else
+    assign cable_mixto = cable_usbc
+  endif
+
+  # Lo que hay en el carrito (solo para el carrito y la oferta)
+  assign packs = 0
+  assign unos = 0
+  assign primera = ''
+  assign primera_uno = ''
+  assign con_usbc = false
+  assign con_ltn = false
+  assign uno_usbc = false
+  assign uno_ltn = false
+  assign linea_uno = nil
+  if modo == 'carrito' or modo == 'oferta'
+    for it in cart.items
+      assign s = it.sku | upcase
+      unless s contains 'PACK-'
+        continue
+      endunless
+      assign n = it.variant.title | split: ' ' | first | plus: 0
+      if n < 1
+        assign n = 1
+      endif
+      assign packs = it.quantity | times: n | plus: packs
+      if primera == ''
+        assign primera = it.key
+      endif
+      if s contains 'LTN'
+        assign con_ltn = true
+      else
+        assign con_usbc = true
+      endif
+      if n == 1
+        assign unos = unos | plus: it.quantity
+        if primera_uno == ''
+          assign primera_uno = it.key
+          assign linea_uno = it
+        endif
+        if s contains 'LTN'
+          assign uno_ltn = true
+        else
+          assign uno_usbc = true
+        endif
+      endif
+    endfor
+  endif
+-%}
+{%- if activo -%}
+  {%- case modo -%}
+    {%- when 'cabeza' -%}
+      <script>if(Date.now()/1000>{{ fin }})document.documentElement.classList.add('ps-regalo-fin');</script>
+      <style>
+        .ps-regalo-fin [data-ps-regalo]{display:none!important}
+        .ps-regalo{display:block;font-size:13px;line-height:1.25;font-weight:700;color:var(--ps-oro-tinta,#7d5f28)}
+        .ps-fi__pack .ps-regalo{margin-top:4px}
+        .ps-fi__pack:has(input:checked) .ps-regalo{color:var(--ps-oro-texto,#d9bb7c)}
+        .ps-tar__op-c:has(.ps-regalo){flex-wrap:wrap;row-gap:2px;padding-top:7px;padding-bottom:7px}
+        .ps-tar__op-c .ps-regalo{flex-basis:100%;font-size:12px}
+        .ps-regalo-cond{margin:-8px 0 20px;font-size:13px;line-height:1.45;color:var(--ps-tinta-2,#474c59)}
+        .cart-item .product-option.ps-regalo{margin-top:.4rem;font-size:14px;color:var(--ps-oro-tinta,#7d5f28)}
+        .ps-regalo__tipo{font-weight:400;color:var(--ps-tinta-2,#474c59)}
+        .ps-oferta{margin:16px 0 8px;padding:16px;background:#0b0f1a;color:#f4f1ea}
+        .ps-oferta__t{margin:0 0 12px;font-size:16px;line-height:1.4}
+        .ps-oferta__t b{color:#d9bb7c;font-weight:700;white-space:nowrap}
+        .ps-oferta form{margin:0}
+        .ps-oferta__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 18px;border:0;border-radius:999px;background:#c9a86a;color:#0b0f1a;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+        .ps-oferta__btn:active{transform:scale(.97);background:#d6b97f}
+        .ps-oferta__otro{display:block;width:100%;min-height:44px;margin:6px 0 0;padding:0 8px;border:0;background:none;color:#f4f1ea;font-family:inherit;font-size:15px;line-height:1.3;text-decoration:underline;text-decoration-color:#c9a86a;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+        .ps-oferta__btn:focus-visible,.ps-oferta__otro:focus-visible{outline:2px solid #d9bb7c;outline-offset:3px}
+        .ps-oferta__btn[disabled],.ps-oferta__otro[disabled]{opacity:.6;cursor:progress}
+        .ps-oferta .ps-tar__error{margin:8px 0 0;font-size:14px;color:#f4f1ea}
+        @media (prefers-reduced-motion:reduce){.ps-oferta__btn{transition:none}.ps-oferta__btn:active{transform:none}}
+      </style>
+
+    {%- when 'insignia' -%}
+      {%- liquid
+        assign n = variante.title | split: ' ' | first | plus: 0
+        assign vsku = variante.sku | upcase
+      -%}
+      {%- if variante.available and vsku contains 'PACK-' and n >= 2 and n <= 3 -%}
+        <span class="ps-regalo" data-ps-regalo>+&nbsp;cable de&nbsp;regalo</span>
+      {%- endif -%}
+
+    {%- when 'condiciones' -%}
+      {%- liquid
+        assign psku = producto.variants.first.sku | upcase
+        assign con_regalo = false
+        for x in producto.variants
+          assign n = x.title | split: ' ' | first | plus: 0
+          if n >= 2 and n <= 3
+            assign con_regalo = true
+          endif
+        endfor
+      -%}
+      {%- if psku contains 'PACK-' and con_regalo -%}
+        {%- if regla == 'unidad' -%}
+          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> 1 cable original de Apple de 1&nbsp;m por cada «2&nbsp;packs» o «3&nbsp;packs» que compre, y 1 más si junta 2 o más «1&nbsp;pack» en el mismo pedido, también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que el pack; si los «1&nbsp;pack» son de los dos tipos, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
+        {%- else -%}
+          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> con 2 o más packs en el mismo pedido le regalamos 1 cable original de Apple de 1&nbsp;m (uno por pedido). Cuenta cualquier combinación: «2&nbsp;packs», «3&nbsp;packs» o varios «1&nbsp;pack», también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que sus packs; si los mezcla, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
+        {%- endif -%}
+      {%- endif -%}
+
+    {%- when 'carrito' -%}
+      {%- liquid
+        assign isku = item.sku | upcase
+        assign cables = 0
+        assign tipo = cable_usbc
+        if isku contains 'PACK-'
+          assign n = item.variant.title | split: ' ' | first | plus: 0
+          if regla == 'unidad'
+            if n >= 2 and n <= 3
+              assign cables = item.quantity
+              if isku contains 'LTN'
+                assign tipo = cable_ltn
+              endif
+            elsif item.key == primera_uno and unos >= 2
+              assign cables = 1
+              if uno_usbc and uno_ltn
+                assign tipo = cable_mixto
+              elsif uno_ltn
+                assign tipo = cable_ltn
+              endif
+            endif
+          elsif item.key == primera and packs >= 2
+            assign cables = 1
+            if con_usbc and con_ltn
+              assign tipo = cable_mixto
+            elsif con_ltn
+              assign tipo = cable_ltn
+            endif
+          endif
+        endif
+      -%}
+      {%- if cables > 0 -%}
+        <p class="product-option ps-regalo" data-ps-regalo>+ {{ cables }} {% if cables == 1 %}cable{% else %}cables{% endif %} de regalo <span class="ps-regalo__tipo">({{ tipo }})</span></p>
+      {%- endif -%}
+
+    {%- when 'oferta' -%}
+      {%- liquid
+        assign v1 = nil
+        assign extra = 0
+        assign otro = nil
+        if settings.ps_regalo_oferta and packs == 1 and linea_uno and linea_uno.quantity == 1
+          assign v1 = linea_uno.variant
+          for x in linea_uno.product.variants
+            assign n = x.title | split: ' ' | first | plus: 0
+            if n == 2
+              assign extra = x.price | minus: v1.price
+            endif
+          endfor
+          assign s1 = linea_uno.sku | upcase
+          if s1 contains 'LTN'
+            assign tipo1 = 'Lightning'
+          else
+            assign tipo1 = 'USB&#8209;C'
+          endif
+          for q in collections['packs'].products
+            assign qs = q.variants.first.sku | upcase
+            unless qs contains 'PACK-'
+              continue
+            endunless
+            assign q_ltn = false
+            if qs contains 'LTN'
+              assign q_ltn = true
+            endif
+            assign l1 = false
+            if s1 contains 'LTN'
+              assign l1 = true
+            endif
+            if q_ltn != l1
+              if q_ltn
+                assign tipo2 = 'Lightning'
+              else
+                assign tipo2 = 'USB&#8209;C'
+              endif
+              for x in q.variants
+                assign n = x.title | split: ' ' | first | plus: 0
+                if n == 1 and x.available and x.price == v1.price
+                  assign otro = x
+                endif
+              endfor
+              if otro
+                capture otro_para
+                  render 'ps-dato', p: q, campo: 'para'
+                endcapture
+                assign otro_para = otro_para | strip
+              endif
+              break
+            endif
+          endfor
+        endif
+      -%}
+      {%- if v1 and v1.available and extra > 0 -%}
+        <div class="ps-oferta" role="group" aria-labelledby="PsOferta-{{ lugar }}" data-ps-regalo>
+          <p class="ps-oferta__t" id="PsOferta-{{ lugar }}">Añada un 2.º pack por <b>{{ extra | money_without_currency }}&nbsp;€ más</b> y llévese un cable de regalo ({{ fin_corto }}).</p>
+          {%- if lugar == 'pagina' -%}
+            <button type="submit" class="ps-oferta__btn" form="PsOfertaForm" name="id" value="{{ v1.id }}">Añadir otro pack {{ tipo1 }}</button>
+            {%- if otro -%}
+              <button type="submit" class="ps-oferta__otro" form="PsOfertaForm" name="id" value="{{ otro.id }}">O uno {{ tipo2 }}{% if otro_para != blank %}, para {{ otro_para }}{% endif %}</button>
+            {%- endif -%}
+          {%- else -%}
+            <form method="post" action="{{ routes.cart_add_url }}" data-ps-anadir>
+              <input type="hidden" name="id" value="{{ v1.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+              <button type="submit" class="ps-oferta__btn">Añadir otro pack {{ tipo1 }}</button>
+            </form>
+            {%- if otro -%}
+              <form method="post" action="{{ routes.cart_add_url }}" data-ps-anadir>
+                <input type="hidden" name="id" value="{{ otro.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+                <button type="submit" class="ps-oferta__otro">O uno {{ tipo2 }}{% if otro_para != blank %}, para {{ otro_para }}{% endif %}</button>
+              </form>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    {%- when 'oferta-form' -%}
+      {%- if settings.ps_regalo_oferta -%}
+        <form id="PsOfertaForm" method="post" action="{{ routes.cart_add_url }}" hidden>
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+        </form>
+      {%- endif -%}
+  {%- endcase -%}
+{%- endif -%}

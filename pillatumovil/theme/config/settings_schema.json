@@ -29,7 +29,7 @@
         "type": "text",
         "id": "ps_fecha_apple",
         "label": "Fecha en que se miraron los precios de Apple",
-        "default": "01/11/2026",
+        "default": "12/12/2026",
         "info": "Sale junto a cada «En Apple». El PVP de Apple de cada producto está en su metacampo custom.pvp_apple. Si Apple cambia el precio, cambie los dos."
       },
       {
@@ -48,6 +48,67 @@
         "id": "ps_lanzamiento_texto",
         "label": "Texto",
         "default": "Precio de lanzamiento, hasta fin de existencias"
+      },
+      {
+        "type": "header",
+        "content": "Envío"
+      },
+      {
+        "type": "text",
+        "id": "ps_texto_envio",
+        "label": "Texto del envío, el mismo en toda la web",
+        "default": "Envío gratis",
+        "info": "Sin punto final. Sale en la ficha, el carrito, el menú del móvil y el feed de idealo. En los textos de la barra, la portada, los pasos, las preguntas y las páginas, escriba [envio]. No ponga plazos que no pueda cumplir siempre."
+      },
+      {
+        "type": "header",
+        "content": "Cable de regalo"
+      },
+      {
+        "type": "checkbox",
+        "id": "ps_regalo",
+        "label": "Mostrar el cable de regalo con 2 o más packs",
+        "default": true,
+        "info": "En la ficha, las tarjetas, el carrito y la oferta del carrito. Se oculta solo después del 6/1/2027 a las 23:59 (la fecha está en snippets/ps-regalo.liquid). Es solo texto: el cable no se añade al pedido."
+      },
+      {
+        "type": "select",
+        "id": "ps_regalo_regla",
+        "label": "Regla del regalo",
+        "default": "pedido",
+        "options": [
+          { "value": "pedido", "label": "1 cable por pedido con 2 o más packs" },
+          { "value": "unidad", "label": "1 por cada «2 packs» o «3 packs», y 1 por los «1 pack» juntos" }
+        ],
+        "info": "Las dos cuentan los «1 pack» mezclados (USB-C y Lightning), que los descuentos automáticos cobran como 2 o 3 packs. Las condiciones de la ficha y el carrito cambian solas."
+      },
+      {
+        "type": "select",
+        "id": "ps_regalo_cable_mixto",
+        "label": "Cable de regalo si mezcla USB-C y Lightning",
+        "default": "usbc",
+        "options": [
+          { "value": "usbc", "label": "USB-C a USB-C" },
+          { "value": "lightning", "label": "USB-C a Lightning" }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "ps_regalo_oferta",
+        "label": "Oferta en el carrito con 1 pack",
+        "default": true,
+        "info": "«Añada un 2.º pack por 14,00 € más y llévese un cable de regalo (hasta el 6 de enero)», con un botón que añade el mismo pack."
+      },
+      {
+        "type": "header",
+        "content": "Packs mezclados"
+      },
+      {
+        "type": "checkbox",
+        "id": "ps_mezcla",
+        "label": "Mostrar «Puede combinar USB-C y Lightning»",
+        "default": true,
+        "info": "En la ficha de los dos packs y en las colecciones con packs. Solo mientras estén activos los descuentos automáticos «Precio de 2 packs» y «Precio de 3 packs»."
       },
       {
         "type": "header",

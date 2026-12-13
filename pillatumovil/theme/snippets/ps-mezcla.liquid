@@ -1,0 +1,53 @@
+{%- comment -%}
+  «Puede combinar USB-C y Lightning con la opción «1 pack»: 2 packs, 33,99 €; 3 packs, 45,99 €.»
+  (Los descuentos solo cuentan la opción «1 pack»: «2 packs» USB-C + «1 pack» Lightning
+  cuesta 33,99 + 19,99 €. Por eso el texto dice cómo se combinan.)
+
+    {%- render 'ps-mezcla', producto: product -%}               ficha de un pack, bajo las opciones de 1, 2 o 3 packs
+    {%- render 'ps-mezcla', productos: collection.products -%}  colección con packs, bajo el título
+
+  - Ajuste: Personalizar > Ajustes del tema > Pillatumovil > «Packs mezclados».
+    Solo es verdad mientras estén activos los descuentos automáticos «Precio
+    de 2 packs» y «Precio de 3 packs» (5,99 € y 13,98 € sobre las variantes
+    «1 pack», PACK-USBC-1U y PACK-LTN-1U, una vez por pedido). Si los apaga,
+    apague también esto.
+  - Los precios salen de las opciones «2 packs» y «3 packs» del pack (en la
+    colección, del primer pack que haya). No depende del cable de regalo.
+{%- endcomment -%}
+{%- liquid
+  assign pk = nil
+  if producto
+    assign pk = producto
+  else
+    for q in productos
+      assign qs = q.variants.first.sku | upcase
+      if qs contains 'PACK-'
+        assign pk = q
+        break
+      endif
+    endfor
+  endif
+  assign p2 = nil
+  assign p3 = nil
+  if settings.ps_mezcla and pk
+    assign s = pk.variants.first.sku | upcase
+    if s contains 'PACK-'
+      for x in pk.variants
+        assign n = x.title | split: ' ' | first | plus: 0
+        if n == 2
+          assign p2 = x.price
+        elsif n == 3
+          assign p3 = x.price
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if p2 -%}
+  <p class="ps-mezcla">Puede combinar USB&#8209;C y Lightning con la opción «1&nbsp;pack»: 2&nbsp;packs, <span class="ps-num">{{ p2 | money_without_currency }}&nbsp;€</span>{% if p3 %}; 3&nbsp;packs, <span class="ps-num">{{ p3 | money_without_currency }}&nbsp;€</span>{% endif %}.</p>
+{%- endif -%}
+
+{% stylesheet %}
+.ps-mezcla{margin:-8px 0 16px;font-size:15px;line-height:1.4;font-weight:700;color:var(--ps-tinta,#141824);text-wrap:pretty}
+.ps-co__intro .ps-mezcla{margin:10px 0 0;font-size:16px}
+{% endstylesheet %}

@@ -10,7 +10,7 @@
 {%- endcomment -%}
 {{ 'ps-base.css' | asset_url | stylesheet_tag }}
 {%- liquid
-  assign contenido = page.content
+  assign contenido = page.content | replace: '[envio]', settings.ps_texto_envio
   assign trozos = page.content | split: '<h2>'
   assign titulos = ''
   for t in trozos offset: 1
@@ -33,7 +33,7 @@
     {%- if section.blocks.size > 0 -%}
       <ul class="ps-pag__cifras" role="list">
         {%- for block in section.blocks -%}
-          <li {{ block.shopify_attributes }}><b>{{ block.settings.cifra }}</b><span>{{ block.settings.texto }}</span></li>
+          <li {{ block.shopify_attributes }}><b>{{ block.settings.cifra | replace: '[envio]', settings.ps_texto_envio }}</b><span>{{ block.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</span></li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
@@ -116,8 +116,8 @@
       "type": "cifra",
       "name": "Cifra",
       "settings": [
-        { "type": "text", "id": "cifra", "label": "Cifra", "default": "24-48 h" },
-        { "type": "text", "id": "texto", "label": "Texto", "default": "hasta su casa" }
+        { "type": "text", "id": "cifra", "label": "Cifra", "default": "0 €" },
+        { "type": "text", "id": "texto", "label": "Texto", "default": "de envío, en todos los pedidos", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío (también en el texto de la página)." }
       ]
     }
   ],

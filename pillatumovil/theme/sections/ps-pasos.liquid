@@ -10,8 +10,8 @@
 <section class="ps ps--papel ps-sec ps-pa" aria-labelledby="PsPa-{{ section.id }}">
   <div class="ps-wrap ps-pa__grid">
     <div class="ps-pa__cab" data-ps-entra style="--ps-i:0">
-      <h2 class="ps-h2" id="PsPa-{{ section.id }}">{{ section.settings.titulo }}</h2>
-      {%- if section.settings.texto != blank -%}<p class="ps-pa__texto">{{ section.settings.texto }}</p>{%- endif -%}
+      <h2 class="ps-h2" id="PsPa-{{ section.id }}">{{ section.settings.titulo | replace: '[envio]', settings.ps_texto_envio }}</h2>
+      {%- if section.settings.texto != blank -%}<p class="ps-pa__texto">{{ section.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>{%- endif -%}
     </div>
     <ol class="ps-pa__lista" role="list">
       {%- for block in section.blocks limit: 3 -%}
@@ -28,8 +28,8 @@
               {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(min-width: 990px) 40vw, 100vw', alt: img.alt, class: cl }}
             {%- endif -%}
           </div>
-          <h3 class="ps-pa__nombre">{{ block.settings.titulo }}</h3>
-          <p class="ps-pa__txt">{{ block.settings.texto }}</p>
+          <h3 class="ps-pa__nombre">{{ block.settings.titulo | replace: '[envio]', settings.ps_texto_envio }}</h3>
+          <p class="ps-pa__txt">{{ block.settings.texto | replace: '[envio]', settings.ps_texto_envio }}</p>
         </li>
       {%- endfor -%}
     </ol>
@@ -72,8 +72,8 @@
   "class": "ps-section",
   "max_blocks": 3,
   "settings": [
-    { "type": "text", "id": "titulo", "label": "Título", "default": "En su casa en 24-48 h" },
-    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Envío gratis en todos los pedidos, sin mínimo." }
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Así le llega" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "[envio]. Sin pedido mínimo.", "info": "[envio] pone el texto del envío de Ajustes del tema > Pillatumovil > Envío (también en los pasos)." }
   ],
   "blocks": [
     {

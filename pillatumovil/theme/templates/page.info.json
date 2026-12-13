@@ -3,13 +3,6 @@
     "main": {
       "type": "ps-pagina",
       "blocks": {
-        "c1": {
-          "type": "cifra",
-          "settings": {
-            "cifra": "24⁠-⁠48 h",
-            "texto": "hasta su casa (iPhone sin stock: 3-5 días)"
-          }
-        },
         "c2": {
           "type": "cifra",
           "settings": {
@@ -33,13 +26,12 @@
         }
       },
       "block_order": [
-        "c1",
         "c2",
         "c3",
         "c4"
       ],
       "settings": {
-        "entrada": "Todo lo que pasa desde que hace el pedido: cuándo le llega, cómo devolverlo y qué cubre la garantía.",
+        "entrada": "Todo lo que pasa desde que hace el pedido: cómo se lo enviamos, cómo devolverlo y qué cubre la garantía.",
         "indice": true,
         "whatsapp": "34641047539"
       }

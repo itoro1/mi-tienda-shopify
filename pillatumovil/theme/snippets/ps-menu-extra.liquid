@@ -44,8 +44,8 @@
     </ul>
   {%- endif -%}
   <ul class="ps-me__sellos" role="list">
-    <li>{% render 'ps-icono', nombre: 'envio', tam: 18 %}En su casa en 24&#8288;-&#8288;48&nbsp;h</li>
-    <li>{% render 'ps-icono', nombre: 'devolucion', tam: 18 %}Envío y devolución gratis</li>
+    <li>{% render 'ps-icono', nombre: 'envio', tam: 18 %}{{ settings.ps_texto_envio }}</li>
+    <li>{% render 'ps-icono', nombre: 'devolucion', tam: 18 %}Devolución gratis</li>
     <li>{% render 'ps-icono', nombre: 'garantia', tam: 18 %}Original de Apple, 3&nbsp;años de garantía</li>
   </ul>
   <a class="ps-me__wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'ps-icono', nombre: 'whatsapp', tam: 20 %}Preguntar por WhatsApp</a>

@@ -18,7 +18,9 @@
 {%- liquid
   assign transportista = 'correos'
   assign plazo = '1-2 días laborables'
-  assign comentario = 'Envío gratis. Entrega en 24-48 h laborables.'
+  # Comentario del envío: el texto de toda la web (Ajustes del tema > Pillatumovil > Envío).
+  # «plazo» (columna delivery, obligatoria en idealo) NO se ha cambiado: póngalo cuando sepa el plazo real.
+  assign comentario = settings.ps_texto_envio | append: '.' | replace: '"', '""'
   assign base = request.origin | default: shop.url
 -%}
 sku,title,url,price,delivery,deliveryComment,deliveryCosts_{{ transportista }},paymentCosts_credit_card,paymentCosts_paypal,brand,categoryPath,eans,hans,imageUrls,description,packagingUnit,freeReturnDays,conditionType

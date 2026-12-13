@@ -74,6 +74,7 @@
         <h1 class="ps-co__h1">{{ collection.title }}</h1>
         <div class="ps-co__intro">
           {%- if collection.description != blank -%}<div class="ps-co__desc">{{ collection.description }}</div>{%- endif -%}
+          {%- if tipos contains 'pack' -%}{%- render 'ps-mezcla', productos: collection.products -%}{%- endif -%}
           <p class="ps-co__n" aria-live="polite"><span data-ps-n>{{ n }}</span> <span data-ps-n-txt>{% if n == 1 %}producto{% else %}productos{% endif %}</span></p>
         </div>
       </div>
