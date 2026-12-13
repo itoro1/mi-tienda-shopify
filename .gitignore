@@ -31,3 +31,6 @@ informes/
 # Intermedios y vistas previas que genera imagen-packs/hacer.py
 pillatumovil/anuncios/*/imagen-packs/_t/
 pillatumovil/anuncios/*/imagen-packs/vista_*.png
+
+# Archivos temporales de montaje de vídeo
+**/_tmp/
