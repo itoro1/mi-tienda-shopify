@@ -22,6 +22,11 @@ de usted; solo afirmaciones verificadas con fuente de Apple; el precio de Apple 
 sin «MFi» ni «distribuidor oficial»; sin logotipo de Apple dibujado; sin otras marcas;
 textos y visuales dentro de la zona segura de Reels (x 90-990, y 280-1240; nada en x>=853
 cuando y>=1152).
+
+QA 13/12/2026: los textos ya se funden de verdad (con Pillow 13 el alfa del texto se ignoraba); la fecha del
+precio de Apple está en pantalla siempre que hay un precio de Apple; fotos de producto solo reales (las cajas
+de L11 son recortes de fotos del dueño); sin choques de rótulos en L09, L11 y L12; letra pequeña de 25 px;
+subtítulos ajustados al final de cada pausa de la voz.
 """
 import json, math, os, re, subprocess, sys, unicodedata, difflib, functools, time
 import numpy as np
@@ -32,6 +37,7 @@ REPO = os.path.dirname(HERE)                      # carpeta pillatumovil/
 FUENTES = os.path.join(HERE, 'fuentes')
 W, H, FPS, S = 1080, 1920, 30, 2                  # S = supersampling
 VOZ_OFFSET = 0.12                                 # la voz empieza a los 0,12 s
+TRABAJO = os.environ.get('TRABAJO') or os.path.join('/tmp', 'video_original_generico')   # temporales (fuera del repo)
 COLA_FINAL = 2.0                                  # tarjeta final tras la última palabra
 
 # ---------------------------------------------------------------- paleta
@@ -97,7 +103,10 @@ def hacer_voz(g, out, modelos=None, voz='em_alex', vel=VELOCIDAD):
         for nf, fr in enumerate(lista):
             t = fr
             for a, b in PRONUNCIA: t = t.replace(a, b)
-            audio, sr = k.create(t, voice=voz, speed=vel, lang='es', sentence_pause=0.16, clause_pause=0.06)
+            fon = k.tokenizer.phonemize(t, 'es')
+            # una «f» al principio de frase sale tan corta que suena a «p» («Palso», «Píjese»): se alarga
+            fon = re.sub(r'^(\W*)f', r'\1ff', fon)
+            audio, sr = k.create(fon, voice=voz, speed=vel, lang='es', is_phonemes=True, sentence_pause=0.16, clause_pause=0.06)
             audio = recorta(audio.astype(np.float32), sr)
             rms = np.sqrt(np.mean(audio ** 2)); audio *= 0.12 / max(rms, 1e-4)   # nivel parejo
             pista.append(audio); pos += len(audio) / sr
@@ -108,7 +117,8 @@ def hacer_voz(g, out, modelos=None, voz='em_alex', vel=VELOCIDAD):
         lineas.append({'id': l['id'], 'ini': round(ini, 3), 'fin': round(pos, 3), 'frases': trozos})
     bruto = np.concatenate(pista); bruto /= max(1e-6, np.abs(bruto).max()) / 0.7
     os.makedirs(os.path.join(out, 'voz'), exist_ok=True)
-    crudo = os.path.join(out, 'voz', 'voz_kokoro_24k_bruto.wav'); sf.write(crudo, bruto, sr, subtype='PCM_24')
+    os.makedirs(TRABAJO, exist_ok=True)
+    crudo = os.path.join(TRABAJO, 'voz_kokoro_24k_bruto.wav'); sf.write(crudo, bruto, sr, subtype='PCM_24')
     # cadena de narrador: paso alto, menos barro, presencia, compresión suave, 48 kHz, -16 LUFS
     final = os.path.join(out, 'voz', 'voz.wav')
     cadena = ('highpass=f=80,equalizer=f=220:t=q:w=1.1:g=-2.0,equalizer=f=3200:t=q:w=1.3:g=2.2,'
@@ -144,10 +154,46 @@ def tokens_linea(l):
     return [(c, mapa.get(c, [c])) for c in l['caption_words']]
 
 
+def _silencio_digital(audio, sr=16000, paso=0.01, umbral_db=-38, minimo=0.12):
+    """Máscara por tramos de 10 ms: True en las pausas de la voz (las insertadas entre frases, que son silencio
+    digital, y las que hace el propio TTS tras un punto): tramos por debajo de -38 dB durante 0,12 s o más.
+    Los cierres de las oclusivas (p, t, k) duran menos y no cuentan."""
+    n = int(paso * sr); k = len(audio) // n
+    rms = np.sqrt(np.mean(audio[:k * n].reshape(k, n).astype(np.float64) ** 2, axis=1))
+    bajo = 20 * np.log10(rms + 1e-12) < umbral_db
+    out = np.zeros_like(bajo); i = 0
+    while i < k:
+        if bajo[i]:
+            j = i
+            while j < k and bajo[j]: j += 1
+            if (j - i) * paso >= minimo: out[i:j] = True
+            i = j
+        else: i += 1
+    return out
+
+
+def _arranque_tras_silencio(sil, t, t_prev, paso=0.01, adelanto=0.015):
+    """Si la palabra que Whisper pone en t es la primera tras un silencio digital, devuelve el instante real en
+    que empieza (fin del silencio, un pelín antes); si no, None."""
+    f = int(t / paso)
+    if f >= len(sil): return None
+    if sil[f]:                                     # Whisper la pone dentro del silencio: va al final del silencio
+        j = f
+        while j < len(sil) and sil[j] and j - f < 60: j += 1
+        return j * paso - adelanto if j < len(sil) and not sil[j] else None
+    for k in range(f - 1, max(-1, f - 26), -1):    # Whisper la pone tarde: el silencio acaba justo antes
+        if sil[k]:
+            fin = (k + 1) * paso
+            if t_prev is None or t_prev < fin - 0.03: return fin - adelanto
+            return None
+    return None
+
+
 def hacer_tiempos(g, out):
     from faster_whisper import WhisperModel
     info = json.load(open(os.path.join(out, 'voz', 'lineas.json')))
     audio = leer16k(os.path.join(out, 'voz', 'voz.wav'))
+    silencio = _silencio_digital(audio)
     m = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=2)
     res = {'lineas': [], 'transcripcion': []}
     for l, li in zip(g['voice_lines'], info['lineas']):
@@ -189,8 +235,15 @@ def hacer_tiempos(g, out):
         for ti, (c, vs) in enumerate(toks):
             idx = [i for i, d in enumerate(dichas) if d[1] == ti]
             s0 = min(t0[i] for i in idx); s1 = max(t1[i] for i in idx)
-            palabras.append({'txt': c, 't0': round(s0 + VOZ_OFFSET, 3), 't1': round(s1 + VOZ_OFFSET, 3),
-                             'oro': c in l.get('caption_highlight', [])})
+            palabras.append({'txt': c, 't0': s0, 't1': s1, 'oro': c in l.get('caption_highlight', [])})
+        # QA 13/12: Whisper adelanta o retrasa hasta 0,15 s la primera palabra tras una pausa insertada
+        # (silencio digital) o tras la pausa del propio TTS. Esa palabra empieza justo donde acaba la pausa: se ajusta ahí.
+        for k_, p in enumerate(palabras):
+            ini_sil = _arranque_tras_silencio(silencio, p['t0'], palabras[k_ - 1]['t0'] if k_ else None)
+            if ini_sil is not None: p['t0'] = ini_sil
+            p['t1'] = max(p['t1'], p['t0'] + 0.06)
+        for p in palabras:
+            p['t0'] = round(p['t0'] + VOZ_OFFSET, 3); p['t1'] = round(p['t1'] + VOZ_OFFSET, 3)
         for i in range(1, len(palabras)):                      # orden estricto
             palabras[i]['t0'] = max(palabras[i]['t0'], palabras[i - 1]['t0'] + 0.04)
         res['lineas'].append({'id': l['id'], 'ini': round(li['ini'] + VOZ_OFFSET, 3),
@@ -272,8 +325,20 @@ class Lienzo:
         self.im.paste(im.convert('RGB'), (int(round(x * S)), int(round(y * S))), m)
 
     def texto(self, x, y, txt, f, col, a=1.0, anchor='la'):
+        # QA 13/12: con Pillow 13, ImageDraw.text NO mezcla el alfa del color sobre una imagen RGB (las formas
+        # sí): todo texto con a < 1 salía opaco, así que no había fundidos de texto y dos rótulos que se
+        # cruzaban en el mismo sitio se leían a la vez. Ahora el texto se pinta como máscara × opacidad.
         if a <= 0.004: return
-        self.d.text((x * S, y * S), txt, font=f, fill=alpha(col, col[3] * a), anchor=anchor)
+        op = col[3] / 255 * a
+        if op >= 0.996:
+            self.d.text((x * S, y * S), txt, font=f, fill=col[:3], anchor=anchor); return
+        l, t_, r, b = self.d.textbbox((x * S, y * S), txt, font=f, anchor=anchor)
+        l, t_ = int(math.floor(l)) - 2, int(math.floor(t_)) - 2
+        r, b = int(math.ceil(r)) + 2, int(math.ceil(b)) + 2
+        if r <= l or b <= t_: return
+        m = Image.new('L', (r - l, b - t_), 0)
+        ImageDraw.Draw(m).text((x * S - l, y * S - t_), txt, font=f, fill=255, anchor=anchor)
+        self.im.paste(tuple(col[:3]), (l, t_, r, b), m.point(lambda v: int(v * op + 0.5)))
 
     def rrect(self, x0, y0, x1, y1, r, fill=None, borde=None, grosor=0, a=1.0):
         if a <= 0.004: return
@@ -739,16 +804,19 @@ def rotulo(lz, y, lineas, size=52, wght=800, a=1.0, dy=0.0, max_w=880, inter=1.1
 def fuente_apple(lz, txt, a=1.0, derecha=False):
     """Línea de fuente abajo, dentro de x 90-840 (o en la columna derecha, en dos líneas, si abajo hay un primer plano)."""
     if a <= 0.004: return
-    f = fuente('A', 24, 450)
+    f = fuente('A', 25, 450)            # QA 13/12: 25 px como mínimo de letra pequeña (antes 24 y bajaba a 23,5)
+    txt = txt.replace('artículo', 'art.')
     if derecha:
         corte = txt.find(' (')
         l1, l2 = (txt[:corte], txt[corte + 1:]) if corte > 0 else (txt, '')
+        l1 = l1.replace('artículo', 'art.')
+        while max(ancho(l1, f), ancho(l2, f)) > 400: f = fuente('A', f.size / S - 1, 450)
         w = max(ancho(l1, f), ancho(l2, f))
-        lz.rrect(560, 1064, 560 + w + 22, 1132, 16, fill=alpha(NOCHE, 200), a=a)
-        lz.texto(571, 1084, l1, f, GRIS_CL, a=a * 0.9, anchor='lm')
-        lz.texto(571, 1113, l2, f, GRIS_CL, a=a * 0.9, anchor='lm')
+        lz.rrect(552, 1064, 552 + w + 22, 1132, 16, fill=alpha(NOCHE, 200), a=a)
+        lz.texto(563, 1084, l1, f, GRIS_CL, a=a * 0.9, anchor='lm')
+        lz.texto(563, 1113, l2, f, GRIS_CL, a=a * 0.9, anchor='lm')
         return
-    while ancho(txt, f) > 724: f = fuente('A', f.size / S - 1, 450)
+    while ancho(txt, f) > 735: f = fuente('A', f.size / S - 1, 450)     # caja hasta x≈847 (< 853)
     w = ancho(txt, f)
     lz.rrect(92, 1194, 92 + w + 20, 1230, 18, fill=alpha(NOCHE, 200), a=a)
     lz.texto(102, 1212, txt, f, GRIS_CL, a=a * 0.9, anchor='lm')
@@ -926,9 +994,8 @@ def esc_L02(lz, t, L, Ls):
     sg = conector('L', 'gen', e); so = conector('L', 'orig', e)
     gx, gy = cam(xg, 648 + flota(t, 0)); ox, oy = cam(xo, 648 + flota(t, 1.6))
     lz.pega(sg, gx, gy, a=1 - 0.45 * sola); lz.pega(so, ox, oy, a=1 - 0.40 * sola)
-    ec = eo(pr(t, t_sep - 0.05, 0.25))
-    a1 = 1 - ec
-    rotulo(lz, 462, [[('POR FUERA SE PARECEN', MARFIL)]], size=50, a=a1, dy=-10 * ec)
+    sal = eo(pr(t, t_sep - 0.16, 0.12)); ec = eo(pr(t, t_sep - 0.03, 0.22))
+    rotulo(lz, 462, [[('POR FUERA SE PARECEN', MARFIL)]], size=50, a=1 - sal, dy=-10 * sal)
     rotulo(lz, 462, [[('PERO NO SON ', MARFIL), ('IGUALES', ORO_T)]], size=50, a=ec, dy=10 * (1 - ec))
     # línea dorada y «≠»
     lp = eo(pr(t, t_sep + 0.05, 0.35))
@@ -1039,15 +1106,15 @@ def esc_L04(lz, t, L, Ls):
         lz.resplandor(hx, hy, 140, 160, CALOR, a=hc * pulso)
     if tb > 0:
         tel = telefono(286, TEL_H)
-        ty = lerp(-420, TEL_Y, tb)
+        ty = lerp(TEL_Y - 230, TEL_Y, tb)          # baja desde arriba sin pasar por la franja tapada (y < 280)
         px, py = cam(cxd, ty)
-        lz.pega(tel, px, py, ex=push)
+        lz.pega(tel, px, py, ex=push, a=eo(min(1.0, tb * 1.6)))
         off = eo(pr(t, t_o + 0.45, 0.3))
         parp = 1.0
         if t_o <= t < t_o + 0.5: parp = 1.0 if int((t - t_o) / 0.125) % 2 == 0 else 0.15
         elif t >= t_o + 0.5: parp = 0.0
         bx, by = cam(cxd, ty + TEL_H * 0.5)
-        bateria(lz, bx, by, e=0.95 * push, nivel=0.62, rayo=parp, apagada=off)
+        bateria(lz, bx, by, e=0.95 * push, nivel=0.62, rayo=parp, apagada=off, a=eo(min(1.0, tb * 1.6)))
     # pastilla de contexto (antes de que baje el teléfono)
     ap = e * (1 - eo(pr(t, t_su - 0.1, 0.25)))
     ficha(lz, 540, 622, 'Lightning · iPhone 14 y anteriores', 28, a=ap, borde=GRIS, wght=600)
@@ -1071,13 +1138,13 @@ def cajas_interp(t, objetivos):
 def esc_reconocer(lz, t, L, Ls, var):
     orig = var == 'orig'
     e = eo(pr(t, L.ini - 0.12, 0.38))
-    X, Y0, E = 312, 652, 2.3
+    X, Y0, E = 330, 652, 2.3
     # entrada: el de antes sale por la izquierda, este entra por la derecha
     xs = X + 680 * (1 - e)
     t_pz, t_liso, t_cont = (L.w(2), L.w(5), L.w(6)) if orig else (L.w(1), L.w(5), L.w(6))
     t_fin = L.w(7) + 0.42
     # zoom suave a los contactos
-    z = 1 + 0.22 * eio(pr(t, t_cont - 0.05, 0.35)) * (1 - eio(pr(t, t_fin, 0.3)))
+    z = 1 + 0.15 * eio(pr(t, t_cont - 0.05, 0.35)) * (1 - eio(pr(t, t_fin, 0.3)))
     desp = 0.0 if orig else eo(pr(t, t_pz, 0.32))
     asp = 0.0 if orig else eo(pr(t, t_liso, 0.30))
     q = lambda v: round(v * 8) / 8
@@ -1110,8 +1177,8 @@ def esc_reconocer(lz, t, L, Ls, var):
     ac = e * (1 - eo(min(1.0, comp * 2.5)))
     # rótulos
     if orig:
-        r1 = eo(pr(t, L.w(1) - 0.05, 0.25))
-        rotulo(lz, 462, [[('CÓMO RECONOCERLO', MARFIL)]], size=50, a=e * (1 - r1), dy=-8 * r1)
+        r0 = eo(pr(t, L.w(1) - 0.16, 0.12)); r1 = eo(pr(t, L.w(1) - 0.03, 0.22))
+        rotulo(lz, 462, [[('CÓMO RECONOCERLO', MARFIL)]], size=50, a=e * (1 - r0), dy=-8 * r0)
         rotulo(lz, 458, [[('ORIGINAL', ORO_T)]], size=60, a=r1, dy=8 * (1 - r1))
     else:
         rotulo(lz, 462, [[('FALSO O SIN CERTIFICAR', MARFIL)]], size=44, a=ac, max_w=780)
@@ -1136,8 +1203,8 @@ def esc_reconocer(lz, t, L, Ls, var):
         ce = eo(pr(t, ton, 0.25))
         if ce <= 0: continue
         act = (i == len(chips) - 1) or t < chips[i + 1][0]
-        bb = ficha(lz, 566 + 24 * (1 - ce), yy, txt, 32, a=ce * ac, ancla='l', icono=icono,
-                   borde=ORO if act else GRIS, wght=600, padx=18)
+        bb = ficha(lz, 552 + 12 * (1 - ce), yy, txt, 31, a=ce * ac, ancla='l', icono=icono,
+                   borde=ORO if act else GRIS, wght=600, padx=16)
         if act and caja:
             lz.linea([(caja[2], (caja[1] + caja[3]) / 2), (bb[0] - 6, yy)], ORO, 2, a=ce * ac * ab)
     if not orig:   # la x de las fichas del falso va dentro de la pastilla: se dibuja encima de un hueco
@@ -1145,7 +1212,7 @@ def esc_reconocer(lz, t, L, Ls, var):
     ie = eo(pr(t, t_pz + 0.2, 0.3)) * ac
     if ie > 0:
         cc = cz('collar', 0)
-        bb = ficha(lz, 566, 1000, inserto, 27, a=ie, ancla='l', borde=GRIS, col=GRIS_CL, wght=500, padx=18)
+        bb = ficha(lz, 552, 1000, inserto, 27, a=ie, ancla='l', borde=GRIS, col=GRIS_CL, wght=500, padx=16)
         lz.linea([(cc[2] + 6, (cc[1] + cc[3]) / 2), (bb[0] - 6, 1000)], GRIS, 1.5, a=ie)
     fuente_apple(lz, 'Fuente: soporte de Apple, artículo 111103 (consultado el 13/12/2026)', a=ac, derecha=True)
 
@@ -1244,8 +1311,11 @@ def esc_L09(lz, t, L, Ls):
     if ge > 0: lz.pega(brillo_contorno(so.key, ORO[:3], 9, 1.4), xc, 700 + flota(t, 1.2, 2.5), a=0.7 * ge)
     lz.pega(so, xc, 700 + flota(t, 1.2, 2.5), a=e)
     r1 = pr(t, t_el - 0.04, 0.22); r2 = eo(pr(t, t_pe + 0.06, 0.25)); r1s = eo(pr(t, t_pe - 0.10, 0.14))
-    rotulo(lz, 462, [[('POR ESO…', MARFIL)]], size=52, a=e * (1 - eo(r1)))
-    ka = lerp(1.25, 1.0, back(r1))
+    # QA 13/12: «POR ESO…» sale ANTES de que entre «ELIJA EL ORIGINAL» (antes se fundían en el mismo sitio
+    # y durante 4-5 fotogramas se leía «ELIJAPOR ESO…RIGINAL»)
+    r0 = eo(pr(t, t_el - 0.20, 0.14))
+    rotulo(lz, 462, [[('POR ESO…', MARFIL)]], size=52, a=e * (1 - r0), dy=-10 * r0)
+    ka = lerp(1.12, 1.0, back(r1))
     if r1 > 0 and r1s < 1:
         f = fuente('U', round(64 * ka), 800); tw = ancho('ELIJA EL ORIGINAL', f)
         lz.texto(540, 500, 'ELIJA EL ORIGINAL', f, ORO_T, a=eo(r1) * (1 - r1s), anchor='mm')
@@ -1276,14 +1346,16 @@ def esc_L10(lz, t, L, Ls):
         if ce > 0:
             ficha(lz, x, 912 - sube + 14 * (1 - eo(ce)), '19,00 €', 42, a=eo(ce), fondo=FICHA_PRECIO, borde=None,
                   wght=700, padx=26, alto=70)
-    te = pr(t, t_tot, 0.5)
-    if te > 0:
-        v = 38.0 * eo(te)
-        txt = f'{v:0.2f}'.replace('.', ',') + ' €'
-        lz.texto(540, 1040, txt, fuente('U', 112, 700), MARFIL, a=eo(pr(t, t_tot, 0.15)), anchor='mm')
+    te = pr(t, t_tot, 0.3)
+    if te > 0:      # sin contador: una cifra intermedia se podría leer como precio
+        k = lerp(1.18, 1.0, back(te))
+        lz.texto(540, 1040, '38,00 €', fuente('U', round(112 * k * 2) / 2, 700), MARFIL, a=eo(pr(t, t_tot, 0.15)), anchor='mm')
         da = eo(pr(t, t_tot + 0.1, 0.3))
-        lz.texto(540, 1130, 'Precio del 12/12/2026 en la web de Apple', fuente('A', 30, 500), GRIS_CL, a=da, anchor='mm')
-        lz.texto(540, 1170, 'Se venden por separado', fuente('A', 26, 500), GRIS, a=da, anchor='mm')
+        lz.texto(540, 1188, 'Se venden por separado', fuente('A', 26, 500), GRIS, a=da, anchor='mm')
+    # QA 13/12: la fecha va en pantalla desde el primer fotograma de la escena, porque los «19,00 €» de Apple
+    # salen antes que el total (antes aparecía con el total y los 19,00 € se veían 1,3 s sin fecha)
+    # misma línea, tamaño y sitio que en L11: en el fundido entre escenas no se ve doble
+    lz.texto(540, 1150, 'Precio del 12/12/2026 en la web de Apple', fuente('A', 28, 500), GRIS_CL, a=e, anchor='mm')
 
 
 def barras(lz, y_g, y_o, h, size, crece, a=1.0):
@@ -1297,33 +1369,73 @@ def barras(lz, y_g, y_o, h, size, crece, a=1.0):
         lz.texto(x0 + max(h, wo) + 16, y_o + 1, 'pillatumovil · 19,99 €', fuente('A', size, 700), ORO_T, a=a * eo(crece), anchor='lm')
 
 
+CAJA_ANCHO_MM = {'fotos/recortes/caja_adaptador.png': (79.0, 748), 'fotos/recortes/caja_cable.png': (67.0, 661)}  # (mm reales, px del frontal en el recorte)
+
+
+@functools.lru_cache(maxsize=4)
+def cajas_reales(caja_w, caja_h):
+    """Las dos cajas REALES (recortes de fotos del dueño, sacados de fotos/reales) lado a lado, con su anchura
+    real (cargador 79 mm, cable 67 mm), balance de blancos (las fotos salen azuladas a la sombra) y sombra suave.
+    Sustituye a fotos/recortes/pro_cajas.png, que viene de una foto de estudio y tiene la caja del cable tan
+    alta como la del cargador."""
+    piezas = []
+    for rel, (mm, px) in CAJA_ANCHO_MM.items():
+        im = Image.open(os.path.join(REPO, rel)).convert('RGBA')
+        a_ = np.asarray(im, np.float32); m_ = a_[..., 3] > 200
+        med = a_[m_][:, :3].mean(0)
+        a_[..., :3] = a_[..., :3] * (med.mean() / med)                      # gris neutro
+        lum = a_[..., :3].mean(2)[m_]; g_ = 236.0 / max(1.0, np.percentile(lum, 92))   # el blanco de la caja, blanco
+        a_[..., :3] = np.clip(a_[..., :3] * g_ * np.array([1.012, 1.0, 0.975]), 0, 255)  # un pelín cálido
+        im = Image.fromarray(a_.astype(np.uint8), 'RGBA')
+        k_ = (mm / 79.0) * (748 / px)                                        # misma escala mm -> px para las dos
+        piezas.append(im.resize((int(im.width * k_), int(im.height * k_)), Image.LANCZOS))
+    hueco = 30
+    Wc = sum(p.width for p in piezas) + hueco; Hc = max(p.height for p in piezas)
+    lienzo = Image.new('RGBA', (Wc + 120, Hc + 120), (0, 0, 0, 0))
+    x = 60
+    for p in piezas:
+        lienzo.alpha_composite(p, (x, 60 + Hc - p.height)); x += p.width + hueco
+    sh = lienzo.getchannel('A').filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * 0.6))
+    capa = Image.new('RGBA', lienzo.size, (2, 4, 10, 0)); capa.putalpha(sh)
+    base = Image.new('RGBA', lienzo.size, (0, 0, 0, 0)); base.alpha_composite(capa, (10, 22)); base.alpha_composite(lienzo)
+    W2, H2 = int(caja_w * S), int(caja_h * S)
+    k = min(W2 / base.width, H2 / base.height)
+    base = base.resize((int(base.width * k), int(base.height * k)), Image.LANCZOS)
+    return registra(('cajas_reales', caja_w, caja_h), Sprite(base, base.width / 2, base.height / 2))
+
+
 def esc_L11(lz, t, L, Ls):
-    e = eo(pr(t, L.ini - 0.12, 0.3)); t_pi = L.w(1); t_pr = L.w(2); t_or = L.w(3)
-    m = eio(pr(t, t_pr, 0.45))                  # paso de barras grandes a bloque de abajo
-    rotulo(lz, 470, [[('EN ', MARFIL), ('PILLATUMOVIL', ORO_T)]], size=44, a=e * (1 - eo(pr(t, t_pr - 0.05, 0.15))))
+    e = eo(pr(t, L.ini - 0.12, 0.3)); t_pi = L.w(1); t_pr = L.w(2)
+    n_ = len(L.pal)
+    # QA 13/12: las barras bajan ANTES de que entre la foto y se dibujan encima de ella (antes la foto pasaba
+    # por encima de «En Apple · 38,00 €» durante ~0,3 s)
+    m = eio(pr(t, t_pr - 0.24, 0.36))           # paso de barras grandes a bloque de abajo
+    rotulo(lz, 470, [[('EN ', MARFIL), ('PILLATUMOVIL', ORO_T)]], size=44, a=e * (1 - eo(pr(t, t_pr - 0.16, 0.14))))   # sale antes del precio
     crece = eo(pr(t, t_pi + 0.05, 0.55))
-    barras(lz, lerp(740, 1058, m), lerp(840, 1104, m), lerp(74, 38, m), lerp(34, 26, m), crece, a=e)
     # foto real + precio
-    fe = pr(t, t_pr, 0.35)
+    fe = pr(t, t_pr + 0.04, 0.35)
     if fe > 0:
         lz.resplandor(540, 820, 330, 230, ORO, a=0.22 * eo(fe))
         fl = pr(t, t_pr - 0.02, 0.3)
         if fl < 1: lz.resplandor(540, 600, 460, 260, ORO_T, a=0.55 * (1 - fl) * eo(min(1, fl * 4)))
-        ft = foto('fotos/recortes/pro_cajas.png', 470, 316)
-        lz.pega(ft, 540, 810 + 20 * (1 - eo(fe)), a=eo(fe), ex=lerp(0.92, 1.0, eo(fe)))
-        pe = pr(t, t_pr, 0.3)
+        ft = cajas_reales(540, 300)
+        lz.pega(ft, 540, 812 + 20 * (1 - eo(fe)), a=eo(fe), ex=lerp(0.92, 1.0, eo(fe)))
+    barras(lz, lerp(740, 1056, m), lerp(840, 1102, m), lerp(74, 40, m), lerp(34, 28, m), crece, a=e)
+    pe = pr(t, t_pr, 0.3)
+    if pe > 0:
         brillo = pr(t, t_pr + 0.45, 0.6) if t < t_pr + 1.05 else -1
         precio_grande(lz, 540, 532, '19,99 €', 150, a=eo(pe), esc=lerp(1.25, 1.0, back(pe)), brillo=brillo)
         lz.texto(540, 630, 'MÁS BARATO QUE EN APPLE', fuente('A', 30, 700), ORO_T, a=eo(pr(t, t_pr + 0.4, 0.3)), anchor='mm')
-    chips = [('Originales de Apple', 0.0), ('Nuevos', 0.22), ('En su caja precintada', 0.44)]
+    # cada ficha con su palabra: «Originales», «nuevos», «caja sellada»
+    chips = [('Originales de Apple', L.w(min(3, n_ - 1))), ('Nuevos', L.w(min(4, n_ - 1))), ('En caja sellada', L.w(min(7, n_ - 1)))]
     f = fuente('A', 27, 600); ws = [ancho(c, f) + 2 * 18 + 30 for c, _ in chips]; gap = 14
     x = 540 - (sum(ws) + gap * 2) / 2
-    for (c, dt), w in zip(chips, ws):
-        ce = eo(pr(t, t_or + dt, 0.25))
+    for (c, ton), w in zip(chips, ws):
+        ce = eo(pr(t, ton - 0.03, 0.25))
         ficha(lz, x, 996 + 10 * (1 - ce), c, 27, a=ce, ancla='l', icono='check', padx=18)
         x += w + gap
-    lz.texto(540, 1150, 'Precio del 12/12/2026 en la web de Apple', fuente('A', 28, 500), GRIS_CL,
-             a=e * eo(pr(t, t_pr + 0.2, 0.3)), anchor='mm')
+    # la fecha del precio de Apple, desde el primer fotograma (la barra «En Apple · 38,00 €» sale desde el principio)
+    lz.texto(540, 1150, 'Precio del 12/12/2026 en la web de Apple', fuente('A', 28, 500), GRIS_CL, a=e, anchor='mm')
 
 
 def esc_L12(lz, t, L, Ls):
@@ -1338,10 +1450,12 @@ def esc_L12(lz, t, L, Ls):
     te = pr(t, t_cab - 0.05, 0.4)
     if te > 0:
         tau = max(0, t - (t_cab - 0.05))
-        ang = 7 * math.exp(-2.6 * tau) * math.cos(2 * math.pi * 1.4 * tau)
+        ang = 5 * math.exp(-2.6 * tau) * math.cos(2 * math.pi * 1.4 * tau)
         sp = pastilla_sprite('CABLE DE REGALO', 34, 'U', 800, ORO[:3] + (255,), NOCHE[:3] + (255,))
         rot = sp.im.rotate(ang, resample=Image.BICUBIC, center=(sp.ax, sp.ay))
-        lz.pega(Sprite(rot, sp.ax, sp.ay), 540, lerp(470, 548, eo(te)), a=eo(te))
+        # QA 13/12: cae desde justo debajo del rótulo (antes caía desde y 470 y pasaba por encima de
+        # «CON 2 O 3 PACKS», que acaba en y≈513)
+        lz.pega(Sprite(rot, sp.ax, sp.ay), 540, lerp(534, 552, eo(te)), a=eo(min(1.0, te * 1.6)))
     he = eo(pr(t, t_has, 0.3))
     ficha(lz, 540, 1052 + 10 * (1 - he), 'Hasta el 6 de enero', 34, a=he, wght=700)
     f = fuente('A', 26, 500)
@@ -1399,7 +1513,7 @@ def esc_L13(lz, t, L, Ls, fin_voz):
     bote = 5 * abs(math.sin(2 * math.pi * 1.2 * max(0, t - t_com))) if t >= t_com else 0
     ax_, ay_ = 540 + wb / 2 * k - 40, yb - 8 + bote
     lz.linea([(ax_ - 9, ay_ - 4), (ax_, ay_ + 5), (ax_ + 9, ay_ - 4)], NOCHE, 3.5, a=ba)
-    lz.texto(540, 1224, 'Tienda online independiente, no afiliada a Apple Inc.', fuente('A', 22, 500), GRIS, a=en(0.5), anchor='mm')
+    lz.texto(540, 1224, 'Tienda online independiente, no afiliada a Apple Inc.', fuente('A', 25, 500), GRIS, a=en(0.5), anchor='mm')
 
 
 ESCENAS = [esc_L01, esc_L02, esc_L03, esc_L04, esc_L05, esc_L06, esc_L07, esc_L08, esc_L09, esc_L10, esc_L11, esc_L12, esc_L13]
@@ -1714,7 +1828,7 @@ def eventos_sfx(ls):
     l = L['L09']; add(l.ini - 0.12, 'whoosh_s', 0.07); add(l.w(2) + 0.02, 'thump', 0.20); add(l.w(2) + 0.04, 'campana', 0.12)
     add(l.w(5) + 0.25, 'campana_suave', 0.06)
     l = L['L10']; add(l.ini - 0.12, 'whoosh_s', 0.08); add(l.w(2), 'tick', 0.09); add(l.w(3), 'tick', 0.07); add(l.w(4), 'tick', 0.09)
-    add(l.w(5), 'tictac', 0.07)
+    add(l.w(5), 'thump', 0.14)
     l = L['L11']; add(l.ini - 0.12, 'whoosh_s', 0.08); add(l.w(2) - 0.47, 'subida', 0.07); add(l.w(2), 'thump', 0.26)
     add(l.w(2) + 0.02, 'campana', 0.12)
     for k in range(3): add(l.w(3) + 0.22 * k, 'tick', 0.08)
@@ -1818,13 +1932,13 @@ def _trabajador(g, out, f0, f1, destino):
 def hacer_video(g, out, trabajadores=2):
     import multiprocessing as mp
     M = Montaje(g, out)
-    tmp = os.path.join(out, '_tmp'); os.makedirs(tmp, exist_ok=True)
+    tmp = TRABAJO; os.makedirs(tmp, exist_ok=True)
     print(f'vídeo: {M.dur:.2f} s, {M.nf} fotogramas')
     trozos = np.linspace(0, M.nf, trabajadores + 1).astype(int)
     segs = [os.path.join(tmp, f'seg{k}.mp4') for k in range(trabajadores)]
     ps = [mp.get_context('fork').Process(target=_trabajador, args=(g, out, trozos[k], trozos[k + 1], segs[k])) for k in range(trabajadores)]
     for p_ in ps: p_.start()
-    master, medida = hacer_audio(M, os.path.join(out, '_tmp', 'audio'))
+    master, medida = hacer_audio(M, os.path.join(TRABAJO, 'audio'))
     for p_ in ps: p_.join()
     lista = os.path.join(tmp, 'lista.txt')
     open(lista, 'w').write(''.join(f"file '{s_}'\n" for s_ in segs))
@@ -1858,7 +1972,7 @@ def textos_meta(g, out, M):
          '## Texto principal 2 (corto)', '', '```', mt['primary_text_2_corto'], '```', '',
          '## Titulares', ''] + [f'{i + 1}. `{h}`' for i, h in enumerate(mt['headlines'])] + [
          '', f"## Descripción", '', f"`{mt['description']}`", '', '## Notas', ''] + [f'- {n}' for n in mt.get('notes', [])] + [
-         '- Voz sintética hecha en local (Kokoro TTS). La casilla de contenido hecho con IA de Meta la decide el dueño; el vídeo no lleva etiqueta de IA.',
+         '- La voz se ha sintetizado en local (Kokoro TTS, voz em_alex).',
          '- Revisar el precio de Apple (19,00 € + 19,00 €) justo antes de publicar: el vídeo dice «precio del 12/12/2026».', '']
     p = os.path.join(out, 'textos_meta.md'); open(p, 'w').write('\n'.join(L)); return p
 
@@ -1909,7 +2023,8 @@ def comprobar(g, out, cada=2):
         if mal: fuera.append((round(t, 2), tipo, txt, round(x0), round(y0), round(x1), round(y1)))
     # palabras prohibidas en todo lo que se ve, se oye o se publica
     voz = ' '.join(l['text_voice'] for l in g['voice_lines'])
-    meta = open(os.path.join(out, 'textos_meta.md')).read() if os.path.exists(os.path.join(out, 'textos_meta.md')) else ''
+    mt = g['meta_texts']
+    meta = '\n'.join([mt['primary_text_1'], mt['primary_text_2_corto'], mt['description'], *mt['headlines']])
     todo = '\n'.join(sorted(textos)) + '\n' + voz + '\n' + meta
     prohib = {pat: re.findall(pat, todo, flags=0 if pat == r'\bIA\b' else re.I) for pat in PROHIBIDAS}
     prohib = {k: v for k, v in prohib.items() if v}
@@ -1949,7 +2064,7 @@ if __name__ == '__main__':
         textos_meta(G, salida, M)
         gm = os.path.join(os.path.dirname(os.path.abspath(guion)), 'guion.md')
         if os.path.exists(gm): import shutil; shutil.copy(gm, os.path.join(salida, 'guion.md'))
-        hoja = os.environ.get('HOJA', os.path.join(salida, '_tmp', 'hoja.png'))
+        hoja = os.environ.get('HOJA', os.path.join(TRABAJO, 'hoja.png'))
         hoja_contactos(v916, hoja)
         print(f'listo en {time.time() - t0:.0f} s: {v916}, {v45}, {p1}, {p2} (portada t={tp:.2f} s), hoja {hoja}')
     if orden == 'comprobar':
@@ -1957,5 +2072,6 @@ if __name__ == '__main__':
         v = os.path.join(salida, 'original_vs_generico_9x16.mp4')
         r['subtitulos'] = comprobar_subtitulos(salida, v)
         r['audio_master'] = medir(v)
-        json.dump(r, open(os.path.join(salida, '_tmp', 'comprobacion.json'), 'w'), ensure_ascii=False, indent=1)
+        os.makedirs(TRABAJO, exist_ok=True)
+        json.dump(r, open(os.path.join(TRABAJO, 'comprobacion.json'), 'w'), ensure_ascii=False, indent=1)
         print(json.dumps({k: v_ for k, v_ in r.items() if k != 'textos_en_pantalla'}, ensure_ascii=False, indent=1)[:6000])

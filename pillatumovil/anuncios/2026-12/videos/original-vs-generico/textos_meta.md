@@ -1,6 +1,6 @@
 # Textos para Meta — «¿Cable genérico u original?»
 
-Vídeos: original_vs_generico_9x16.mp4 (Reels/Stories) y original_vs_generico_4x5.mp4 (feed). Duración 46.7 s.
+Vídeos: original_vs_generico_9x16.mp4 (Reels/Stories) y original_vs_generico_4x5.mp4 (feed). Duración 47.5 s.
 
 Botón: **Comprar**. Enlace (solo en el campo de URL, nunca en el texto): `https://pillatumovil.com/collections/packs`
 
@@ -38,5 +38,5 @@ Envío gratis. Tienda online independiente, no afiliada a Apple Inc.
 - El precio de Apple va siempre con su fecha; revisarlo antes de publicar y en cada revisión semanal. Si cambia, pausar y rehacer.
 - La casilla de contenido hecho con IA de Meta (la voz es sintética) la decide el dueño; el vídeo no lleva etiqueta de IA encima.
 - Pendiente del dueño: qué cable se regala en un pedido que mezcla USB-C y Lightning; el vídeo dice solo «cable de regalo» y la foto es la del cable USB-C trenzado.
-- Voz sintética hecha en local (Kokoro TTS). La casilla de contenido hecho con IA de Meta la decide el dueño; el vídeo no lleva etiqueta de IA.
+- La voz se ha sintetizado en local (Kokoro TTS, voz em_alex).
 - Revisar el precio de Apple (19,00 € + 19,00 €) justo antes de publicar: el vídeo dice «precio del 12/12/2026».

@@ -1,6 +1,6 @@
 {
  "tts": "Kokoro v1.0 (onnx) voz em_alex, lang es (espeak-ng es = castellano), velocidad 1.12",
- "duracion": 44.616,
+ "duracion": 45.396,
  "lineas": [
   {
    "id": "L01_gancho",
@@ -58,113 +58,113 @@
   {
    "id": "L05_como_reconocer_original",
    "ini": 13.707,
-   "fin": 17.449,
+   "fin": 17.475,
    "frases": [
     {
      "texto": "Fíjese. Original: una sola pieza, liso, contactos redondeados.",
      "ini": 13.707,
-     "fin": 17.449
+     "fin": 17.475
     }
    ]
   },
   {
    "id": "L06_como_reconocer_falso",
-   "ini": 17.649,
-   "fin": 20.694,
+   "ini": 17.675,
+   "fin": 20.798,
    "frases": [
     {
      "texto": "Falso: más de una pieza, áspero, contactos cuadrados.",
-     "ini": 17.649,
-     "fin": 20.694
+     "ini": 17.675,
+     "fin": 20.798
     }
    ]
   },
   {
    "id": "L07_usb_c",
-   "ini": 20.894,
-   "fin": 25.009,
+   "ini": 20.998,
+   "fin": 25.113,
    "frases": [
     {
      "texto": "¿Y en u ese be ce? Si no cumple el estándar, puede no funcionar según lo previsto.",
-     "ini": 20.894,
-     "fin": 25.009
+     "ini": 20.998,
+     "fin": 25.113
     }
    ]
   },
   {
    "id": "L08_adaptador_seguridad",
-   "ini": 25.209,
-   "fin": 28.256,
+   "ini": 25.313,
+   "fin": 28.359,
    "frases": [
     {
      "texto": "El adaptador de Apple cumple los estándares de seguridad.",
-     "ini": 25.209,
-     "fin": 28.256
+     "ini": 25.313,
+     "fin": 28.359
     }
    ]
   },
   {
    "id": "L09_elija_original",
-   "ini": 28.516,
-   "fin": 31.964,
+   "ini": 28.619,
+   "fin": 32.067,
    "frases": [
     {
      "texto": "Por eso, elija el original.",
-     "ini": 28.516,
-     "fin": 30.234
+     "ini": 28.619,
+     "fin": 30.338
     },
     {
      "texto": "Pero no al precio de Apple.",
-     "ini": 30.454,
-     "fin": 31.964
+     "ini": 30.558,
+     "fin": 32.067
     }
    ]
   },
   {
    "id": "L10_precio_apple",
-   "ini": 32.204,
-   "fin": 35.124,
+   "ini": 32.307,
+   "fin": 35.228,
    "frases": [
     {
      "texto": "En Apple, adaptador más cable: treinta y ocho euros.",
-     "ini": 32.204,
-     "fin": 35.124
+     "ini": 32.307,
+     "fin": 35.228
     }
    ]
   },
   {
    "id": "L11_precio_pillatumovil",
-   "ini": 35.304,
-   "fin": 39.27,
+   "ini": 35.408,
+   "fin": 40.051,
    "frases": [
     {
-     "texto": "En Pillatumóvil: diecinueve noventa y nueve. Originales y precintados.",
-     "ini": 35.304,
-     "fin": 39.27
+     "texto": "En Pillatumóvil: diecinueve noventa y nueve. Originales, nuevos y en caja sellada.",
+     "ini": 35.408,
+     "fin": 40.051
     }
    ]
   },
   {
    "id": "L12_regalo",
-   "ini": 39.47,
-   "fin": 42.689,
+   "ini": 40.251,
+   "fin": 43.47,
    "frases": [
     {
      "texto": "Con dos o tres packs, cable de regalo hasta el seis de enero.",
-     "ini": 39.47,
-     "fin": 42.689
+     "ini": 40.251,
+     "fin": 43.47
     }
    ]
   },
   {
    "id": "L13_cta",
-   "ini": 42.909,
-   "fin": 44.616,
+   "ini": 43.69,
+   "fin": 45.396,
    "frases": [
     {
      "texto": "Envío gratis. Toque Comprar.",
-     "ini": 42.909,
-     "fin": 44.616
+     "ini": 43.69,
+     "fin": 45.396
     }
    ]
   }

@@ -25,7 +25,7 @@ Diferencias con la referencia, a propósito:
 
 Texto completo de la voz (tal cual para el TTS):
 
-> ¿Cable genérico u original? Por fuera se parecen. Pero no son iguales. Apple recomienda solo accesorios certificados por Apple. Y avisa: con un Lightning falso o sin certificar, su iPhone se podría estropear. O no cargar. Fíjese. Original: una sola pieza, liso, contactos redondeados. Falso: más de una pieza, áspero, contactos cuadrados. ¿Y en u ese be ce? Si no cumple el estándar, puede no funcionar según lo previsto. El adaptador de Apple cumple los estándares de seguridad. Por eso, elija el original. Pero no al precio de Apple. En Apple, adaptador más cable: treinta y ocho euros. En Pillatumóvil: diecinueve noventa y nueve. Originales y precintados. Con dos o tres packs, cable de regalo hasta el seis de enero. Envío gratis. Toque Comprar.
+> ¿Cable genérico u original? Por fuera se parecen. Pero no son iguales. Apple recomienda solo accesorios certificados por Apple. Y avisa: con un Lightning falso o sin certificar, su iPhone se podría estropear. O no cargar. Fíjese. Original: una sola pieza, liso, contactos redondeados. Falso: más de una pieza, áspero, contactos cuadrados. ¿Y en u ese be ce? Si no cumple el estándar, puede no funcionar según lo previsto. El adaptador de Apple cumple los estándares de seguridad. Por eso, elija el original. Pero no al precio de Apple. En Apple, adaptador más cable: treinta y ocho euros. En Pillatumóvil: diecinueve noventa y nueve. Originales, nuevos y en caja sellada. Con dos o tres packs, cable de regalo hasta el seis de enero. Envío gratis. Toque Comprar.
 
 ## Estilo
 
@@ -216,19 +216,19 @@ Palabras con recuadro dorado: 38,00 €
 
 ### L11_precio_pillatumovil · 34,8-39,1 s (4,4 s)
 
-**Voz:** «En Pillatumóvil: diecinueve noventa y nueve. Originales y precintados.»
+**Voz:** «En Pillatumóvil: diecinueve noventa y nueve. Originales, nuevos y en caja sellada.»
 
-**Subtítulo en pantalla:** En pillatumovil: 19,99 €. Originales y precintados.  
+**Subtítulo en pantalla:** En pillatumovil: 19,99 €. Originales, nuevos y en caja sellada.  
 Cifras: «pillatumovil:» = «Pillatumóvil:»; «19,99 €.» = «diecinueve noventa y nueve.»  
 Palabras con recuadro dorado: 19,99 €.
 
 **Rótulo:** EN PILLATUMOVIL · MÁS BARATO QUE EN APPLE
 
-**Escena:** EL PAGO DEL VÍDEO. (a) «En Pillatumóvil» (~0,7 s): rótulo «EN PILLATUMOVIL» (Unbounded 40 px, marfil, y 470); el bloque 38,00 € se convierte en una barra horizontal gris #3A4050 de 700 px (x 190-890, y 660-720) con texto «En Apple · 38,00 €»; debajo crece una barra dorada #C9A86A hasta 368 px (= 700 × 19,99/38,00, proporción real) con «pillatumovil · 19,99 €». (b) «diecinueve noventa y nueve»: destello dorado y entra la FOTO REAL fotos/recortes/pro_cajas.png (cajas reales recortadas) centrada en x 190-890, y 660-985, sobre un foco dorado suave y sombra. Encima, «19,99 €» enorme (Unbounded ExtraBold 150 px, oro #D9BB7C) entra con golpe (escala 1,25→1,0) y un brillo lo recorre, en y 455-610; justo debajo, en y 615-650, «MÁS BARATO QUE EN APPLE» (Archivo Bold 30 px, oro). (c) «Originales y precintados»: tres fichas aparecen una a una en y 995-1045: «Originales de Apple» · «Nuevos» · «En su caja precintada» (Archivo SemiBold 28 px, marfil sobre #141824, borde dorado, check dorado). Fija en y 1065-1105 durante toda la escena: «En la web de Apple: 38,00 € · precio del 12/12/2026» (Archivo 28 px, #B8BCC6). Ni tachado ni rojo.
+**Escena:** EL PAGO DEL VÍDEO. (a) «En Pillatumóvil» (~0,7 s): rótulo «EN PILLATUMOVIL» (Unbounded 40 px, marfil, y 470); el bloque 38,00 € se convierte en una barra horizontal gris #3A4050 de 700 px (x 190-890, y 660-720) con texto «En Apple · 38,00 €»; debajo crece una barra dorada #C9A86A hasta 368 px (= 700 × 19,99/38,00, proporción real) con «pillatumovil · 19,99 €». (b) «diecinueve noventa y nueve»: destello dorado y entra la FOTO REAL: las dos cajas recortadas de fotos reales del dueño (fotos/recortes/caja_adaptador.png y caja_cable.png, proporciones reales) centrada en x 190-890, y 660-985, sobre un foco dorado suave y sombra. Encima, «19,99 €» enorme (Unbounded ExtraBold 150 px, oro #D9BB7C) entra con golpe (escala 1,25→1,0) y un brillo lo recorre, en y 455-610; justo debajo, en y 615-650, «MÁS BARATO QUE EN APPLE» (Archivo Bold 30 px, oro). (c) «Originales, nuevos y en caja sellada»: tres fichas aparecen una a una, cada una con su palabra en y 995-1045: «Originales de Apple» · «Nuevos» · «En caja sellada» (Archivo SemiBold 28 px, marfil sobre #141824, borde dorado, check dorado). Fija en y 1065-1105 durante toda la escena: «En la web de Apple: 38,00 € · precio del 12/12/2026» (Archivo 28 px, #B8BCC6). Ni tachado ni rojo.
 
-**Golpes visuales:** +0,0 s barras proporcionales · +0,7 s FOTO REAL + 19,99 € con golpe · +1,4 s brillo + «MÁS BARATO QUE EN APPLE» · +2,8 s fichas Originales / Nuevos / Caja precintada
+**Golpes visuales:** +0,0 s barras proporcionales · +0,7 s FOTO REAL + 19,99 € con golpe · +1,4 s brillo + «MÁS BARATO QUE EN APPLE» · +2,8 s fichas Originales / Nuevos / Caja sellada
 
-**Fotos reales:** fotos/recortes/pro_cajas.png
+**Fotos reales:** fotos/recortes/caja_adaptador.png y caja_cable.png (recortes de fotos reales)
 
 **Efectos:** subida tonal corta antes del precio; golpe grave + brillo en «19,99 €»
 
