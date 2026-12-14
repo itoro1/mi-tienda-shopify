@@ -19,6 +19,15 @@
   if satc_variant.inventory_management == 'shopify' and satc_variant.inventory_quantity <= 0
     assign satc_pedido = true
   endif
+  # Accesorios agotados: la barra pasa a "Avísame" y abre WhatsApp (igual que el boton de la ficha).
+  assign satc_acc = false
+  if product.type != 'Smartphone'
+    assign satc_acc = true
+  endif
+  assign satc_aviso = false
+  if satc_acc and satc_variant.available == false
+    assign satc_aviso = true
+  endif
 -%}
 <style>
 #it-satc{
@@ -102,11 +111,11 @@ body.it-cart-open #it-satc { display:none !important; }
       data-cents="{{ satc_variant.price }}"
       data-currency="{{ shop.currency }}"
     >{% render 'it-euros', cents: satc_variant.price %}{% assign satc_cent = satc_variant.price | modulo: 100 %}{% if satc_cent > 0 %},{{ satc_cent | prepend: '0' | slice: -2, 2 }}{% endif %}&nbsp;€</div>
-    <span id="it-satc__plazo" class="{% if satc_pedido %}is-pedido{% endif %}">
-      {%- if satc_pedido -%}Env&iacute;o en 3&ndash;5 d&iacute;as{%- else -%}En stock &middot; 24&ndash;48h{%- endif -%}
+    <span id="it-satc__plazo" class="{% if satc_pedido or satc_aviso %}is-pedido{% endif %}">
+      {%- if satc_aviso -%}Agotado ahora{%- elsif satc_pedido -%}Env&iacute;o en 3&ndash;5 d&iacute;as{%- else -%}En stock &middot; 24&ndash;48h{%- endif -%}
     </span>
   </div>
-  <button id="it-satc__btn" type="button"><span class="it-satc__lbl">Comprar ahora</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button id="it-satc__btn" type="button"><span class="it-satc__lbl">{% if satc_aviso %}Avísame{% else %}Comprar ahora{% endif %}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
 
 <script>
@@ -135,7 +144,16 @@ body.it-cart-open #it-satc { display:none !important; }
         || document.querySelector('.product-form__submit:not(#it-satc__btn)');
   }
 
+  var satcAcc = {{ satc_acc | json }};
+  var satcAviso = {{ satc_aviso | json }};
+  var satcAvisoBase = 'https://wa.me/34624150603?text=' + encodeURIComponent('Hola, quiero que me aviséis cuando volváis a tener stock de: ');
   btn.addEventListener('click', function(){
+    if (satcAviso) {
+      var av = document.querySelector('.it-aviso[id^="ItAviso-"]');
+      var url = av ? av.href : satcAvisoBase + encodeURIComponent({{ product.title | json }} + '. Gracias.');
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
     var target = currentMainButton();
     if(target && !target.disabled){ target.click(); }
   });
@@ -185,7 +203,9 @@ body.it-cart-open #it-satc { display:none !important; }
     if(title && v.title && v.title !== 'Default Title'){
       title.textContent = {{ product.title | json }} + ' · ' + v.title;
     }
-    var lbl = btn.querySelector('.it-satc__lbl'); if (lbl) lbl.textContent = 'Comprar ahora';
+    satcAviso = satcAcc && v.available === false;
+    if (satcAviso && plazo) { plazo.classList.add('is-pedido'); plazo.textContent = 'Agotado ahora'; }
+    var lbl = btn.querySelector('.it-satc__lbl'); if (lbl) lbl.textContent = satcAviso ? 'Avísame' : 'Comprar ahora';
     if (v.featured_image && v.featured_image.src) { var im = document.querySelector('#it-satc__img img'); if (im) { im.src = v.featured_image.src + (v.featured_image.src.indexOf('?') > -1 ? '&' : '?') + 'width=120'; im.removeAttribute('srcset'); } }
     btn.disabled = false;
   }

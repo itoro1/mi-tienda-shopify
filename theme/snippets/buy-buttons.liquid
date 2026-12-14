@@ -30,6 +30,7 @@
     .product-form__submit.button:hover { transform: translateY(-2px); box-shadow: 0 13px 30px rgba(0,0,0,.24); }
     .product-form__submit.button:active { transform: translateY(0); box-shadow: 0 5px 14px rgba(0,0,0,.2); }
     .product-form__submit.button--primary::after { display: none; }
+    .it-aviso{display:flex!important;align-items:center;justify-content:center;gap:8px;text-decoration:none!important;background:#25d366!important;color:#fff!important;border:0!important}.it-aviso:after,.it-aviso:before{display:none!important}.it-aviso svg{width:20px;height:20px;fill:#fff;flex:none}.it-aviso-nota{margin:8px 0 0;font-size:13px;opacity:.75;text-align:center}
   </style>
   {%- if product != blank -%}
     {%- liquid
@@ -56,6 +57,22 @@
       if it_variant.inventory_management == 'shopify' and it_variant.inventory_quantity <= 0
         assign sin_stock = true
       endif
+
+      # Accesorios agotados (cargadores, cables...): en vez de "Agotado", un
+      # boton que abre WhatsApp con el pedido ya escrito. Al cliente no le
+      # cuesta nada y a la tienda le llega como recordatorio para avisarle
+      # cuando vuelva a haber stock. Los iPhone no entran aqui (se venden
+      # siempre, con plazo).
+      assign it_aviso = false
+      if product.type != 'Smartphone' and it_variant.available == false
+        assign it_aviso = true
+      endif
+      assign it_aviso_txt = 'Hola, quiero que me aviséis cuando volváis a tener stock de: ' | append: product.title
+      unless it_variant.title == 'Default Title'
+        assign it_aviso_txt = it_aviso_txt | append: ' (' | append: it_variant.title | append: ')'
+      endunless
+      assign it_aviso_txt = it_aviso_txt | append: '. Gracias.'
+      assign it_aviso_url = it_aviso_txt | url_encode | prepend: 'https://wa.me/34624150603?text='
     -%}
 
     <product-form
@@ -95,7 +112,11 @@
         {%- endif -%}
 
         <div class="product-form__buttons">
-          <button
+          {%- if it_aviso -%}
+            <a class="product-form__submit button button--full-width button--primary it-aviso" id="ItAviso-{{ section_id }}" href="{{ it_aviso_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.9-4.3 5.5 5.5 0 0 1-1.2-2.9 3.1 3.1 0 0 1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a9 9 0 0 0 1.7 2.1 8.3 8.3 0 0 0 2.4 1.5c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg><span>Avísame por WhatsApp cuando haya stock</span></a>
+            <p class="it-aviso-nota">Ahora mismo está agotado. Escríbenos y te avisamos en cuanto vuelva.</p>
+          {%- endif -%}
+          <button{% if it_aviso %} hidden style="display:none"{% endif %}
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
@@ -113,7 +134,7 @@
             </span>
             {%- render 'loading-spinner' -%}
           </button>
-          {%- if show_dynamic_checkout -%}
+          {%- if show_dynamic_checkout and it_aviso == false -%}
             {{ form | payment_button }}
           {%- endif -%}
         </div>

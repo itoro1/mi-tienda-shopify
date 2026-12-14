@@ -68,7 +68,7 @@
             {%- assign pa = feat.metafields.custom.pvp_apple.value -%}
             {%- if pa != blank -%}<span class="it-acc-apple">En Apple <s>{{ pa }}</s></span>{%- endif -%}
           </div>
-          <span class="it-acc-hero-cta">Comprar ahora &rarr;</span>
+          <span class="it-acc-hero-cta">{% if feat.available %}Comprar ahora &rarr;{% else %}Agotado · Avísame &rarr;{% endif %}</span>
         </div>
       </div>
     </a>
@@ -101,7 +101,7 @@
                   {%- assign pa = p.metafields.custom.pvp_apple.value -%}
                   {%- if pa != blank -%}<span class="it-acc-apple">En Apple <s>{{ pa }}</s></span>{%- endif -%}
                 </div>
-                <span class="it-acc-card-btn">Comprar</span>
+                <span class="it-acc-card-btn">{% if p.available %}Comprar{% else %}Avísame{% endif %}</span>
               </div>
             </div>
           </a>
@@ -136,7 +136,7 @@
                   {%- assign pa = p.metafields.custom.pvp_apple.value -%}
                   {%- if pa != blank -%}<span class="it-acc-apple">En Apple <s>{{ pa }}</s></span>{%- endif -%}
                 </div>
-                <span class="it-acc-card-btn">Comprar</span>
+                <span class="it-acc-card-btn">{% if p.available %}Comprar{% else %}Avísame{% endif %}</span>
               </div>
             </div>
           </a>

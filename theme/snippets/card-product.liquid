@@ -225,6 +225,11 @@
               {%- if qty_rules -%}
                 <quantity-popover>
               {%- endif -%}
+              {%- if card_product.available == false and card_product.type != 'Smartphone' -%}
+                {%- assign it_av_txt = 'Hola, quiero que me aviséis cuando volváis a tener stock de: ' | append: card_product.title | append: '. Gracias.' -%}
+                <style>.it-aviso{display:flex!important;align-items:center;justify-content:center;gap:8px;text-decoration:none!important;background:#25d366!important;color:#fff!important;border:0!important}.it-aviso:after,.it-aviso:before{display:none!important}.it-aviso svg{width:20px;height:20px;fill:#fff;flex:none}.it-aviso-nota{margin:8px 0 0;font-size:13px;opacity:.75;text-align:center}</style>
+                <a class="quick-add__submit button button--full-width button--secondary it-aviso" href="{{ it_av_txt | url_encode | prepend: 'https://wa.me/34624150603?text=' }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a16 16 0 0 1-1.6-.6 12.6 12.6 0 0 1-4.9-4.3 5.5 5.5 0 0 1-1.2-2.9 3.1 3.1 0 0 1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6a9 9 0 0 0 1.7 2.1 8.3 8.3 0 0 0 2.4 1.5c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg><span>Avísame</span></a>
+              {%- else -%}
               <product-form data-section-id="{{ section_id }}">
                 {%- form 'product', card_product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
                   <input
@@ -264,6 +269,7 @@
                   </button>
                 {%- endform -%}
               </product-form>
+              {%- endif -%}
               {%- if qty_rules -%}
                 </quantity-popover>
               {%- endif -%}
