@@ -27,3 +27,6 @@ __pycache__/
 # Informes internos (costes de compra, margenes). El repositorio es publico:
 # se quedan solo en local.
 informes/
+
+# Contabilidad privada (datos de clientes y cifras): nunca subir al repo público
+contabilidad/
