@@ -97,6 +97,21 @@
             "ref_label": "en otros colores"
           }
         },
+        "b17pmsm": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17-pro-max-segunda-mano",
+            "variant_id": "60854678585669",
+            "title": "iPhone 17 Pro Max",
+            "specs": "256 GB · Azul Profundo · Segunda mano, batería 93 %",
+            "badge": "Segunda mano",
+            "tone": "azul",
+            "image": "shopify://shop_images/itoro-17-pro-max-sm-azul-trasera.jpg",
+            "image2": "shopify://shop_images/itoro-17-pro-max-sm-azul-bateria.jpg",
+            "ref_price": "",
+            "ref_label": "en otros colores"
+          }
+        },
         "b17ppl": {
           "type": "iphone",
           "settings": {
@@ -129,6 +144,7 @@
         }
       },
       "block_order": [
+        "b17pmsm",
         "b17ppl",
         "b18pp",
         "b18pb",
