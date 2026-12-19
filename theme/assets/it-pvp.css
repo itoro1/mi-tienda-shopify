@@ -90,3 +90,26 @@ html[data-theme="dark"] .it-orig{background:rgba(6,118,71,.18);border-color:rgba
 
 /* Klarna bajo pedido con gastos de gestion */
 .it-kl{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-size:13px;line-height:1.35;text-decoration:none;color:inherit;max-width:440px}.it-kl__b{flex:none;font-weight:800;font-size:11px;color:#17120f;background:#ffb3c7;border-radius:6px;padding:4px 7px}.it-kl__t span{opacity:.7}
+
+/* Estado del iPhone junto al precio (price.liquid): "Precintado" en verde y
+   "Segunda mano" en azul, los mismos colores que el carrusel de la portada.
+   En la ficha lleva una linea que lo explica; en las tarjetas, solo la
+   etiqueta. Va en su propia linea, encima del precio. */
+.price .it-cond{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 10px;font-size:13.5px;line-height:1.35;letter-spacing:0}
+.it-cond__b{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:999px;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.it-cond__b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.it-cond--n .it-cond__b{background:#15803d}
+.it-cond--u .it-cond__b{background:#1d4ed8}
+.it-cond__d{color:#4b5563;font-weight:600}
+.price .it-cond--card{display:flex;width:fit-content;align-items:center;margin:3px 0 5px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;white-space:nowrap}
+.it-cond--card.it-cond--n{background:#dcfce7;color:#166534}
+.it-cond--card.it-cond--u{background:#dbeafe;color:#1e40af}
+html[data-theme="dark"] .it-cond__d{color:#b8b8b8}
+html[data-theme="dark"] .it-cond--card.it-cond--n{background:rgba(34,197,94,.16);color:#86efac}
+html[data-theme="dark"] .it-cond--card.it-cond--u{background:rgba(59,130,246,.18);color:#93c5fd}
+
+/* PVP de Apple en un iPhone de segunda mano: es el precio de uno NUEVO, sin
+   tachar, con el ahorro dicho "frente a nuevo". */
+.it-pvp--usado span:first-child{white-space:normal}
+.it-pvp--usado .it-pvp__ahorro{background:#dbeafe;color:#1e40af}
+html[data-theme="dark"] .it-pvp--usado .it-pvp__ahorro{background:rgba(59,130,246,.18);color:#93c5fd}

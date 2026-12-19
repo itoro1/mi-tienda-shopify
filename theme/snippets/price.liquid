@@ -52,6 +52,47 @@
       {%- if show_badges %} price--show-badge{% endif -%}
     "
   >
+    {%- comment -%}
+      ITORO - Estado del iPhone, pegado al precio: "Precintado" o "Segunda
+      mano". Hay clientes que ven "Original, no reacondicionado" en un usado y
+      creen que es nuevo y precintado; y al reves, en las gamas 17 y 18 no
+      quedaba claro que el precintado viene sin abrir. Sale en la ficha (con
+      una linea de detalle) y en las tarjetas del catalogo (solo la etiqueta).
+      Se decide por las etiquetas del producto: "segunda-mano" (o el handle)
+      gana a "sellado"/"precintado". Solo en Smartphone: cargadores y packs no.
+    {%- endcomment -%}
+    {%- liquid
+      assign it_cond = ''
+      if product.type == 'Smartphone'
+        if product.tags contains 'segunda-mano'
+          assign it_cond = 'u'
+        elsif product.handle contains 'segunda-mano'
+          assign it_cond = 'u'
+        elsif product.tags contains 'sellado'
+          assign it_cond = 'n'
+        elsif product.tags contains 'precintado'
+          assign it_cond = 'n'
+        endif
+      endif
+    -%}
+    {%- if it_cond != '' -%}
+      {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
+      {%- if use_variant -%}
+        <p class="it-cond it-cond--{{ it_cond }}">
+          {%- if it_cond == 'n' -%}
+            <span class="it-cond__b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l7.5 2.8v5.6c0 4.7-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.6-7.5-10.3V5.3z"/><path d="M8.6 12.2l2.4 2.4 4.6-5"/></svg>Precintado</span>
+            <span class="it-cond__d">Nuevo, sin abrir, tal cual sale de fábrica</span>
+          {%- else -%}
+            <span class="it-cond__b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg>Segunda mano</span>
+            <span class="it-cond__d">Usado, no es nuevo ni precintado</span>
+          {%- endif -%}
+        </p>
+      {%- else -%}
+        <span class="it-cond it-cond--{{ it_cond }} it-cond--card">
+          {%- if it_cond == 'n' %}Precintado{% else %}Segunda mano{% endif -%}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
     <div class="price__container">
       {%- comment -%}
         Explanation of description list:
@@ -230,7 +271,18 @@
       {%- endif -%}
     {%- endif -%}
 
-    {%- if pvp_ahorro > 0 -%}
+    {%- comment -%}
+      En un iPhone de segunda mano el PVP de Apple es el de uno NUEVO: no se
+      tacha (no es un "antes costaba") y se dice que la comparacion es con el
+      nuevo, para que nadie entienda que el usado es nuevo.
+    {%- endcomment -%}
+    {%- if pvp_ahorro > 0 and it_cond == 'u' -%}
+      {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
+      <p class="it-pvp it-pvp--usado">
+        <span>Nuevo en Apple (PVP oficial): {% render 'it-euros', cents: pvp_total %}&nbsp;€</span>
+        <span class="it-pvp__ahorro">{% render 'it-euros', cents: pvp_ahorro %}&nbsp;€ menos que nuevo</span>
+      </p>
+    {%- elsif pvp_ahorro > 0 -%}
       {{ 'it-pvp.css' | asset_url | stylesheet_tag }}
       <p class="it-pvp">
         <span>PVP oficial de Apple <s>{{ pvp_total | money }}</s></span>
