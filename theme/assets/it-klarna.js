@@ -178,7 +178,10 @@
       });
       var d = el.querySelector('.it-pm__d');
       if (sel === 'bizum') {
-        d.textContent = 'Descuento aplicado: −' + euros(u * BZ.off) + '. Al pagar elige «Bizum» o «Transferencia bancaria»: te llegan los datos y enviamos el pedido en cuanto recibimos el pago. El descuento es solo para Bizum o transferencia.';
+        /* El metodo manual "Bizum" de Shopify no ensena el numero en la
+           pantalla de pago (y no se puede editar desde el tema ni la API):
+           por eso el numero va aqui, a la vista antes de pagar. */
+        d.textContent = 'Descuento aplicado: −' + euros(u * BZ.off) + '. Al pagar elige «Bizum» y haz el Bizum al 688 809 683 por el total, con tu nombre en el concepto. Si prefieres transferencia, elige «Depósito bancario» y te llegan los datos. Enviamos el pedido en cuanto recibimos el pago. El descuento es solo para Bizum o transferencia.';
       } else if (a) {
         var l = linea(c, a);
         d.textContent = a.badge + ' nos cobra comisión: se han añadido ' + euros(l ? l.final_line_price : feeFor(c, a) * 100) + ' de gastos de gestión. Elige ' + a.badge + ' en la pantalla de pago.';
