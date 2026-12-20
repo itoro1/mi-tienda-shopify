@@ -97,6 +97,21 @@
             "ref_label": "en otros colores"
           }
         },
+        "b18pmaz": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro-max",
+            "variant_id": "59297102692677",
+            "title": "iPhone 18 Pro Max",
+            "specs": "256 GB · Azul glacial · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-max-256-azul-precintado.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-max-256-azul-lateral.jpg",
+            "ref_price": "1519",
+            "ref_label": "en otros colores"
+          }
+        },
         "b17pmsm": {
           "type": "iphone",
           "settings": {
@@ -144,6 +159,7 @@
         }
       },
       "block_order": [
+        "b18pmaz",
         "b17pmsm",
         "b17ppl",
         "b18pp",
