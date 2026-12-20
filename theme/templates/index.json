@@ -269,7 +269,22 @@
             "image": "shopify://shop_images/itoro-18-pro-max-256-azul-frontal.jpg",
             "image2": "shopify://shop_images/itoro-18-pro-max-256-azul-angulo.jpg",
             "ref_price": "1519",
-            "ref_label": "en otros colores"
+            "ref_label": "en Plata y Burdeos"
+          }
+        },
+        "b18pmne": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro-max",
+            "variant_id": "59297100038469",
+            "title": "iPhone 18 Pro Max",
+            "specs": "256 GB · Negro · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-max-256-negro-frontal.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-max-256-negro-angulo.jpg",
+            "ref_price": "1519",
+            "ref_label": "en Plata y Burdeos"
           }
         },
         "b17pmsm": {
@@ -320,6 +335,7 @@
       },
       "block_order": [
         "b18pmaz",
+        "b18pmne",
         "b17pmsm",
         "b17ppl",
         "b18pp",
