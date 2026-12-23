@@ -142,6 +142,21 @@
             "ref_label": "en otros colores"
           }
         },
+        "b17sm512ne": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-17-segunda-mano",
+            "variant_id": "58311080280389",
+            "title": "iPhone 17",
+            "specs": "512 GB · Negro · Segunda mano, batería 92 %",
+            "badge": "Segunda mano",
+            "tone": "azul",
+            "image": "shopify://shop_images/itoro-17-sm-512-negro-trasera.jpg",
+            "image2": "shopify://shop_images/itoro-17-sm-512-negro-bateria.jpg",
+            "ref_price": "",
+            "ref_label": "en otros colores"
+          }
+        },
         "b17ppl": {
           "type": "iphone",
           "settings": {
@@ -177,6 +192,7 @@
         "b18pmaz",
         "b18pmne",
         "b17pmsm",
+        "b17sm512ne",
         "b17ppl",
         "b18pp",
         "b18pb",
