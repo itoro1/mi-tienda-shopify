@@ -442,3 +442,9 @@ Por qué: casi no había carritos. Meta contaba unos 12 del 05/11 al 09/11, pero
   - `video-estrena-iphone/`: «¿Le han regalado un iPhone?» (20 s, 9:16 y 4:5), del 25/12 al 06/01. Herramienta: `tools/video_estrena_iphone.py`.
   - `imagen-original-generico/`: «¿Original o genérico?» en 4:5 y 9:16. Herramienta: `tools/anuncio_original_generico.py`.
   - Pendiente del dueño: escucharlos (nadie los ha oído, solo medido), su visto bueno, y si se enciende la campaña.
+- 25/12: **campaña encendida con los anuncios nuevos**, a petición del dueño («Enciende la campaña con los anuncios nuevos», 22/12; hecho el 25/12). Precio de Apple comprobado hoy: 19,00 € cada pieza (38,00 € adaptador + cable).
+  - Pausado Vídeo pro viejo 120250934481430622 (decía «24-48 h»).
+  - Creados y publicados (pedido «activo») en el conjunto 120250934413170622, todos con fin el 06/01/2027 a las 23:59 (mencionan el regalo): VGV «¿Cuál es el original?» vídeo 120251428605560622 (creatividad 1167862825862488), VEI «¿Le han regalado un iPhone?» vídeo 120251428605950622 (2262108414725167), IOG «¿Original o genérico?» imagen 120251428606000622 (2595089334301802), A4p «¿Estrena iPhone?» imagen 120251428606020622 (1475818497971381). Ubicaciones: 9:16 en historias y reels, 4:5 en el resto; mejoras de Advantage+ apagadas; sin casilla de IA (la marca el dueño).
+  - Siguen activos los del 19/12: V2, A1, A2 y A3.
+  - Campaña 120250314921130622 activada (respuesta de Meta: ACTIVE). Presupuesto sin tocar: 10 €/día.
+  - Sin errores de entrega según Meta. No se pudo leer el estado final de cada anuncio: la herramienta de lectura del conector de Meta pide que el dueño lo actualice en Ajustes.
