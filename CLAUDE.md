@@ -23,3 +23,9 @@ Cómo se trabaja:
    igual.
 
 Nunca dejar un cambio solo en uno de los dos temas.
+
+# Facturas
+
+Antes de hacer una factura, pedir SIEMPRE a Fernando el número de serie (o el
+IMEI) del iPhone y el email del cliente, si no los ha dado todavía. Lo pidió él
+el 25/12/2026.
