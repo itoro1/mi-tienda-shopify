@@ -1,0 +1,70 @@
+{
+ "fecha_comprobacion": "2026-12-25",
+ "metodo": "curl con su user agent por defecto; páginas guardadas en esta carpeta",
+ "hechos": [
+  {
+   "id": "Q1_iphone15_usbc",
+   "hecho_es": "El iPhone 15 y posteriores (también 16e, 17e, Air y Duo) tienen conector USB-C.",
+   "url": "https://www.apple.com/es/iphone/compare/?modelList=iphone-15,iphone-14",
+   "cita": "Fila «Conectividad»: iPhone Duo: USB‑C; iPhone 18 Pro Max: USB‑C; iPhone 18 Pro: USB‑C; iPhone 17 Pro: USB‑C; iPhone 17 Pro Max: USB‑C; iPhone Air: USB-C; iPhone 17: USB-C; iPhone 17e: USB-C; iPhone 16 Pro: USB‑C; iPhone 16 Pro Max: USB‑C; iPhone 16: USB-C; iPhone 16 Plus: USB-C; iPhone 16e: USB-C; iPhone 15 Pro: USB‑C; iPhone 15 Pro Max: USB‑C; iPhone 15: USB-C; iPhone 15 Plus: USB-C; iPhone 14 Pro: Lightning; iPhone 14 Pro Max: Lightning; iPhone 14: Lightning; iPhone 14 Plus: Lightning; iPhone 13 Pro: Lightning; iPhone 13 Pro Max: Lightning; iPhone 13 mini: Lightning; iPhone 13: Lightning; iPhone SE (3.ª generación): Lightning; iPhone 12 Pro: Lightning; iPhone 12 Pro Max: Lightning; iPhone 12 mini: Lightning; iPhone 12: Lightning; iPhone 11 Pro: Lightning; iPhone 11 Pro Max: Lightning; iPhone 11: Lightning; iPhone SE (2.ª generación): Lightning; iPhone XS: Lightning; iPhone XS Max: Lightning; iPhone XR: Lightning; iPhone X: Lightning; iPhone 8 Plus: Lightning; iPhone 8: Lightning; iPhone 7 Plus: Lightning; iPhone 7: Lightning"
+  },
+  {
+   "id": "Q2_iphone14_lightning",
+   "hecho_es": "Del iPhone 7 al iPhone 14 Pro Max (y SE 2.ª y 3.ª gen.), conector Lightning.",
+   "url": "https://www.apple.com/es/iphone/compare/?modelList=iphone-15,iphone-14",
+   "cita": "Misma fila «Conectividad»: iPhone 14 Pro, 14 Pro Max, 14, 14 Plus … iPhone 7 => «Lightning / Compatible con USB 2»"
+  },
+  {
+   "id": "Q3_cable_usbc_compat",
+   "hecho_es": "El cable de carga USB-C de 60 W (1 m) MW493ZM/A es compatible con iPhone 15 y posteriores; no lista ningún iPhone 14 o anterior.",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "Compatibilidad · Modelos de iPhone: iPhone Duo | iPhone 18 Pro | iPhone 18 Pro Max | iPhone 17 Pro | iPhone 17 Pro Max | iPhone Air | iPhone 17 | iPhone 17e | iPhone 16 Pro | iPhone 16 Pro Max | iPhone 16 | iPhone 16 Plus | iPhone 16e | iPhone 15 Pro | iPhone 15 Pro Max | iPhone 15 | iPhone 15 Plus"
+  },
+  {
+   "id": "Q4_cable_lightning_compat",
+   "hecho_es": "El cable de USB-C a conector Lightning (1 m) MUQ93ZM/A es compatible del iPhone 5 al iPhone 14 Pro Max (con SE); no lista ningún iPhone 15 o posterior.",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "Compatibilidad · Modelos de iPhone: iPhone 14 Pro | iPhone 14 Pro Max | iPhone 14 | iPhone 14 Plus | iPhone 13 Pro | iPhone 13 Pro Max | iPhone 13 mini | iPhone 13 | iPhone SE (3.ª generación) | iPhone 12 Pro | iPhone 12 Pro Max | iPhone 12 mini | iPhone 12 | iPhone 11 Pro | iPhone 11 Pro Max | iPhone 11 | iPhone SE (2.ª generación) | iPhone XS | iPhone XS Max | iPhone XR | iPhone X | iPhone 8 | iPhone 8 Plus | iPhone 7 | iPhone 7 Plus | iPhone 6s | iPhone 6s Plus | iPhone 6 | iPhone 6 Plus | iPhone SE (1.ª generación) | iPhone 5s | iPhone 5c | iPhone 5"
+  },
+  {
+   "id": "Q5_adaptador_compat",
+   "hecho_es": "El adaptador de corriente USB-C de 20 W MD3J4ZM/A es compatible del iPhone 8 al último modelo: vale para los dos cables.",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "Compatibilidad · Modelos de iPhone: iPhone Duo | iPhone 18 Pro | iPhone 18 Pro Max | iPhone 17 Pro | iPhone 17 Pro Max | iPhone Air | iPhone 17 | iPhone 17e | iPhone 16 Pro | iPhone 16 Pro Max | iPhone 16 | iPhone 16 Plus | iPhone 16e | iPhone 15 Pro | iPhone 15 Pro Max | iPhone 15 | iPhone 15 Plus | iPhone 14 Pro | iPhone 14 Pro Max | iPhone 14 | iPhone 14 Plus | iPhone 13 Pro | iPhone 13 Pro Max | iPhone 13 mini | iPhone 13 | iPhone SE (3.ª generación) | iPhone 12 Pro | iPhone 12 Pro Max | iPhone 12 mini | iPhone 12 | iPhone 11 Pro | iPhone 11 Pro Max | iPhone 11 | iPhone SE (2.ª generación) | iPhone XS | iPhone XS Max | iPhone XR | iPhone X | iPhone 8 | iPhone 8 Plus"
+  },
+  {
+   "id": "Q6_lightning_con_adaptador_20w",
+   "hecho_es": "Apple dice que el cable USB-C a Lightning se puede usar con su adaptador USB-C de 20 W.",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "También puedes usar este cable con el adaptador de corriente USB-C de 18, 20, 29, 30, 61, 87 o 96 W de Apple para cargar tu dispositivo iOS."
+  },
+  {
+   "id": "Q7_usbc_con_adaptador",
+   "hecho_es": "Apple dice que el cable USB-C de 60 W se usa con un adaptador de corriente USB-C compatible.",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "Usa el cable de carga USB‑C con un adaptador de corriente USB‑C compatible para cargar tus dispositivos a toda velocidad desde una toma de corriente."
+  },
+  {
+   "id": "Q8_precios_apple",
+   "hecho_es": "Precio en apple.com/es el 25/12/2026: adaptador 19,00 €, cable USB-C 19,00 €, cable Lightning 19,00 € (adaptador + cable = 38,00 €).",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w ; https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro ; https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "MD3J4ZM/A \"currentPrice\":{\"amount\":\"19,00 €\"} · MW493ZM/A \"currentPrice\":{\"amount\":\"19,00 €\"} · MUQ93ZM/A \"currentPrice\":{\"amount\":\"19,00 €\"}"
+  },
+  {
+   "id": "Q9_apoyo_soporte_usbc",
+   "hecho_es": "(Apoyo, soporte de Apple España) El iPhone 15 y modelos posteriores tienen un conector USB-C.",
+   "url": "https://support.apple.com/es-es/105099",
+   "cita": "El iPhone 15 y modelos posteriores tienen un conector USB-C que te permite cargar y conectarte a una variedad de dispositivos"
+  }
+ ],
+ "descartado": [
+  "«iPhone 14 o anterior» sin más: el adaptador de 20 W solo lista desde el iPhone 8. Se dice «del iPhone 8 al 14».",
+  "Velocidad de carga («50 % en 30/35 minutos»): no se usa (depende del modelo; ya se quitó de la web).",
+  "Cualquier frase de seguridad u originales: este vídeo no la necesita."
+ ],
+ "revision_independiente": {
+  "fecha": "2026-12-25",
+  "metodo": "curl con su user agent por defecto; las cuatro páginas (tres fichas y comparar) responden 200",
+  "resultado": "Mismas listas de compatibilidad en MD3J4ZM/A, MW493ZM/A y MUQ93ZM/A, mismas dos citas (Q6 y Q7), «19,00 €» en las tres y los 42 modelos de la fila «Conectividad» iguales a Q1/Q2. Nada que corregir."
+ }
+}
