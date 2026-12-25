@@ -9,121 +9,10 @@
  */
 {
   "sections": {
-    "it_historias_hS7vQ2": {
-      "type": "it-historias",
-      "name": "Portada en historias",
-      "blocks": {
-        "h18pmaz": {
-          "type": "producto",
-          "settings": {
-            "product": "iphone-18-pro-max",
-            "variant_id": "59297102692677",
-            "title": "iPhone 18 Pro Max",
-            "specs": "256 GB · Azul glacial · Nuevo, precintado",
-            "tag": "Precintado · 3 años de garantía",
-            "tone": "verde",
-            "image": "shopify://shop_images/itoro-18-pro-max-256-azul-frontal.jpg",
-            "encuadre": "centro",
-            "image2_alt": "",
-            "cta": "Comprar"
-          }
-        },
-        "hvideo": {
-          "type": "video",
-          "settings": {
-            "video": "shopify://files/videos/itoro-cliente-unboxing-2.mp4",
-            "max_s": 7,
-            "chip": "Vídeo real de un cliente",
-            "title": "Así llega a casa",
-            "text": "Precintado, con factura y con la tarjeta ITORO dentro.",
-            "btn": "Ver iPhones precintados",
-            "url": "/collections/iphones-nuevos-sellados"
-          }
-        },
-        "h17sm512": {
-          "type": "producto",
-          "settings": {
-            "product": "iphone-17-segunda-mano",
-            "variant_id": "58311080280389",
-            "title": "iPhone 17 · 512 GB",
-            "specs": "Negro · Original, revisado y con 1 año de garantía",
-            "tag": "Segunda mano · batería 92 %",
-            "tone": "azul",
-            "image": "shopify://shop_images/itoro-17-sm-512-negro-trasera-cuadrada.jpg",
-            "encuadre": "arriba",
-            "image2": "shopify://shop_images/itoro-17-sm-512-negro-bateria.jpg",
-            "image2_alt": "Salud de la batería de esta unidad: 92 %",
-            "cta": "Ver esta unidad"
-          }
-        },
-        "hopiniones": {
-          "type": "opiniones",
-          "settings": {
-            "chip": "Wallapop: reseñas de compras reales",
-            "btn": "Compruébalo en Wallapop"
-          }
-        },
-        "h17pmsm": {
-          "type": "producto",
-          "settings": {
-            "product": "iphone-17-pro-max-segunda-mano",
-            "variant_id": "60854678585669",
-            "title": "iPhone 17 Pro Max",
-            "specs": "256 GB · Azul Profundo · Original, revisado",
-            "tag": "Segunda mano · batería 93 %",
-            "tone": "azul",
-            "image": "shopify://shop_images/itoro-17-pro-max-sm-azul-trasera.jpg",
-            "encuadre": "centro",
-            "image2": "shopify://shop_images/itoro-17-pro-max-sm-azul-bateria.jpg",
-            "image2_alt": "Salud de la batería de esta unidad: 93 %",
-            "cta": "Ver esta unidad"
-          }
-        },
-        "hcompra": {
-          "type": "compra",
-          "settings": {
-            "l1": "<strong>Paga como quieras:</strong> tarjeta, Apple Pay, Bizum o Klarna a plazos.",
-            "l2": "<strong>Te compramos tu iPhone usado,</strong> con recogida gratis en casa.",
-            "l3": "<strong>Garantía:</strong> 3 años en precintados y 1 año en segunda mano.",
-            "l4": "<strong>Envío gratis en 24–48 h</strong> a península y Baleares, con seguimiento.",
-            "btn": "¿Dudas? Escríbenos por WhatsApp",
-            "wa_text": "Hola, vengo de la web y tengo una duda"
-          }
-        }
-      },
-      "block_order": [
-        "h18pmaz",
-        "hvideo",
-        "h17sm512",
-        "hopiniones",
-        "h17pmsm",
-        "hcompra"
-      ],
-      "settings": {
-        "heading": "iPhone originales, precintados o de segunda mano",
-        "sub": "Unidades reales que ves en foto y vídeo antes de comprar, con garantía y envío en 24–48 horas.",
-        "perfil": "Perfil Top",
-        "chip3": "Hasta 3 años de garantía",
-        "chip4": "Klarna y Bizum",
-        "cta1": "Ver iPhones",
-        "cta1_url": "/collections/todos-los-iphones",
-        "cta2": "Hablar por WhatsApp",
-        "verif": "En Wallapop solo nos puede valorar quien ha cerrado una compraventa con nosotros.",
-        "who": "Fotos y clientes reales",
-        "duracion": 6,
-        "q1": "Precintados",
-        "q1_url": "/collections/iphones-nuevos-sellados",
-        "q2": "Segunda mano",
-        "q2_url": "/collections/iphones-segunda-mano-1",
-        "q3": "Cargadores",
-        "q3_url": "/collections/cargadores-y-cables"
-      }
-    },
     "it_slider_kXp2Mw": {
       "type": "it-slider-valor",
       "name": "Barra de mensajes",
-      "settings": {},
-      "disabled": true
+      "settings": {}
     },
     "it_hero_aX9kQm": {
       "type": "it-hero-premium",
@@ -141,8 +30,7 @@
         "cta2_url": "/products/iphone-18-pro",
         "show_stock": false,
         "stock_text": ""
-      },
-      "disabled": true
+      }
     },
     "it_trust_strip_jK3mXw": {
       "type": "itoro-trust-strip",
@@ -399,6 +287,21 @@
             "ref_label": "en Plata y Burdeos"
           }
         },
+        "b18ppaz": {
+          "type": "iphone",
+          "settings": {
+            "product": "iphone-18-pro",
+            "variant_id": "59297114652997",
+            "title": "iPhone 18 Pro",
+            "specs": "256 GB · Azul glacial · Nuevo, precintado",
+            "badge": "Precintado",
+            "tone": "oro",
+            "image": "shopify://shop_images/itoro-18-pro-256-azul-glacial-frontal.jpg",
+            "image2": "shopify://shop_images/itoro-18-pro-256-azul-glacial-angulo.jpg",
+            "ref_price": "1349",
+            "ref_label": "en otros colores"
+          }
+        },
         "b17pmsm": {
           "type": "iphone",
           "settings": {
@@ -463,6 +366,7 @@
       "block_order": [
         "b18pmaz",
         "b18pmne",
+        "b18ppaz",
         "b17pmsm",
         "b17sm512ne",
         "b17ppl",
@@ -570,7 +474,6 @@
     }
   },
   "order": [
-    "it_historias_hS7vQ2",
     "it_slider_kXp2Mw",
     "it_hero_aX9kQm",
     "it_carrusel_Rk4mZ8",
