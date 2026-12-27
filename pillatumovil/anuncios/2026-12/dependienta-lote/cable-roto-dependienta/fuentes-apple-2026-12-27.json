@@ -1,0 +1,147 @@
+{
+ "fecha_comprobacion": "2026-12-27",
+ "fecha_es": "27/12/2026",
+ "comprobado_utc": "2026-12-26T23:18Z (fichas de producto) y 2026-12-26T23:38Z (página de seguridad); en hora peninsular ya era 27/12/2026",
+ "metodo": "curl con su agente por defecto. Precios con la orden apple de tools/montaje_dependienta_lote.py; nombres y frase de seguridad leídos en las mismas páginas. Copias en la carpeta de trabajo de la sesión (lote_dependienta/cable-roto-dependienta/descargas/), no en el repositorio. La página de seguridad respondió 429 (demasiadas peticiones) cuatro veces entre las 23:18 y las 23:35 UTC; se esperó, sin cambiar la petición, y a las 23:38 UTC respondió 200.",
+ "precio_total": "38,00",
+ "apple_linea": "En Apple, adaptador + cable: 38,00 € (precio del 27/12/2026)",
+ "hechos": [
+  {
+   "id": "S1_cable_deshilachado",
+   "hecho_es": "Apple dice que hay que dejar de usar el adaptador de corriente y todos los cables si el cable de carga está deshilachado o presenta algún otro desperfecto. Base de la voz «Según Apple, si está deshilachado, deje de usarlo.» y del texto de Meta.",
+   "url": "https://support.apple.com/es-es/guide/iphone/iph301fc905/ios",
+   "pagina": "Manual de uso del iPhone · Información de seguridad importante para el iPhone",
+   "http": 200,
+   "sha256_html": "44f953531e03776ddf0f7e6cdedd4def495b1f3fdb58bdf3a39f4831cc539f78",
+   "cita": "Deja de usar el adaptador de corriente y todos los cables en cualquiera de los siguientes casos: [...] El cable de carga está deshilachado o presenta algún otro desperfecto.",
+   "uso": "Condicional («si…»), atribuido a Apple y sin miedo añadido: no se habla de incendios, calor, lesiones ni daños, aunque la página los menciona en el párrafo de antes.",
+   "citas_literales": [
+    "Deja de usar el adaptador de corriente y todos los cables en cualquiera de los siguientes casos:",
+    "El cable de carga está deshilachado o presenta algún otro desperfecto."
+   ],
+   "nota_cita": "«[...]» quita el primer punto de la lista («El enchufe o las clavijas del adaptador de corriente están dañados.»). Las dos frases de citas_literales están tal cual en el HTML, en ese orden y en la misma lista. La página es del «Manual de uso del iPhone» (así la nombra su propio código).",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-27T00:08Z",
+    "sha256_html": "44f953531e03776ddf0f7e6cdedd4def495b1f3fdb58bdf3a39f4831cc539f78",
+    "resultado": "las dos frases, encontradas tal cual; mismo HTML que el de las 23:38 UTC. Antes respondió 429 a las 23:51, 23:53 y 23:59 UTC; se esperó sin cambiar la petición."
+   }
+  },
+  {
+   "id": "N1_adaptador_20w",
+   "hecho_es": "Nombre del adaptador en Apple: «Adaptador de corriente USB-C de 20 W» (base de «Adaptador 20 W» en pantalla).",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "http": 200,
+   "sha256_html": "75b41592db1557edba75b0b3d36e446a922371eeb6477375851f4133ac888f29",
+   "cita": "<h1 data-autom=\"productTitle\" class=\"rf-pdp-title\">Adaptador de corriente USB-C de 20 W</h1>",
+   "texto_visible": "Adaptador de corriente USB-C de 20 W",
+   "nota_cita": "Copiada byte a byte del HTML: entre las cifras y sus unidades Apple pone espacios de no separación (U+00A0), no espacios normales.",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "sha256_html": "f22b5768aad2d451a936c1d0b124ff86a8554ebd607004456f768240c5ad8ef1",
+    "resultado": "encontrada tal cual"
+   }
+  },
+  {
+   "id": "N2_cable_usbc_1m",
+   "hecho_es": "Nombre del cable USB-C en Apple: «Cable de carga USB-C de 60 W (1 metro)» (base de «cable 1 m» en pantalla).",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "http": 200,
+   "sha256_html": "b6ab9be0f666209150c6ae927256dc22420aaa970a8f7c83e512117f69fc7987",
+   "cita": "<h1 data-autom=\"productTitle\" class=\"rf-pdp-title\">Cable de carga USB-C de 60 W (1 metro)</h1>",
+   "texto_visible": "Cable de carga USB-C de 60 W (1 metro)",
+   "nota_cita": "Copiada byte a byte del HTML: entre las cifras y sus unidades Apple pone espacios de no separación (U+00A0), no espacios normales.",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "sha256_html": "d1e811a8283ef724df045ccce1e7cc1ac859f47bb41c0f5cd9628b3265752345",
+    "resultado": "encontrada tal cual"
+   }
+  },
+  {
+   "id": "N3_cable_lightning_1m",
+   "hecho_es": "Nombre del cable Lightning en Apple: «Cable de USB-C a conector Lightning (1 m)» (solo en el texto de Meta: «Elija cable USB-C o Lightning»).",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "http": 200,
+   "sha256_html": "f788ef73d819d1152a11261cc99f17a364a6bd4bd6f3e028fffd950a1fa811c6",
+   "cita": "<h1 data-autom=\"productTitle\" class=\"rf-pdp-title\">Cable de USB-C a conector Lightning (1 m)</h1>",
+   "texto_visible": "Cable de USB-C a conector Lightning (1 m)",
+   "nota_cita": "Copiada byte a byte del HTML: entre las cifras y sus unidades Apple pone espacios de no separación (U+00A0), no espacios normales.",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "sha256_html": "de161653666fee34af57f881a4401fb92e5a94a07c0a56defd62f34683b0f4ca",
+    "resultado": "encontrada tal cual"
+   }
+  },
+  {
+   "id": "precio_adaptador",
+   "hecho_es": "Adaptador de corriente USB-C de 20 W (MD3J4ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "\"partNumber\":\"MD3J4ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "resultado": "los dos trozos de la cita, encontrados tal cual; taxInclusivePrice 19.00 en el bloque de esa referencia; precio visible «19,00 €»"
+   }
+  },
+  {
+   "id": "precio_cable_usbc",
+   "hecho_es": "Cable de carga USB-C de 60 W (1 metro) (MW493ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "\"partNumber\":\"MW493ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "resultado": "los dos trozos de la cita, encontrados tal cual; taxInclusivePrice 19.00 en el bloque de esa referencia; precio visible «19,00 €»"
+   }
+  },
+  {
+   "id": "precio_cable_lightning",
+   "hecho_es": "Cable de USB-C a conector Lightning (1 m) (MUQ93ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "\"partNumber\":\"MUQ93ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00",
+   "revision_27_12": {
+    "http": 200,
+    "utc": "2026-12-26T23:51Z",
+    "resultado": "los dos trozos de la cita, encontrados tal cual; taxInclusivePrice 19.00 en el bloque de esa referencia; precio visible «19,00 €»"
+   }
+  },
+  {
+   "id": "precio_adaptador_mas_cable",
+   "hecho_es": "Adaptador de 20 W + cable de 1 m en Apple: 38,00 € (los dos cables cuestan lo mismo)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "calculo": "19,00 € (MD3J4ZM/A) + 19,00 € (MW493ZM/A o MUQ93ZM/A) = 38,00 €. Es una suma, no una cita: ninguna página de Apple da este total."
+  },
+  {
+   "id": "V1_adaptador_sin_cable",
+   "hecho_es": "En Apple el adaptador de 20 W se vende sin cable (texto de Meta: «se venden por separado»)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "El cable de carga se vende por separado.",
+   "comprobado": "27/12/2026, 01:15 hora peninsular, curl con su agente por defecto (revisión del lote)"
+  },
+  {
+   "id": "V2_cable_sin_adaptador",
+   "hecho_es": "En Apple el cable USB-C se vende sin adaptador (texto de Meta: «se venden por separado»)",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "Los adaptadores de corriente USB-C se venden por separado.",
+   "comprobado": "27/12/2026, 01:15 hora peninsular, curl con su agente por defecto (revisión del lote)"
+  }
+ ],
+ "descartado": [
+  "Incendios, calor, lesiones o calambres: la página de seguridad habla de «lesiones o daños por calor» en otro párrafo, pero no se usa (sin meter miedo).",
+  "Que el cable roto sea falso, genérico o de otra marca: no se dice. Solo que está roto y que Apple aconseja dejar de usarlo.",
+  "«Pelado» y «roto junto al conector» (texto de Meta) describen lo que se ve en el vídeo, no son afirmaciones de Apple; la cita de Apple va entre comillas y literal.",
+  "Qué cable sirve para cada iPhone y qué trae la caja del iPhone: este vídeo no lo dice (está en el guion de «¿Qué cable necesita?» y en receta/fuentes-apple-2026-12-26.json)."
+ ],
+ "datos_de_la_tienda": "No salen de Apple: 1 pack 19,99 €; 2 packs 33,99 €; 3 packs 45,99 € (15,33 € cada uno); envío gratis; adaptador y cable originales de Apple, nuevos y en su caja precintada; USB-C y Lightning combinables con la opción «1 pack»; 1 cable de regalo por pedido con 2 o 3 packs hasta el 06/01/2027 a las 23:59 (hora peninsular).",
+ "uso": "Comparación en pantalla y en el texto de Meta, solo en la versión con regalo: «En Apple, adaptador + cable: 38,00 € (precio del 27/12/2026)», sin tachar ni en rojo. La herramienta no monta con un precio de más de 7 días: el día de publicar se vuelve a sacar con la orden apple y se cambia la fecha.",
+ "revision": {
+  "quien": "revisión independiente de otro agente",
+  "fichas_utc": "2026-12-26T23:51Z (00:51 del 27/12 en hora peninsular), curl con su agente por defecto, HTTP 200 las tres",
+  "cambios": "N1-N3: citas copiadas byte a byte (llevaban espacios normales donde Apple pone U+00A0); precio_adaptador_mas_cable: «cita» pasa a «calculo».",
+  "seguridad_utc": "2026-12-27T00:08Z (01:08 del 27/12 en hora peninsular), curl con su agente por defecto, HTTP 200 tras tres 429",
+  "lote_27_12": "Revisión del lote de dependienta (27/12/2026, 01:15 hora peninsular): el texto de Meta dice «(… se venden por separado)» y esa frase no tenía cita aquí. Añadidas V1 y V2, leídas en las fichas bajadas ese momento con curl normal (copias fuera del repositorio, lote_dependienta/plan/que-cable/descargas/). Precios iguales: 19,00 € cada pieza."
+ }
+}

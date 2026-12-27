@@ -1,0 +1,108 @@
+{
+ "fecha_comprobacion": "2026-12-27",
+ "fecha_es": "27/12/2026",
+ "hora": "27/12/2026, 00:20 hora peninsular (26/12/2026, 23:20 UTC)",
+ "reverificado": "27/12/2026, 00:41 hora peninsular (26/12/2026, 23:41 UTC), revisión independiente: las cuatro URL vueltas a bajar con curl normal (agente por defecto). Precios iguales (\"taxInclusivePrice\":19.00 en las tres fichas) y todas las citas salen tal cual en el texto visible. En los títulos (h1) Apple separa cifra y unidad con espacio duro (U+00A0), aquí escrito como espacio normal; en «USB‑C» de la caja del cable usa el guion no separable U+2011, que se conserva en la cita.",
+ "metodo": "curl con su agente por defecto, sin cabeceras añadidas. Precios: tools/montaje_dependienta_lote.py apple. Títulos, «Contenido de la caja», «se vende(n) por separado» y soporte 120548: curl de las mismas páginas y lectura del texto visible (páginas guardadas fuera del repositorio, en la carpeta de trabajo de la sesión).",
+ "precio_total": "38,00",
+ "apple_linea": "En Apple, adaptador + cable: 38,00 € (precio del 27/12/2026)",
+ "uso": "Ficha del montaje (montaje.json, \"fuentes\" y \"apple\") y textos de Meta del guion «Así le preparamos su pedido». La comparación con Apple solo va en el final «regalo», sin tachar y con su fecha. Hay que volver a pasar la orden «apple» el día del montaje: la herramienta no monta el final «regalo» con un precio de hace más de 7 días.",
+ "hechos": [
+  {
+   "id": "precio_adaptador",
+   "hecho_es": "Adaptador de corriente USB-C de 20 W (MD3J4ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "\"partNumber\":\"MD3J4ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_cable_usbc",
+   "hecho_es": "Cable de carga USB-C de 60 W (1 metro) (MW493ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "\"partNumber\":\"MW493ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_cable_lightning",
+   "hecho_es": "Cable de USB-C a conector Lightning (1 m) (MUQ93ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "\"partNumber\":\"MUQ93ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_adaptador_mas_cable",
+   "hecho_es": "Adaptador de 20 W + cable de 1 m en Apple: 38,00 € (los dos cables cuestan lo mismo)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "suma de las tres fichas de arriba"
+  },
+  {
+   "id": "nombre_adaptador_20w",
+   "hecho_es": "El adaptador del pack es el «Adaptador de corriente USB-C de 20 W» de Apple (MD3J4ZM/A): de ahí «Adaptador 20 W».",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "Título de la ficha (h1): «Adaptador de corriente USB-C de 20 W» · «Contenido de la caja» → «Adaptador de corriente USB-C de 20 W de Apple»"
+  },
+  {
+   "id": "nombre_cable_usbc_1m",
+   "hecho_es": "El cable USB-C del pack es el «Cable de carga USB-C de 60 W (1 metro)» (MW493ZM/A): de ahí «cable 1 m».",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "Título de la ficha (h1): «Cable de carga USB-C de 60 W (1 metro)» · «Contenido de la caja» → «Cable de carga USB‑C de 60 W de Apple (1 m)»"
+  },
+  {
+   "id": "nombre_cable_lightning_1m",
+   "hecho_es": "El cable Lightning de los packs Lightning es el «Cable de USB-C a conector Lightning (1 m)» (MUQ93ZM/A). No sale en este vídeo; solo en la tarjeta final genérica «cable 1 m».",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "Título de la ficha (h1): «Cable de USB-C a conector Lightning (1 m)»"
+  },
+  {
+   "id": "adaptador_sin_cable_en_apple",
+   "hecho_es": "En Apple, el adaptador de 20 W se vende sin cable (texto de Meta: «En Apple se venden por separado»).",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "El cable de carga se vende por separado."
+  },
+  {
+   "id": "cable_sin_adaptador_en_apple",
+   "hecho_es": "En Apple, el cable USB-C se vende sin adaptador.",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "Los adaptadores de corriente USB-C se venden por separado."
+  },
+  {
+   "id": "iphone_sin_adaptador_en_la_caja",
+   "hecho_es": "Los iPhone ya no traen adaptador de corriente en la caja (texto de Meta, línea opcional).",
+   "url": "https://support.apple.com/es-es/120548",
+   "cita": "En un esfuerzo por cumplir nuestros objetivos medioambientales, los iPhone ya no incluyen un adaptador de corriente en la caja."
+  }
+ ],
+ "evidencia_tienda": [
+  {
+   "id": "precintados",
+   "hecho_es": "Las cajas que vende la tienda van cerradas y precintadas (la voz dice «precintados»). No es un dato de Apple: sale de las fotos reales del dueño y del texto publicado de la web.",
+   "pruebas": [
+    "fotos/reales/cajas-traseras-1.jpg y fotos/reales/cajas-traseras-2.jpg: en la trasera de la caja del adaptador y de la del cable USB-C, la tira de apertura con la flecha verde está entera, sin tirar (recorte en referencias/prueba-precinto-traseras.jpg).",
+    "fotos/reales/cajas-frente-usb-c.jpg y cajas-frente-lightning.jpg: cajas cerradas, sin abrir.",
+    "theme/sections/ps-ficha.liquid, línea 567 (texto que sale en la ficha de los packs): «Cada uno en su caja original de Apple, precintada.»",
+    "theme/templates/index.json, capítulo «Llega precintado»: «Le llega en su caja original, sin abrir. La abre usted.»"
+   ],
+   "ojo": "El dueño confirma que todas las cajas salen así (sin abrir y con la tira entera). Si alguna vez no, fuera la palabra."
+  },
+  {
+   "id": "envio_gratis",
+   "hecho_es": "El envío es gratis.",
+   "pruebas": [
+    "theme/config/settings_data.json, línea 209: \"ps_texto_envio\": \"Envío gratis\"",
+    "Condiciones de la tienda del encargo (26/12/2026): envío gratis."
+   ],
+   "ojo": "Ningún plazo de entrega: ni en la voz, ni en pantalla, ni en el texto de Meta."
+  },
+  {
+   "id": "originales_de_apple",
+   "hecho_es": "Adaptador y cable originales de Apple, nuevos (lo que vende la tienda).",
+   "pruebas": [
+    "PRODUCT.md, línea 24: «cargadores y cables originales de Apple, nuevos y precintados»",
+    "theme/sections/ps-ficha.liquid, línea 545: «Original de Apple, nuevo y precintado.»"
+   ],
+   "ojo": "Nunca «oficial», «distribuidor», «socio de Apple» ni nada que haga pensar que la tienda tiene relación con Apple."
+  }
+ ],
+ "descartado": [
+  "Cualquier plazo de entrega (24-48 h, «mañana», «llega en…»): prohibido.",
+  "Cómo se embala de verdad (papel kraft, caja de cartón): no está comprobado; el dueño confirma que se parece a lo que envía antes de publicar (si usa sobre acolchado, se cambia la escena). La voz no lo afirma: solo «Lo cerramos con cuidado».",
+  "Velocidad de carga, compatibilidades y seguridad: este vídeo no las necesita."
+ ]
+}

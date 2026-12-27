@@ -1,0 +1,38 @@
+{
+ "slug": "iphone-nuevo-sin-cargador",
+ "nota": "Ficha de tools/montaje_dependienta_lote.py para el vídeo «¿Estrena iPhone?» (guion.md, al lado). 27/12/2026. El clip todavía NO existe (no hay créditos): cuando salga de Higgsfield, pasarlo con --clip RUTA (los brutos no van al repositorio). Los tiempos de los subtítulos son los del guion: rehacerlos sobre la voz real (apartado 7, paso 7) y mover las y con «fotos --guias» si la cara o las cajas caen en otro sitio. Probada el 27/12 con un clip de sustitución: monta y pasa la comprobación en los dos finales. Revisada el 27/12 por otro agente: frase «Y con el de su iPhone, ya tiene dos cables» (antes «… ya tiene dos», que coincidía con el chip «2 packs»); vuelta a probar con fotos de los dos finales.",
+ "voz": "¿Estrena iPhone? En la caja trae cable, pero no cargador. Aquí lo tiene: cargador y cable, originales de Apple. Y con el de su iPhone, ya tiene dos cables. Nuevos y precintados. Toque «Comprar».",
+ "clip": null,
+ "clip_desde": 0.0,
+ "clip_hasta": 15.0,
+ "finales": ["regalo", "sinregalo"],
+ "fuentes": ["fuentes-apple-2026-12-27.json"],
+ "sello": {"x": 720, "y": 450},
+ "subtitulos": {"y": 850, "lineas": [
+   ["¿Estrena iPhone?", 0.00, 1.15],
+   ["En la caja trae cable,", 1.35, 2.70],
+   ["pero no cargador.", 2.70, 3.95],
+   ["Aquí lo tiene:", 4.15, 4.95],
+   ["cargador y cable,", 4.95, 6.05],
+   ["originales de Apple.", 6.05, 7.60],
+   ["Y con el de su iPhone,", 7.85, 9.20],
+   ["ya tiene dos cables.", 9.20, 10.50],
+   ["Nuevos y precintados.", 10.75, 12.10],
+   ["Toque «Comprar».", 12.25, 13.30, 1010]
+ ]},
+ "chips": [
+   {"chip": "pack", "desde": 0.0, "hasta": 13.75, "x": 100, "y": 296, "ancla": "izquierda", "fundido": 0},
+   {"chip": "originales", "desde": 0.0, "hasta": 13.75, "x": 980, "y": 296, "ancla": "derecha", "fundido": 0},
+   {"chip": "packs", "desde": 7.85, "hasta": 10.60, "x": 100, "y": 450, "ancla": "izquierda", "solo": "regalo"},
+   {"chip": "regalo", "desde": 10.60, "hasta": 12.20, "x": 100, "y": 450, "ancla": "izquierda", "solo": "regalo"},
+   {"chip": "packs", "desde": 7.85, "hasta": 12.20, "x": 100, "y": 450, "ancla": "izquierda", "solo": "sinregalo"}
+ ],
+ "rotulos": [
+   {"texto": "iPhone 15 o posterior", "sub": "pack USB-C", "desde": 4.15, "hasta": 7.60, "x": 100, "y": 450,
+    "ancla": "izquierda", "fuente": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro"}
+ ],
+ "tarjeta": {"desde": 13.5, "minimo": 1.5, "fundido": 0.25, "fondo": "clip"},
+ "apple": {"fuentes": "fuentes-apple-2026-12-27.json"},
+ "recorte_4x5": [[0.0, 220]],
+ "portada": 0.0
+}

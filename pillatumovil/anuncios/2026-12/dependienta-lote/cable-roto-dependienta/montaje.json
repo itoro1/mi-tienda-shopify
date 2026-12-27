@@ -1,0 +1,139 @@
+{
+ "slug": "cable-roto-dependienta",
+ "nota": "Ficha de montaje del vídeo con dependienta «¿Su cable está así?» (guion.md, junto a este archivo). Escrita el 26/12/2026. El clip todavía NO existe: se genera en Higgsfield cuando haya créditos (paso B del guion) y se pasa con --clip (los brutos no van al repositorio). Los tiempos de los subtítulos son los previstos en el guion: hay que medirlos sobre la voz real antes de montar (guion, apartado 7, paso 7). Las coordenadas suponen el encuadre del prompt (ojos a un tercio, barbilla hacia el 42 %, subtítulos justo debajo); se afinan con la orden fotos --guias. Probada el 26/12 con un clip sustituto hecho con planos del A1: las dos versiones pasan todas las comprobaciones de la herramienta. Revisada por otro agente el 27/12 (hora peninsular): clip_hasta 15.0 para que el vídeo dure 15 s aunque el clip traiga fotogramas de más; vuelta a montar con el sustituto.",
+ "voz": "¿Su cable está así? Según Apple, si está deshilachado, deje de usarlo. Cámbielo por adaptador y cable originales de Apple. Y ponga un pack en cada sitio: mesilla, trabajo y salón. Toque «Comprar».",
+ "clip": "",
+ "clip_desde": 0.0,
+ "clip_hasta": 15.0,
+ "finales": [
+  "regalo",
+  "sinregalo"
+ ],
+ "fuentes": [
+  "fuentes-apple-2026-12-27.json"
+ ],
+ "sello": {
+  "x": 720,
+  "y": 440
+ },
+ "subtitulos": {
+  "y": 830,
+  "lineas": [
+   [
+    "¿Su cable está así?",
+    0.0,
+    1.45
+   ],
+   [
+    "Según Apple,",
+    1.7,
+    2.4
+   ],
+   [
+    "si está deshilachado,",
+    2.4,
+    3.75
+   ],
+   [
+    "deje de usarlo.",
+    3.75,
+    4.85
+   ],
+   [
+    "Cámbielo por",
+    5.1,
+    5.85
+   ],
+   [
+    "adaptador y cable",
+    5.85,
+    6.95
+   ],
+   [
+    "originales de Apple.",
+    6.95,
+    8.35
+   ],
+   [
+    "Y ponga un pack",
+    8.6,
+    9.45
+   ],
+   [
+    "en cada sitio:",
+    9.45,
+    10.25
+   ],
+   [
+    "mesilla, trabajo",
+    10.25,
+    11.15
+   ],
+   [
+    "y salón.",
+    11.15,
+    11.9
+   ],
+   [
+    "Toque «Comprar».",
+    12.4,
+    13.3,
+    960
+   ]
+  ]
+ },
+ "chips": [
+  {
+   "chip": "originales",
+   "desde": 0.0,
+   "hasta": 13.75,
+   "x": 110,
+   "y": 300,
+   "ancla": "izquierda",
+   "fundido": 0.0
+  },
+  {
+   "chip": "pack",
+   "desde": 0.0,
+   "hasta": 13.75,
+   "x": 970,
+   "y": 300,
+   "ancla": "derecha",
+   "fundido": 0.0
+  },
+  {
+   "chip": "tres",
+   "desde": 8.6,
+   "hasta": 12.3,
+   "x": 980,
+   "y": 712,
+   "ancla": "derecha",
+   "solo": "regalo"
+  },
+  {
+   "chip": "tres",
+   "desde": 8.6,
+   "hasta": 12.3,
+   "x": 980,
+   "y": 548,
+   "ancla": "derecha",
+   "solo": "sinregalo"
+  }
+ ],
+ "tarjeta": {
+  "desde": 13.5,
+  "minimo": 1.5,
+  "fundido": 0.25,
+  "fondo": "clip"
+ },
+ "apple": {
+  "fuentes": "fuentes-apple-2026-12-27.json"
+ },
+ "recorte_4x5": [
+  [
+   0.0,
+   250
+  ]
+ ],
+ "portada": 0.0
+}

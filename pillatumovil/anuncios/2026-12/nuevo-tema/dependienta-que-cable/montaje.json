@@ -1,0 +1,45 @@
+{
+ "slug": "dependienta-que-cable",
+ "nota": "Ficha de tools/montaje_dependienta_lote.py para el vídeo «¿Qué cable necesita su iPhone?» (guion.md, al lado). Escrita el 27/12/2026 en la revisión del lote, SIN clip: los tiempos de los subtítulos son los del guion y hay que medirlos sobre la voz real antes de montar (guion, apartado 7, paso 7); las coordenadas suponen el encuadre del prompt y se afinan con «fotos --guias». Probada con un clip de sustitución (clip-seedance.mp4, no publicable): sin fallos en los dos finales. El clip generado no entra en el repositorio: va en brutos/ o se pasa con --clip. Salida en anuncios/2026-12/dependienta-lote/dependienta-que-cable/.",
+ "voz": "¿Qué cable necesita su iPhone? ¿iPhone quince o posterior? Este: USB-C. ¿Del iPhone ocho al catorce? Este: Lightning. El adaptador de veinte vatios sirve para los dos. ¿Necesita los dos? Elija un pack de cada. Toque «Comprar».",
+ "clip": "brutos/clip_principal_9x16.mp4",
+ "clip_desde": 0.0,
+ "clip_hasta": 15.0,
+ "finales": ["regalo", "sinregalo"],
+ "fuentes": ["fuentes-apple-2026-12-27.json"],
+ "sello": {"x": 720, "y": 440},
+ "subtitulos": {"y": 830, "lineas": [
+   ["¿Qué cable necesita", 0.05, 1.10],
+   ["su iPhone?", 1.10, 1.90],
+   ["¿iPhone 15", 2.05, 2.85],
+   ["o posterior?", 2.85, 3.60],
+   ["Este: USB-C.", 3.75, 4.70],
+   ["¿Del iPhone 8", 4.90, 5.75],
+   ["al 14?", 5.75, 6.35],
+   ["Este: Lightning.", 6.45, 7.30],
+   ["El adaptador de 20 W", 7.50, 8.85],
+   ["sirve para los dos.", 8.85, 10.05],
+   ["¿Necesita los dos?", 10.25, 11.30],
+   ["Elija un pack de cada.", 11.30, 12.60],
+   ["Toque «Comprar».", 12.80, 13.50]
+ ]},
+ "chips": [
+   {"chip": "pack", "desde": 0.0, "hasta": 13.75, "x": 100, "y": 296, "ancla": "izquierda", "fundido": 0},
+   {"chip": "originales", "desde": 0.0, "hasta": 13.75, "x": 980, "y": 296, "ancla": "derecha", "fundido": 0},
+   {"chip": "combinar", "desde": 10.25, "hasta": 12.70, "x": 100, "y": 450, "ancla": "izquierda"},
+   {"chip": "packs", "desde": 10.25, "hasta": 12.70, "x": 980, "y": 712, "ancla": "derecha", "solo": "regalo"},
+   {"chip": "packs", "desde": 10.25, "hasta": 12.70, "x": 980, "y": 548, "ancla": "derecha", "solo": "sinregalo"}
+ ],
+ "rotulos": [
+   {"texto": "iPhone 15 o posterior → USB-C", "sub": "también 16e, 17e, Air y Duo", "desde": 2.05, "hasta": 4.75,
+    "x": 100, "y": 450, "ancla": "izquierda", "fuente": "https://www.apple.com/es/iphone/compare/?modelList=iphone-15,iphone-14"},
+   {"texto": "Del iPhone 8 al 14 → Lightning", "sub": "también SE (2.ª y 3.ª gen.)", "desde": 4.90, "hasta": 7.35,
+    "x": 100, "y": 450, "ancla": "izquierda", "fuente": "https://www.apple.com/es/iphone/compare/?modelList=iphone-15,iphone-14"},
+   {"texto": "Adaptador USB-C de 20 W", "sub": "el mismo para los dos", "desde": 7.50, "hasta": 10.10,
+    "x": 100, "y": 450, "ancla": "izquierda", "fuente": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w"}
+ ],
+ "tarjeta": {"desde": 13.75, "minimo": 1.25, "fundido": 0.25, "fondo": "clip"},
+ "apple": {"fuentes": "fuentes-apple-2026-12-27.json"},
+ "recorte_4x5": [[0.0, 220]],
+ "portada": 0.0
+}

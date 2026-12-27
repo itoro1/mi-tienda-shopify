@@ -1,0 +1,35 @@
+{
+ "slug": "asi-llega-su-pedido",
+ "nota": "Ficha de tools/montaje_dependienta_lote.py para el vídeo «Así le preparamos su pedido» (guion.md, al lado). Escrita el 27/12/2026 SIN clip: los tiempos de los subtítulos son los previstos (revisados el 27/12 para que ninguna frase pase de unas 5,5 sílabas por segundo) y hay que medirlos sobre la voz real antes de montar (guion.md, apartado 7, paso 6). Probada con un clip de sustitución (clip-seedance.mp4): pasa la comprobación en los dos finales. El clip generado no entra en el repositorio: va en brutos/ o se pasa con --clip.",
+ "clip": "brutos/clip_principal_9x16.mp4",
+ "clip_desde": 0.0,
+ "clip_hasta": null,
+ "finales": ["regalo", "sinregalo"],
+ "fuentes": ["fuentes-apple-2026-12-27.json"],
+ "sello": {"x": 724, "y": 500},
+ "subtitulos": {"y": 820, "lineas": [
+   ["¿Le preocupa", 0.05, 0.80],
+   ["que no sea original?", 0.80, 2.10],
+   ["Mire cómo", 2.30, 3.05],
+   ["le preparamos", 3.05, 3.90],
+   ["su pedido.", 3.90, 4.70],
+   ["Adaptador y cable,", 4.90, 6.05],
+   ["originales de Apple,", 6.05, 7.45],
+   ["precintados.", 7.45, 8.45],
+   ["Lo cerramos", 8.70, 9.40],
+   ["con cuidado,", 9.40, 10.30],
+   ["y el envío", 10.55, 11.15],
+   ["es gratis.", 11.15, 11.95],
+   ["Toque «Comprar».", 12.30, 13.40, 900]
+ ]},
+ "chips": [
+   {"chip": "pack", "desde": 0.0, "hasta": 13.75, "x": 100, "y": 300, "ancla": "izquierda", "fundido": 0.0},
+   {"chip": "originales", "desde": 0.0, "hasta": 8.45, "x": 980, "y": 300, "ancla": "derecha", "fundido": 0.0},
+   {"chip": "packs", "desde": 8.45, "hasta": 13.75, "x": 980, "y": 300, "ancla": "derecha"}
+ ],
+ "rotulos": [],
+ "tarjeta": {"desde": 13.5, "minimo": 1.5, "fundido": 0.25, "fondo": "clip"},
+ "apple": {"fuentes": "fuentes-apple-2026-12-27.json"},
+ "recorte_4x5": [[0.0, 250]],
+ "portada": 6.6
+}

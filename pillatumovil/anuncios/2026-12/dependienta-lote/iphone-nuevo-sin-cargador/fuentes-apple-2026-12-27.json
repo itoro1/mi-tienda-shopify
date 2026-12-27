@@ -1,0 +1,129 @@
+{
+ "fecha_comprobacion": "2026-12-27",
+ "fecha_es": "27/12/2026",
+ "hora": "27/12/2026, 00:17-00:25 hora peninsular (26/12/2026, 23:17-23:25 UTC)",
+ "metodo": "curl con su agente por defecto, sin cabeceras añadidas. Precios: tools/montaje_dependienta_lote.py apple (taskset -c 2,3). Caja, conector y compatibilidad: páginas de apple.com/es y support.apple.com/es-es descargadas y leídas como texto. Todas respondieron 200.",
+ "precio_total": "38,00",
+ "apple_linea": "En Apple, adaptador + cable: 38,00 € (precio del 27/12/2026)",
+ "hechos": [
+  {
+   "id": "C0_sin_adaptador_en_la_caja",
+   "hecho_es": "Los iPhone ya no traen adaptador de corriente en la caja.",
+   "url": "https://support.apple.com/es-es/120548",
+   "http": 200,
+   "cita": "En un esfuerzo por cumplir nuestros objetivos medioambientales, los iPhone ya no incluyen un adaptador de corriente en la caja.",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.»"
+  },
+  {
+   "id": "C_iphone-18-pro_caja",
+   "hecho_es": "iPhone 18 Pro y 18 Pro Max: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-18-pro/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 27 | Cable de carga USB‑C (1 metro)   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "C_iphone-duo_caja",
+   "hecho_es": "iPhone Duo: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-duo/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 27 | Cable de carga USB‑C (1 metro)   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "C_iphone-air_caja",
+   "hecho_es": "iPhone Air: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-air/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 26 | Cable de carga USB‑C (1 m) | Documentación   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "C_iphone-17_caja",
+   "hecho_es": "iPhone 17: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-17/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 26 | Cable de carga USB‑C (1 m) | Documentación   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "C_iphone-17e_caja",
+   "hecho_es": "iPhone 17e: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-17e/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 26 | Cable de carga USB‑C (1 m) | Documentación   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "C_iphone-16_caja",
+   "hecho_es": "iPhone 16 y 16 Plus: en la caja vienen el iPhone y un cable de carga USB-C; no viene adaptador de corriente. Conector del iPhone: USB-C.",
+   "url": "https://www.apple.com/es/iphone-16/specs/",
+   "http": 200,
+   "cita": "Contenido de la caja | iPhone con iOS 26 | Cable de carga USB‑C (1 m) | Documentación   …   Conector USB‑C",
+   "uso": "Voz: «En la caja trae cable, pero no cargador.» y «Y con el de su iPhone, ya tiene dos cables.» (el segundo cable es el de la caja del iPhone; no se dice que sirva con el adaptador). Rótulo: «iPhone 15 o posterior / pack USB-C»."
+  },
+  {
+   "id": "L_gama_actual",
+   "hecho_es": "Los iPhone que Apple vende hoy en apple.com/es son estos seis (menú de modelos de las fichas técnicas): iPhone Duo, iPhone 18 Pro, iPhone Air, iPhone 17, iPhone 17e e iPhone 16. /es/iphone-17-pro/specs/ y /es/iphone-16e/specs/ ya redirigen a /es/iphone/.",
+   "url": "https://www.apple.com/es/iphone-18-pro/specs/",
+   "http": 200,
+   "cita": "Explorar | Comprar | iPhone Duo | iPhone 18 Pro | Este modelo | iPhone Air | iPhone 17 | iPhone 17e | iPhone 16 | Comparar",
+   "uso": "Para decir «un iPhone nuevo» sin nombrar modelos: los seis traen cable USB-C y ningún adaptador."
+  },
+  {
+   "id": "A_adaptador_compatible",
+   "hecho_es": "El adaptador de corriente USB-C de 20 W de Apple (MD3J4ZM/A) es compatible con todos los iPhone de la gama actual (de iPhone Duo e iPhone 18 Pro a iPhone 8 Plus en su lista) y se vende sin cable.",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "http": 200,
+   "cita": "El cable de carga se vende por separado. | Contenido de la caja | Adaptador de corriente USB-C de 20 W de Apple | Especificaciones | USB‑C | Compatibilidad | Modelos de iPhone | iPhone Duo | iPhone 18 Pro | iPhone 18 Pro Max | iPhone 17 Pro | iPhone 17 Pro Max | iPhone Air | iPhone 17 | iPhone 17e | iPhone 16 Pro | iPhone 16 Pro Max | iPhone 16 | iPhone 16 Plus | iPhone 16e | … | iPhone 8 | iPhone 8 Plus",
+   "uso": "Que el adaptador del pack sirve para el iPhone nuevo; chip «Adaptador 20 W + cable 1 m»."
+  },
+  {
+   "id": "U_cable_usb_c_iphone_15_o_posterior",
+   "hecho_es": "El cable de carga USB-C de 60 W (1 m) de Apple (MW493ZM/A) es para el iPhone 15 o posterior (su lista va de iPhone Duo a iPhone 15 Plus; ningún iPhone 14 o anterior) y se usa con un adaptador de corriente USB-C.",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "http": 200,
+   "cita": "Usa el cable de carga USB‑C con un adaptador de corriente USB‑C compatible para cargar tus dispositivos a toda velocidad desde una toma de corriente. … Modelos de iPhone | iPhone Duo | iPhone 18 Pro | iPhone 18 Pro Max | iPhone 17 Pro | iPhone 17 Pro Max | iPhone Air | iPhone 17 | iPhone 17e | iPhone 16 Pro | iPhone 16 Pro Max | iPhone 16 | iPhone 16 Plus | iPhone 16e | iPhone 15 Pro | iPhone 15 Pro Max | iPhone 15 | iPhone 15 Plus | Modelos de iPad",
+   "uso": "Rótulo «iPhone 15 o posterior / pack USB-C» (para que quien estrena iPhone elija el pack USB-C)."
+  },
+  {
+   "id": "precio_adaptador",
+   "hecho_es": "Adaptador de corriente USB-C de 20 W (MD3J4ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "cita": "\"partNumber\":\"MD3J4ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_cable_usbc",
+   "hecho_es": "Cable de carga USB-C de 60 W (1 metro) (MW493ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/mw493zm/a/cable-de-carga-usb-c-de-60-w-1-metro",
+   "cita": "\"partNumber\":\"MW493ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_cable_lightning",
+   "hecho_es": "Cable de USB-C a conector Lightning (1 m) (MUQ93ZM/A): 19,00 € (IVA incluido)",
+   "url": "https://www.apple.com/es/shop/product/muq93zm/a/cable-de-usb-c-a-conector-lightning-1-m",
+   "cita": "\"partNumber\":\"MUQ93ZM/A\",\"optionPartNumber\":null,\"options\":n … \"taxInclusivePrice\":19.00"
+  },
+  {
+   "id": "precio_adaptador_mas_cable",
+   "hecho_es": "Adaptador de 20 W + cable de 1 m en Apple: 38,00 € (los dos cables cuestan lo mismo)",
+   "url": "https://www.apple.com/es/shop/product/md3j4zm/a/adaptador-de-corriente-usb-c-de-20-w",
+   "calculo": "19,00 € (MD3J4ZM/A) + 19,00 € (MW493ZM/A o MUQ93ZM/A) = 38,00 €; no es una cita, es la suma de las tres fichas de arriba"
+  }
+ ],
+ "descartado": [
+  "Carga rápida («hasta el 50 % en unos 35 minutos», ficha del MD3J4ZM/A): depende del modelo y ya se quitó de la web; no sale.",
+  "Que el cable de la caja del iPhone sirve con el adaptador de 20 W: Apple no lo dice con esas palabras; no se afirma.",
+  "Cualquier comparación con el cable que trae el iPhone: no se dice nada de él salvo que viene en la caja.",
+  "Nombres de modelos en la voz: la voz dice solo «iPhone»; los modelos van aquí como prueba."
+ ],
+ "uso": "Ficha montaje.json: \"fuentes\" y \"apple\". «En Apple, adaptador + cable: 38,00 € (precio del 27/12/2026)» solo en el final «regalo», sin tachar. tools/montaje_dependienta_lote.py no monta el «regalo» con un precio de más de 7 días: si se monta después del 03/01/2027, repetir la orden apple en la subcarpeta precio-apple/ (no en esta carpeta: el mismo día pisaría este archivo), apuntar a ella solo \"apple\" de montaje.json y cambiar la fecha en el texto de Meta. Este archivo sigue siendo la fuente de lo de la caja y la compatibilidad.",
+ "revision": {
+  "fecha": "2026-12-27",
+  "hora": "27/12/2026, 00:40-00:50 hora peninsular (26/12/2026, 23:40-23:50 UTC)",
+  "quien": "revisión independiente (otro agente), sin fiarse de lo anterior",
+  "metodo": "curl con su agente por defecto, sin cabeceras añadidas; páginas leídas como texto y cada trozo de cada «cita» buscado literalmente, en orden.",
+  "resultado": "Las 13 citas aparecen tal cual en las páginas de hoy (200): support.apple.com/es-es/120548; fichas técnicas de iPhone Duo, 18 Pro, Air, 17, 17e y 16; fichas de tienda de MD3J4ZM/A, MW493ZM/A y MUQ93ZM/A con \"taxInclusivePrice\":19.00 cada una. /es/iphone-17-pro/specs/ y /es/iphone-16e/specs/ responden 301 a /es/iphone/. El precio de 38,00 € es una suma (campo calculo), no una cita.",
+  "cambios": "Usos de las fichas de iPhone ampliados a la frase nueva «Y con el de su iPhone, ya tiene dos cables.»; «cita» del total cambiada por «calculo»."
+ }
+}
