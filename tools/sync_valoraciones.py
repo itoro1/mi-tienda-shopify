@@ -75,7 +75,10 @@ def leer_wallapop():
     que carga la pestana de valoraciones."""
     from playwright.sync_api import sync_playwright
 
-    url = f"https://www.wallapop.com/user/{WP_PROFILE}"
+    # Desde finales de diciembre de 2026 las valoraciones ya no son una
+    # pestana del perfil sino su propia pagina (/reviews), que carga la API
+    # nada mas abrirse. Se entra directamente ahi.
+    url = f"https://www.wallapop.com/user/{WP_PROFILE}/reviews"
     capturado = {}
 
     def mirar(resp):
@@ -102,12 +105,14 @@ def leer_wallapop():
         pg.on("response", mirar)
         pg.goto(url, wait_until="domcontentloaded", timeout=90000)
         pg.wait_for_timeout(6000)
+        pulsada = "reviews" in capturado
         # Wallapop cambia el id de la pestana de vez en cuando (en octubre de
         # 2026 paso de #tab-reviews a #tabName-reviews). Se prueban varios.
-        pulsada = False
         for sel in ("#tabName-reviews", "#tab-reviews",
                     "[role=tab]:has-text('Valoraciones')",
                     "text=Valoraciones"):
+            if pulsada:
+                break
             try:
                 pg.locator(sel).first.click(timeout=8000, force=True)
                 log("  pestana de valoraciones:", sel)
@@ -115,7 +120,7 @@ def leer_wallapop():
                 break
             except Exception:
                 continue
-        if not pulsada:
+        if not pulsada and "reviews" not in capturado:
             log("  no se pudo pulsar la pestana de valoraciones")
         for _ in range(12):
             if "reviews" in capturado and "summary" in capturado:
@@ -225,7 +230,8 @@ def leer_google():
         raise RuntimeError("no encuentro el numero de resenas en la respuesta")
     total = int(texto.group(1) or texto.group(2))
 
-    pares = re.findall(r",(\d\.\d)," + str(total) + r"\]", cuerpo)
+    # Con un 5 redondo Google manda ",5,21]" sin decimal (desde el 28/12/2026).
+    pares = re.findall(r",(\d(?:\.\d+)?)," + str(total) + r"\]", cuerpo)
     if len(pares) != 1:
         raise RuntimeError(
             f"esperaba una sola nota junto al total {total} y encuentro "
