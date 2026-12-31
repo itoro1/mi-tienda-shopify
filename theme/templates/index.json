@@ -364,11 +364,11 @@
         }
       },
       "block_order": [
+        "b17sm512ne",
+        "b18ppaz",
         "b18pmaz",
         "b18pmne",
-        "b18ppaz",
         "b17pmsm",
-        "b17sm512ne",
         "b17ppl",
         "b18pp",
         "b18pb",
