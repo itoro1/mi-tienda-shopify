@@ -9,6 +9,10 @@
   - packs de 1, 2 o 3 como tarjetas con lo que sale cada uno (radios: funciona
     sin JavaScript), cantidad y «Añadir al carrito» (abre el carrito lateral
     con assets/ps-carrito.js; sin JavaScript va al carrito);
+  - con «2 packs» o «3 packs» marcado, «¿Qué cable lleva cada pack?»
+    (snippets/ps-mezcla) y «Cable de regalo» (snippets/ps-regalo). Se ven con
+    CSS (:has) solo si hay JavaScript; sin él se compra como siempre. Con
+    cables mezclados la cantidad queda en 1 (el descuento va una vez por pedido);
   - envío, devolución y garantía en una línea cada uno; ayuda por WhatsApp;
   - «¿Es para su iPhone?», «En la caja», detalles (la descripción de
     Shopify) y «Quizá también necesite»;
@@ -141,7 +145,7 @@
               {%- if n < 1 -%}{%- assign n = 1 -%}{%- endif -%}
               {%- assign unidad = x.price | times: 1.0 | divided_by: n | round -%}
               <label class="ps-fi__pack">
-                <input type="radio" name="id" value="{{ x.id }}"{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %} data-precio="{{ x.price | money_without_currency }}&nbsp;€">
+                <input type="radio" name="id" value="{{ x.id }}"{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %} data-precio="{{ x.price | money_without_currency }}&nbsp;€" data-n="{{ n }}">
                 <span class="ps-fi__pack-n">{{ x.title }}</span>
                 <span class="ps-fi__pack-p ps-num">{{ x.price | money_without_currency }}&nbsp;€</span>
                 <span class="ps-fi__pack-u">{% if x.available %}{% if n > 1 %}{{ unidad | money_without_currency }}&nbsp;€ cada uno{% else %}&nbsp;{% endif %}{% else %}Agotado{% endif %}</span>
@@ -149,7 +153,8 @@
               </label>
             {%- endfor -%}
           </fieldset>
-          {%- render 'ps-mezcla', producto: product -%}
+          {%- render 'ps-mezcla', producto: product, elegir: true -%}
+          {%- render 'ps-regalo', modo: 'elegir', producto: product -%}
           {%- render 'ps-regalo', modo: 'condiciones', producto: product -%}
         {%- else -%}
           <input type="hidden" name="id" value="{{ v.id }}">
@@ -392,6 +397,42 @@
           }
         });
       }
+      // «2 packs» o «3 packs»: qué cable lleva cada pack y el de regalo (los
+      // enseña el CSS). Lo que hay que añadir va en data-ps-items del
+      // formulario (lo manda assets/ps-carrito.js); vacío = el formulario tal
+      // cual. El regalo sigue al tipo de los packs hasta que el cliente lo elige.
+      var form = s.querySelector('.ps-fi__form'), regalo = s.querySelector('[data-ps-regalo-elige]');
+      if (form && (regalo || s.querySelector('[data-ps-cables]')) && window.fetch && window.CSS && CSS.supports && CSS.supports('selector(:has(a))')) {
+        var elegido = false, cant = form.querySelector('input[name="quantity"]');
+        var cables = function () {
+          var r = form.querySelector('input[name="id"]:checked'), n = r ? parseInt(r.getAttribute('data-n'), 10) || 1 : 1;
+          var op = n > 1 ? form.querySelector('[data-ps-cables="' + n + '"] input:checked') : null;
+          var items = op ? op.getAttribute('data-items') : '';
+          if (items) form.setAttribute('data-ps-items', items); else form.removeAttribute('data-ps-items');
+          // Mezclados: el descuento que los deja a 33,99 o 45,99 € vale una vez
+          // por pedido, así que la cantidad se queda en 1 (nota en ps-mezcla).
+          var mixto = !!op && op.getAttribute('data-cable') === 'mixto';
+          var nota = mixto ? op.closest('[data-ps-cables]').querySelector('.ps-fi__cab-nota') : null;
+          if (cant) {
+            if (mixto) cant.value = 1;
+            cant.readOnly = mixto;
+            if (nota) cant.setAttribute('aria-describedby', nota.id); else cant.removeAttribute('aria-describedby');
+          }
+          form.querySelectorAll('[data-ps-cant]').forEach(function (b) { b.disabled = mixto; });
+          if (!regalo) return;
+          regalo.disabled = n < 2 || document.documentElement.classList.contains('ps-regalo-fin');
+          if (elegido) return;
+          var t = op ? op.getAttribute('data-cable') : regalo.getAttribute('data-actual');
+          if (t === 'mixto') t = regalo.getAttribute('data-mixto');
+          var g = regalo.querySelector('input[data-tipo="' + t + '"]');
+          if (g) g.checked = true;
+        };
+        form.addEventListener('change', function (e) {
+          if (regalo && regalo.contains(e.target)) elegido = true;
+          cables();
+        });
+        cables();
+      }
       // Cantidad
       var q = s.querySelector('input[name="quantity"]');
       s.querySelectorAll('[data-ps-cant]').forEach(function (b) {
@@ -452,6 +493,25 @@
 .ps-fi__pack:has(input:focus-visible){outline:2px solid var(--ps-oro-tinta);outline-offset:3px}
 .ps-fi__pack:has(input:disabled){opacity:.5;cursor:not-allowed}
 .ps-fi__fila{display:flex;gap:10px}
+.ps-fi__cab{display:none;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;border:0;margin:0 0 16px;padding:0}
+.ps-fi__cab--regalo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ps-fi__cab-precio{display:none;margin:-6px 0 18px;font-size:15px;line-height:1.4;font-weight:700;text-wrap:pretty}
+.ps-fi__cab-op{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:9px 14px;background:var(--ps-piedra);cursor:pointer;line-height:1.3;transition:transform 120ms var(--ps-ease-out),background-color 160ms ease,color 160ms ease;-webkit-user-select:none;user-select:none}
+.ps-fi__cab-op input{position:absolute;opacity:0;width:1px;height:1px}
+.ps-fi__cab-op b{font-weight:700;overflow-wrap:anywhere}
+.ps-fi__cab-op small{font-size:var(--ps-t5);color:var(--ps-tinta-2)}
+.ps-fi__cab-op:active{transform:scale(.98)}
+.ps-fi__cab-op:has(input:checked){background:var(--ps-noche);color:var(--ps-marfil)}
+.ps-fi__cab-op:has(input:checked) small{color:var(--ps-oro-texto)}
+.ps-fi__cab-op:has(input:focus-visible){outline:2px solid var(--ps-oro-tinta);outline-offset:3px}
+.ps-fi__cab-nota{display:none;margin:2px 0 0;font-size:var(--ps-t5);line-height:1.4;color:var(--ps-tinta-2)}
+@supports selector(:has(a)){
+  .ps-fi__cab:has([data-cable="mixto"]:checked) .ps-fi__cab-nota{display:block}
+  .ps-js .ps-fi__form:has([name="id"][data-n="2"]:checked) .ps-fi__cab--2,
+  .ps-js .ps-fi__form:has([name="id"][data-n="3"]:checked) .ps-fi__cab--3,
+  .ps-js .ps-fi__form:has([name="id"][data-n="2"]:checked,[name="id"][data-n="3"]:checked) .ps-fi__cab--23{display:grid}
+  .ps-js .ps-fi__form:has([name="id"][data-n="2"]:checked,[name="id"][data-n="3"]:checked) .ps-fi__cab-precio{display:block}
+}
 .ps-fi__extra{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:14px 16px;background:var(--ps-piedra);border:2px solid transparent;cursor:pointer;font-size:var(--ps-t4);line-height:1.4;transition:border-color 160ms ease}
 .ps-fi__extra:has(input:checked){border-color:#c9a86a}
 .ps-fi__extra input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#0b0f1a}
@@ -461,6 +521,7 @@
 .ps-fi__cant input::-webkit-outer-spin-button,.ps-fi__cant input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .ps-fi__cant-b{width:48px;height:100%;border:0;background:transparent;font-size:22px;color:inherit;cursor:pointer;border-radius:999px;transition:transform 120ms var(--ps-ease-out)}
 .ps-fi__cant-b:active{transform:scale(.9)}
+.ps-fi__cant-b:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .ps-fi__btn{flex:1}
 .ps-fi__promesas{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;font-size:var(--ps-t4)}
 .ps-fi__promesas li{display:flex;gap:12px;align-items:flex-start}
@@ -506,6 +567,7 @@
 .ps-fi--movil .ps-fi__img{object-fit:contain;padding:6%}
 @media (hover:hover) and (pointer:fine){.ps-fi__op:hover span{background:#dcd8d0}.ps-fi__op input:checked + span{background:var(--ps-noche)}}
 @media (hover:hover) and (pointer:fine){.ps-fi__pack:hover{background:#dcd8d0}.ps-fi__pack:has(input:checked):hover{background:var(--ps-noche)}}
+@media (hover:hover) and (pointer:fine){.ps-fi__cab-op:hover{background:#dcd8d0}.ps-fi__cab-op:has(input:checked):hover{background:var(--ps-noche)}}
 @media (max-width:989px){
   .ps-fi{padding-top:0}
   .ps .ps-fi__h1{font-size:clamp(30px,6.4vw,40px)}
@@ -533,7 +595,7 @@
   .ps-fi__pack-p{font-size:17px}
   .ps-fi__modelos{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.ps-fi__barra{transition:none}}
+@media (prefers-reduced-motion:reduce){.ps-fi__barra{transition:none}.ps-fi__cab-op:active{transform:none}}
 {% endstylesheet %}
 
 {% schema %}

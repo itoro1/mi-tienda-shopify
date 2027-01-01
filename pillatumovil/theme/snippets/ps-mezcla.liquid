@@ -3,7 +3,7 @@
   (Los descuentos solo cuentan la opción «1 pack»: «2 packs» USB-C + «1 pack» Lightning
   cuesta 33,99 + 19,99 €. Por eso el texto dice cómo se combinan.)
 
-    {%- render 'ps-mezcla', producto: product -%}               ficha de un pack, bajo las opciones de 1, 2 o 3 packs
+    {%- render 'ps-mezcla', producto: product, elegir: true -%}  ficha de un pack, bajo las opciones de 1, 2 o 3 packs
     {%- render 'ps-mezcla', productos: collection.products -%}  colección con packs, bajo el título
 
   - Ajuste: Personalizar > Ajustes del tema > Pillatumovil > «Packs mezclados».
@@ -13,6 +13,20 @@
     apague también esto.
   - Los precios salen de las opciones «2 packs» y «3 packs» del pack (en la
     colección, del primer pack que haya). No depende del cable de regalo.
+  - Con elegir (ficha): «¿Qué cable lleva cada pack?» con «2 packs» o «3 packs»
+    marcado (2 × USB-C, 1 USB-C + 1 Lightning, 2 × Lightning…). Cada opción
+    lleva en data-items lo que hay que añadir («id:cantidad,…»):
+    · todos del pack de la ficha: vacío, el formulario tal cual (su «2 packs»
+      o «3 packs», como siempre);
+    · todos del otro pack: su «2 packs» o «3 packs»;
+    · mezclados: los «1 pack» de cada uno, que los descuentos de arriba dejan
+      al precio de 2 o 3 packs. Esos descuentos valen una vez por pedido, así
+      que con una mezcla marcada la cantidad se queda en 1 (lo dice la nota
+      «Con cables mezclados, la cantidad es 1.»).
+    El otro pack sale de la colección «packs» y solo se ofrece si cuesta lo
+    mismo. Se ve con CSS (:has, en sections/ps-ficha.liquid); el JavaScript de
+    la ficha pasa data-items al formulario y lo manda assets/ps-carrito.js.
+    Sin JavaScript no se ve: se compra como siempre, con el texto de «1 pack».
 {%- endcomment -%}
 {%- liquid
   assign pk = nil
@@ -42,12 +56,157 @@
       endfor
     endif
   endif
+
+  # Ficha: el otro pack (el del otro conector) y las variantes de los dos
+  assign hay_eleccion = false
+  if elegir and p2
+    assign l_aqui = false
+    if s contains 'LTN'
+      assign l_aqui = true
+    endif
+    assign otro = nil
+    for q in collections['packs'].products
+      assign qs = q.variants.first.sku | upcase
+      assign q_ltn = false
+      if qs contains 'LTN'
+        assign q_ltn = true
+      endif
+      if qs contains 'PACK-' and q_ltn != l_aqui
+        assign otro = q
+        break
+      endif
+    endfor
+    if otro
+      assign a1 = nil
+      assign a2 = nil
+      assign a3 = nil
+      assign o1 = nil
+      assign o2 = nil
+      assign o3 = nil
+      for x in pk.variants
+        assign n = x.title | split: ' ' | first | plus: 0
+        if n == 1
+          assign a1 = x
+        elsif n == 2
+          assign a2 = x
+        elsif n == 3
+          assign a3 = x
+        endif
+      endfor
+      for x in otro.variants
+        assign n = x.title | split: ' ' | first | plus: 0
+        if n == 1
+          assign o1 = x
+        elsif n == 2
+          assign o2 = x
+        elsif n == 3
+          assign o3 = x
+        endif
+      endfor
+      if l_aqui
+        assign pk_usbc = otro
+        assign pk_ltn = pk
+        assign u1 = o1
+        assign l1 = a1
+      else
+        assign pk_usbc = pk
+        assign pk_ltn = otro
+        assign u1 = a1
+        assign l1 = o1
+      endif
+      assign mezcla_ok = false
+      if u1 and l1 and u1.available and l1.available and u1.price == l1.price
+        assign mezcla_ok = true
+      endif
+      capture para_usbc
+        render 'ps-dato', p: pk_usbc, campo: 'para'
+      endcapture
+      assign para_usbc = para_usbc | strip
+      capture para_ltn
+        render 'ps-dato', p: pk_ltn, campo: 'para'
+      endcapture
+      assign para_ltn = para_ltn | strip
+    endif
+  endif
 -%}
+{%- if elegir and otro -%}
+  {%- for n in (2..3) -%}
+    {%- liquid
+      if n == 2
+        assign va = a2
+        assign vo = o2
+      else
+        assign va = a3
+        assign vo = o3
+      endif
+      unless va and va.available
+        continue
+      endunless
+    -%}
+    {%- capture opciones -%}
+      {%- for i in (0..n) -%}
+        {%- liquid
+          assign u = n | minus: i
+          assign l = i
+          assign vale = false
+          assign items = ''
+          if u == 0 or l == 0
+            assign todos_ltn = false
+            if u == 0
+              assign todos_ltn = true
+            endif
+            if todos_ltn == l_aqui
+              assign vale = true
+            elsif vo and vo.available and vo.price == va.price
+              assign vale = true
+              assign items = vo.id | append: ':1'
+            endif
+          elsif mezcla_ok
+            assign vale = true
+            assign items = u1.id | append: ':' | append: u | append: ',' | append: l1.id | append: ':' | append: l
+          endif
+        -%}
+        {%- if vale -%}
+          <label class="ps-fi__cab-op">
+            <input type="radio" name="ps-cables-{{ n }}" value="{{ u }}-{{ l }}" data-items="{{ items }}" data-cable="{% if l == 0 %}usbc{% elsif u == 0 %}lightning{% else %}mixto{% endif %}"{% if items == '' %} checked{% endif %}>
+            {%- if l == 0 -%}
+              <b>{{ n }}&nbsp;×&nbsp;USB&#8209;C</b>{% if para_usbc != blank %}<small>Para {{ para_usbc }}</small>{% endif %}
+            {%- elsif u == 0 -%}
+              <b>{{ n }}&nbsp;×&nbsp;Lightning</b>{% if para_ltn != blank %}<small>Para {{ para_ltn }}</small>{% endif %}
+            {%- else -%}
+              <b>{{ u }}&nbsp;USB&#8209;C + {{ l }}&nbsp;Lightning</b>{% if para_usbc != blank and para_ltn != blank %}<small>{{ u }} para {{ para_usbc }} y {{ l }} para {{ para_ltn }}</small>{% endif %}
+            {%- endif -%}
+          </label>
+          {%- assign hay_eleccion = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign cuantas = opciones | split: '<label' | size | minus: 1 -%}
+    {%- if cuantas > 1 -%}
+      <fieldset class="ps-fi__cab ps-fi__cab--{{ n }}" data-ps-cables="{{ n }}">
+        <legend class="ps-fi__legend">¿Qué cable lleva cada pack?</legend>
+        {{- opciones -}}
+        {%- if mezcla_ok -%}<p class="ps-fi__cab-nota" id="PsCabNota-{{ n }}">Con cables mezclados, la cantidad es 1.</p>{%- endif -%}
+      </fieldset>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if hay_eleccion -%}
+    <p class="ps-fi__cab-precio">Mismo precio: <span class="ps-num">{{ p2 | money_without_currency }}&nbsp;€</span> (2&nbsp;packs){% if p3 %} · <span class="ps-num">{{ p3 | money_without_currency }}&nbsp;€</span> (3&nbsp;packs){% endif %}.{% render 'ps-regalo', modo: 'incluido' %}</p>
+  {%- endif -%}
+{%- endif -%}
 {%- if p2 -%}
-  <p class="ps-mezcla">Puede combinar USB&#8209;C y Lightning con la opción «1&nbsp;pack»: 2&nbsp;packs, <span class="ps-num">{{ p2 | money_without_currency }}&nbsp;€</span>{% if p3 %}; 3&nbsp;packs, <span class="ps-num">{{ p3 | money_without_currency }}&nbsp;€</span>{% endif %}.</p>
+  <p class="ps-mezcla{% if hay_eleccion %} ps-mezcla--elegir{% endif %}"><span class="ps-mezcla__no">Puede combinar USB&#8209;C y Lightning con la opción «1&nbsp;pack»: 2&nbsp;packs, <span class="ps-num">{{ p2 | money_without_currency }}&nbsp;€</span>{% if p3 %}; 3&nbsp;packs, <span class="ps-num">{{ p3 | money_without_currency }}&nbsp;€</span>{% endif %}.</span>
+    {%- if hay_eleccion -%}<span class="ps-mezcla__si">Puede combinar USB&#8209;C y Lightning: elija «2&nbsp;packs»{% if p3 %} o «3&nbsp;packs»{% endif %} y el cable de cada pack.</span>{%- endif -%}
+  </p>
 {%- endif -%}
 
 {% stylesheet %}
 .ps-mezcla{margin:-8px 0 16px;font-size:15px;line-height:1.4;font-weight:700;color:var(--ps-tinta,#141824);text-wrap:pretty}
 .ps-co__intro .ps-mezcla{margin:10px 0 0;font-size:16px}
+.ps-mezcla__si{display:none}
+@supports selector(:has(a)){
+  .ps-js .ps-mezcla--elegir .ps-mezcla__no{display:none}
+  .ps-js .ps-mezcla--elegir .ps-mezcla__si{display:inline}
+  .ps-js .ps-fi__form:has([name="id"][data-n="2"]:checked,[name="id"][data-n="3"]:checked) .ps-mezcla--elegir{display:none}
+}
 {% endstylesheet %}

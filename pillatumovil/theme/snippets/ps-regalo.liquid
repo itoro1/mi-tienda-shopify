@@ -5,6 +5,8 @@
     {%- render 'ps-regalo', modo: 'cabeza' -%}                         layout/theme.liquid, en <head>: estilos y fin en el navegador
     {%- render 'ps-regalo', modo: 'insignia', variante: x -%}          junto a «2 packs» y «3 packs» (ficha y tarjetas de la colección)
     {%- render 'ps-regalo', modo: 'condiciones', producto: product -%} bajo los packs de la ficha
+    {%- render 'ps-regalo', modo: 'elegir', producto: product -%}      ficha, con «2 packs» o «3 packs» marcado: «Cable de regalo» (USB-C a USB-C o USB-C a Lightning)
+    {%- render 'ps-regalo', modo: 'incluido' -%}                       « Cable de regalo incluido hasta el 6 de enero.» (snippets/ps-mezcla, «Mismo precio…»)
     {%- render 'ps-regalo', modo: 'carrito', item: item -%}            bajo la línea del pack que lleva el regalo (carrito lateral y página del carrito)
     {%- render 'ps-regalo', modo: 'oferta', lugar: 'cajon' -%}         carrito lateral, con 1 solo pack: «Añada un 2.º pack…» (añade sin salir, assets/ps-carrito.js)
     {%- render 'ps-regalo', modo: 'oferta', lugar: 'pagina' -%}        página del carrito, lo mismo (recarga la página)
@@ -24,6 +26,14 @@
   - Cable: del mismo tipo que el pack (LTN en la referencia: USB-C a Lightning;
     si no, USB-C a USB-C). Si el regalo cubre packs de los dos tipos, el del
     ajuste ps_regalo_cable_mixto.
+  - Con la regla «pedido», el cliente puede elegir el cable (31/12/2026): en la
+    ficha al marcar «2 packs» o «3 packs» (modo elegir; por defecto, el tipo de
+    los packs que marque) y en el carrito (dos opciones en la línea del regalo).
+    Se guarda en el atributo del carrito «Cable de regalo» («USB-C a USB-C» o
+    «USB-C a Lightning»), que sale en el pedido (Detalles adicionales). Lo
+    guarda assets/ps-carrito.js (ficha: después de añadir; carrito: al
+    cambiarlo); sin JavaScript, al pulsar «Pagar pedido» en el carrito. Si el
+    carrito baja de 2 packs, se borra. Sin atributo vale la regla de arriba.
   - Oferta del carrito: solo con 1 pack en total (una línea «1 pack» con
     cantidad 1). El botón añade 1 más de esa misma variante «1 pack», y el
     descuento automático deja los dos al precio de «2 packs». Los «14,00 €
@@ -36,8 +46,9 @@
     Shopify guarda las páginas en caché, el navegador también lo oculta: si
     la hora ya pasó, pone la clase ps-regalo-fin en <html> y se esconde todo
     lo que lleva data-ps-regalo (también lo que se vuelve a pintar en el carrito).
-  - Es solo texto: no cambia precios ni añade el cable al pedido. El cable
-    hay que meterlo en el paquete al preparar los pedidos con regalo.
+  - No cambia precios ni añade el cable como artículo. El cable hay que
+    meterlo en el paquete al preparar los pedidos con regalo (el tipo, en el
+    atributo «Cable de regalo» del pedido; si no está, la regla de arriba).
 {%- endcomment -%}
 {%- liquid
   # 6/1/2027 a las 23:59:59, hora peninsular (CET) = 2027-01-06T22:59:59Z
@@ -61,6 +72,9 @@
   else
     assign cable_mixto = cable_usbc
   endif
+  # Cable elegido por el cliente (atributo del carrito; solo con la regla «pedido»)
+  assign atributo = 'Cable de regalo'
+  assign elegido = cart.attributes[atributo]
 
   # Lo que hay en el carrito (solo para el carrito y la oferta)
   assign packs = 0
@@ -105,6 +119,32 @@
       endif
     endfor
   endif
+
+  # Para qué iPhone es cada cable (los «para» de los packs, en Ajustes del tema > Nombres cortos)
+  assign para_usbc = ''
+  assign para_ltn = ''
+  assign con_para = false
+  if modo == 'elegir'
+    assign con_para = true
+  elsif modo == 'carrito' and packs >= 2 and regla == 'pedido'
+    assign con_para = true
+  endif
+  if activo and con_para
+    for q in collections['packs'].products
+      assign qs = q.variants.first.sku | upcase
+      unless qs contains 'PACK-'
+        continue
+      endunless
+      capture para
+        render 'ps-dato', p: q, campo: 'para'
+      endcapture
+      if qs contains 'LTN'
+        assign para_ltn = para | strip
+      else
+        assign para_usbc = para | strip
+      endif
+    endfor
+  endif
 -%}
 {%- if activo -%}
   {%- case modo -%}
@@ -120,6 +160,13 @@
         .ps-regalo-cond{margin:-8px 0 20px;font-size:13px;line-height:1.45;color:var(--ps-tinta-2,#474c59)}
         .cart-item .product-option.ps-regalo{margin-top:.4rem;font-size:14px;color:var(--ps-oro-tinta,#7d5f28)}
         .ps-regalo__tipo{font-weight:400;color:var(--ps-tinta-2,#474c59)}
+        .ps-regalo-ca{min-width:0;margin:.4rem 0 0;padding:0;border:0}
+        .ps-regalo-ca legend{padding:0}
+        .ps-regalo-ca__op{display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:6px 0 4px;font-size:14px;line-height:1.35;color:var(--ps-tinta,#141824);word-break:normal;cursor:pointer}
+        .ps-regalo-ca__op .ps-regalo__tipo{display:block;font-size:13px}
+        .ps-regalo-ca__op input{flex:none;width:18px;height:18px;margin:0;accent-color:#0b0f1a;cursor:pointer}
+        .ps-regalo-ca__op input:focus-visible{outline:2px solid var(--ps-oro-tinta,#7d5f28);outline-offset:2px}
+        .ps-regalo-ca .ps-tar__error{margin:4px 0 0;font-size:14px}
         .ps-oferta{margin:16px 0 8px;padding:16px;background:#0b0f1a;color:#f4f1ea}
         .ps-oferta__t{margin:0 0 12px;font-size:16px;line-height:1.4}
         .ps-oferta__t b{color:#d9bb7c;font-weight:700;white-space:nowrap}
@@ -157,9 +204,43 @@
         {%- if regla == 'unidad' -%}
           <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> 1 cable original de Apple de 1&nbsp;m por cada «2&nbsp;packs» o «3&nbsp;packs» que compre, y 1 más si junta 2 o más «1&nbsp;pack» en el mismo pedido, también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que el pack; si los «1&nbsp;pack» son de los dos tipos, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
         {%- else -%}
-          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> con 2 o más packs en el mismo pedido le regalamos 1 cable original de Apple de 1&nbsp;m (uno por pedido). Cuenta cualquier combinación: «2&nbsp;packs», «3&nbsp;packs» o varios «1&nbsp;pack», también mezclando USB&#8209;C y Lightning. El cable es del mismo tipo que sus packs; si los mezcla, {{ cable_mixto }}. Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
+          <p class="ps-regalo-cond" data-ps-regalo><b>Cable de regalo:</b> con 2 o más packs en el mismo pedido le regalamos 1 cable original de Apple de 1&nbsp;m (uno por pedido). Cuenta cualquier combinación: «2&nbsp;packs», «3&nbsp;packs» o varios «1&nbsp;pack», también mezclando USB&#8209;C y Lightning. Usted elige el cable, {{ cable_usbc }} o {{ cable_ltn }}, aquí o en el carrito; si no elige, es del tipo de sus packs (si los mezcla, {{ cable_mixto }}). Pedidos hasta {{ fin_texto }}. Si devuelve los packs, devuelva también el cable.</p>
         {%- endif -%}
       {%- endif -%}
+
+    {%- when 'elegir' -%}
+      {%- comment -%}
+        Ficha de un pack: «Cable de regalo» con «2 packs» o «3 packs» marcado (lo
+        enseña el CSS de sections/ps-ficha.liquid). Va desactivado: lo activa el
+        JavaScript de la ficha, que también lo cambia al tipo de los packs
+        mientras el cliente no lo elija (data-actual: el de esta ficha;
+        data-mixto: el de los pedidos mezclados). assets/ps-carrito.js lo guarda
+        en el atributo del carrito después de añadir.
+      {%- endcomment -%}
+      {%- liquid
+        assign psku = producto.variants.first.sku | upcase
+        assign con_regalo = false
+        for x in producto.variants
+          assign n = x.title | split: ' ' | first | plus: 0
+          if n >= 2 and n <= 3
+            assign con_regalo = true
+          endif
+        endfor
+        assign aqui = 'usbc'
+        if psku contains 'LTN'
+          assign aqui = 'lightning'
+        endif
+      -%}
+      {%- if psku contains 'PACK-' and con_regalo and regla == 'pedido' -%}
+        <fieldset class="ps-fi__cab ps-fi__cab--23 ps-fi__cab--regalo" data-ps-regalo data-ps-regalo-elige data-actual="{{ aqui }}" data-mixto="{% if cable_mixto == cable_ltn %}lightning{% else %}usbc{% endif %}" disabled>
+          <legend class="ps-fi__legend">Cable de regalo</legend>
+          <label class="ps-fi__cab-op"><input type="radio" name="ps-regalo-cable" value="USB-C a USB-C" data-tipo="usbc" data-ps-atributo="{{ atributo }}"{% if aqui == 'usbc' %} checked{% endif %}><b>{{ cable_usbc }}</b>{% if para_usbc != blank %}<small>{{ para_usbc }}</small>{% endif %}</label>
+          <label class="ps-fi__cab-op"><input type="radio" name="ps-regalo-cable" value="USB-C a Lightning" data-tipo="lightning" data-ps-atributo="{{ atributo }}"{% if aqui == 'lightning' %} checked{% endif %}><b>{{ cable_ltn }}</b>{% if para_ltn != blank %}<small>{{ para_ltn }}</small>{% endif %}</label>
+        </fieldset>
+      {%- endif -%}
+
+    {%- when 'incluido' -%}
+      <span data-ps-regalo> Cable de regalo incluido {{ fin_corto }}.</span>
 
     {%- when 'carrito' -%}
       {%- liquid
@@ -189,11 +270,27 @@
             elsif con_ltn
               assign tipo = cable_ltn
             endif
+            if elegido == 'USB-C a Lightning'
+              assign tipo = cable_ltn
+            elsif elegido == 'USB-C a USB-C'
+              assign tipo = cable_usbc
+            endif
           endif
         endif
       -%}
-      {%- if cables > 0 -%}
+      {%- if cables > 0 and regla == 'pedido' -%}
+        {%- comment -%} Dentro del formulario del carrito: sin JavaScript se guarda al pulsar «Pagar pedido». {%- endcomment -%}
+        <fieldset class="ps-regalo-ca" data-ps-regalo>
+          <legend class="product-option ps-regalo">+ 1 cable de regalo:</legend>
+          <label class="ps-regalo-ca__op"><input type="radio" name="attributes[{{ atributo }}]" value="USB-C a USB-C" data-ps-regalo-cable="{{ atributo }}"{% if tipo == cable_usbc %} checked{% endif %}><span>{{ cable_usbc }}{% if para_usbc != blank %}<span class="ps-regalo__tipo">{{ para_usbc }}</span>{% endif %}</span></label>
+          <label class="ps-regalo-ca__op"><input type="radio" name="attributes[{{ atributo }}]" value="USB-C a Lightning" data-ps-regalo-cable="{{ atributo }}"{% if tipo == cable_ltn %} checked{% endif %}><span>{{ cable_ltn }}{% if para_ltn != blank %}<span class="ps-regalo__tipo">{{ para_ltn }}</span>{% endif %}</span></label>
+        </fieldset>
+      {%- elsif cables > 0 -%}
         <p class="product-option ps-regalo" data-ps-regalo>+ {{ cables }} {% if cables == 1 %}cable{% else %}cables{% endif %} de regalo <span class="ps-regalo__tipo">({{ tipo }})</span></p>
+      {%- endif -%}
+      {%- comment -%} Menos de 2 packs: se borra el cable elegido al pagar (con JavaScript, ya lo borra assets/ps-carrito.js). {%- endcomment -%}
+      {%- if packs < 2 and elegido != blank and item.key == cart.items.first.key -%}
+        <input type="hidden" name="attributes[{{ atributo }}]" value="">
       {%- endif -%}
 
     {%- when 'oferta' -%}
@@ -286,4 +383,7 @@
         </form>
       {%- endif -%}
   {%- endcase -%}
+{%- elsif modo == 'carrito' and elegido != blank and item.key == cart.items.first.key -%}
+  {%- comment -%} Regalo terminado: el cable elegido antes no pasa al pedido (se borra al pulsar «Pagar pedido»). {%- endcomment -%}
+  <input type="hidden" name="attributes[{{ atributo }}]" value="">
 {%- endif -%}
